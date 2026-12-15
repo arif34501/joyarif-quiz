@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>JoyAriF Version - Topics</title>
+<style>
+  body{margin:0;background:#080d19;}
+  .jq-nav{max-width:760px;margin:0 auto;padding:10px 12px 0;font-family:Arial,sans-serif;font-size:14px;}
+  .jq-nav a{color:#93c5fd;text-decoration:none;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="jq-nav"><a href="index.html">&larr; সব কুইজের তালিকা</a></div>
+<meta charset="UTF-8">
+<div class="q3-wrap">
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap");
+
+  .q3-wrap{
+    font-family:"Hind Siliguri",Arial,sans-serif;
+    background:linear-gradient(135deg,#080d19,#111c32,#101828);
+    color:#f1f5f9;
+    padding:20px;
+    border-radius:20px;
+    max-width:760px;
+    margin:25px auto;
+    line-height:1.5;
+    text-align:left;
+    overflow-wrap:anywhere;
+    box-sizing:border-box;
+  }
+  .q3-wrap *,
+  .q3-wrap *::before,
+  .q3-wrap *::after{box-sizing:border-box}
+  .q3-wrap p{margin:0}
+  .q3-wrap h1{text-align:center;font-size:30px;margin:0 0 8px;line-height:1.3;color:#f1f5f9}
+  .q3-wrap h2{font-size:27px;margin:0 0 15px;color:#f1f5f9;text-align:center}
+  .q3-wrap h3{font-size:19px;margin:25px 0 0;color:#f1f5f9}
+
+  .q3-wrap .q3-card{
+    background:linear-gradient(145deg,#18243a,#111a2c);
+    border:1px solid #293951;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 15px 40px #0005;
+    margin-bottom:16px;
+  }
+  .q3-wrap .q3-subtitle{text-align:center;color:#9eacc2;margin:0 0 25px}
+
+  .q3-wrap .q3-settings{display:grid;gap:12px;margin-bottom:18px}
+  .q3-wrap label{display:block;color:#f1f5f9;font-size:15px}
+  .q3-wrap select,
+  .q3-wrap input[type="search"]{
+    display:block;
+    margin-top:6px;
+    background:#0e192b;
+    color:#ffffff;
+    border:1px solid #34445e;
+    padding:12px;
+    border-radius:10px;
+    width:100%;
+    font-family:inherit;
+    font-size:15px;
+  }
+  .q3-wrap select option{background:#0e192b;color:#ffffff}
+  .q3-wrap .q3-note{color:#9eacc2;font-size:13.5px;margin:14px 0 0;text-align:center}
+
+  .q3-wrap .q3-stats{display:flex;gap:10px;margin-bottom:20px}
+  .q3-wrap .q3-stat{
+    flex:1;
+    background:#0d1728;
+    border:1px solid #293951;
+    border-radius:12px;
+    padding:12px;
+    text-align:center;
+    min-width:0;
+  }
+  .q3-wrap .q3-stat small{display:block;color:#91a2bb;margin-bottom:5px}
+  .q3-wrap .q3-stat strong{font-size:20px;color:#f1f5f9}
+
+  .q3-wrap .q3-progress{height:7px;background:#26344a;border-radius:20px;overflow:hidden;margin-bottom:22px}
+  .q3-wrap .q3-progress div{height:100%;width:0;background:linear-gradient(90deg,#4f8cff,#8b5cf6);transition:width .3s}
+
+  .q3-wrap .q3-qlabel{color:#8fa6c8;font-size:14px;margin-bottom:12px}
+  .q3-wrap .q3-question{font-size:25px;font-weight:700;line-height:1.5;margin-bottom:24px;color:#f1f5f9}
+
+  .q3-wrap .q3-hl{
+    color:#fde047;
+    background:rgba(234,179,8,.18);
+    border:1px solid rgba(253,224,71,.6);
+    border-radius:8px;
+    padding:2px 10px;
+    white-space:normal;
+  }
+  .q3-wrap .q3-options{display:grid;gap:12px}
+  .q3-wrap .q3-option{
+    width:100%;
+    text-align:left;
+    padding:15px;
+    border:1px solid #34445e;
+    border-radius:12px;
+    background:#17243a;
+    color:#f1f5f9;
+    font-family:inherit;
+    font-size:17px;
+    line-height:1.5;
+    cursor:pointer;
+    transition:background .2s,border-color .2s,transform .25s ease;
+  }
+  .q3-wrap .q3-option:hover{background:#243653;border-color:#638ee8}
+  .q3-wrap .q3-option.q3-correct{background:#FFD54F;border:1px solid #FFD54F;color:#1A1A1A;font-weight:700;transform:scale(1.05);box-shadow:0 0 0 2px #3b82f6,0 0 18px 4px rgba(59,130,246,.75)}
+  .q3-wrap .q3-option.q3-wrongpick{background:#dc2626;border-color:#fca5a5;color:#ffffff;font-weight:700;animation:q3-shake .45s ease}
+  @keyframes q3-shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-9px)}
+    40%{transform:translateX(9px)}
+    60%{transform:translateX(-6px)}
+    80%{transform:translateX(6px)}
+  }
+  .q3-wrap .q3-option:disabled{cursor:default;opacity:1}
+
+  .q3-wrap .q3-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .q3-wrap .q3-primary{
+    flex:1;
+    padding:14px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(100deg,#3978ed,#7655e9);
+    color:#ffffff;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .q3-wrap .q3-secondary{
+    padding:14px;
+    border:1px solid #40516c;
+    border-radius:12px;
+    background:#17243a;
+    color:#ffffff;
+    font-family:inherit;
+    font-size:16px;
+    cursor:pointer;
+  }
+  .q3-wrap button:disabled{opacity:.5;cursor:not-allowed}
+
+  .q3-wrap .q3-hidden{display:none !important}
+
+  .q3-wrap .q3-result{text-align:center}
+  .q3-wrap .q3-score{font-size:48px;font-weight:700;color:#70a5ff;margin:15px 0}
+
+  .q3-wrap .q3-review-item{
+    background:#0e192b;
+    border:1px solid #293951;
+    padding:14px;
+    border-radius:12px;
+    margin-top:12px;
+    text-align:left;
+  }
+  .q3-wrap .q3-review-item p{margin-top:7px;line-height:1.5}
+  .q3-wrap .q3-review-item .q3-ok{color:#4adea8}
+  .q3-wrap .q3-review-item .q3-bad{color:#fb7185}
+
+  .q3-wrap details summary{
+    cursor:pointer;
+    font-size:17px;
+    font-weight:700;
+    color:#f1f5f9;
+    list-style:none;
+  }
+  .q3-wrap details summary::-webkit-details-marker{display:none}
+  .q3-wrap details summary::after{content:" +";color:#70a5ff}
+  .q3-wrap details[open] summary::after{content:" -"}
+  .q3-wrap .q3-list{margin-top:14px;max-height:420px;overflow-y:auto;display:grid;gap:8px}
+  .q3-wrap .q3-word{
+    background:#0e192b;
+    border:1px solid #293951;
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:15px;
+  }
+  .q3-wrap .q3-word b{color:#9cc7ff;font-weight:700}
+  .q3-wrap .q3-word span{color:#e1e9fa}
+
+  .q3-wrap .q3-footer{text-align:center;color:#71839f;font-size:12px;margin-top:20px}
+
+  @media(max-width:480px){
+    .q3-wrap{padding:12px;margin:12px auto;border-radius:16px}
+    .q3-wrap .q3-card{padding:18px}
+    .q3-wrap .q3-question{font-size:22px}
+    .q3-wrap .q3-option{font-size:16px}
+    .q3-wrap .q3-stat{padding:9px 5px}
+    .q3-wrap .q3-stat strong{font-size:18px}
+  }
+</style>
+
+  <div class="q3-card" id="q3-setup">
+    <h1>JoyAriF Version</h1>
+    <p class="q3-subtitle">Vocabulary Part 1 &#8226; &#2463;&#2474;&#2495;&#2453; &#2437;&#2472;&#2497;&#2479;&#2494;&#2479;&#2492;&#2496;</p>
+
+    <div class="q3-settings">
+      <label>&#2463;&#2474;&#2495;&#2453;
+        <select id="q3-topic"></select>
+      </label>
+
+      <label>&#2474;&#2509;&#2480;&#2486;&#2509;&#2472;&#2503;&#2480; &#2471;&#2480;&#2472;
+        <select id="q3-mode">
+          <option value="mixed">&#2470;&#2497;&#2439; &#2471;&#2480;&#2472;&#2503;&#2480; &#2474;&#2509;&#2480;&#2486;&#2509;&#2472; &#2478;&#2495;&#2486;&#2509;&#2480;&#2495;&#2468;</option>
+          <option value="en-bn">English &#8594; &#2476;&#2494;&#2434;&#2482;&#2494; &#2437;&#2480;&#2509;&#2469;</option>
+          <option value="bn-en">&#2476;&#2494;&#2434;&#2482;&#2494; &#2437;&#2480;&#2509;&#2469; &#8594; English</option>
+        </select>
+      </label>
+
+      <label>&#2474;&#2509;&#2480;&#2486;&#2509;&#2472;&#2503;&#2480; &#2488;&#2434;&#2454;&#2509;&#2479;&#2494;
+        <select id="q3-amount">
+          <option value="20">&#2536;&#2534;&#2463;&#2495;</option>
+          <option value="30">&#2537;&#2534;&#2463;&#2495;</option>
+          <option value="50">&#2539;&#2534;&#2463;&#2495;</option>
+          <option value="100">&#2535;&#2534;&#2534;&#2463;&#2495;</option>
+          <option value="all">&#2488;&#2476; &#2474;&#2509;&#2480;&#2486;&#2509;&#2472;</option>
+        </select>
+      </label>
+
+      <label>&#2488;&#2478;&#2479;&#2492; (&#2474;&#2509;&#2480;&#2468;&#2495; &#2474;&#2509;&#2480;&#2486;&#2509;&#2472;&#2503; &#2488;&#2503;&#2453;&#2503;&#2472;&#2509;&#2465;)
+        <select id="q3-timer-setting">
+          <option value="0">&#2488;&#2478;&#2479;&#2492; &#2488;&#2496;&#2478;&#2494; &#2472;&#2503;&#2439;</option>
+          <option value="15">&#2535;&#2539; &#2488;&#2503;&#2453;&#2503;&#2472;&#2509;&#2465;</option>
+          <option value="20" selected>&#2536;&#2534; &#2488;&#2503;&#2453;&#2503;&#2472;&#2509;&#2465;</option>
+          <option value="30">&#2537;&#2534; &#2488;&#2503;&#2453;&#2503;&#2472;&#2509;&#2465;</option>
+        </select>
+      </label>
+    </div>
+
+    <button class="q3-primary" id="q3-start" type="button">&#2453;&#2497;&#2439;&#2460; &#2486;&#2497;&#2480;&#2497; &#2453;&#2480;&#2497;&#2472;</button>
+    <p class="q3-note" id="q3-note"></p>
+    <div class="q3-actions">
+      <button class="q3-secondary" id="q3-reset-hist" type="button">&#2486;&#2476;&#2509;&#2470;&#2503;&#2480; &#2439;&#2468;&#2495;&#2489;&#2494;&#2488; &#2478;&#2497;&#2459;&#2497;&#2472;</button>
+    </div>
+  </div>
+
+  <div class="q3-card q3-hidden" id="q3-quiz">
+    <div class="q3-stats">
+      <div class="q3-stat">
+        <small>&#2474;&#2509;&#2480;&#2486;&#2509;&#2472;</small>
+        <strong id="q3-qcount">1/20</strong>
+      </div>
+      <div class="q3-stat">
+        <small>&#2488;&#2509;&#2453;&#2507;&#2480;</small>
+        <strong id="q3-score">0</strong>
+      </div>
+      <div class="q3-stat">
+        <small>&#2488;&#2478;&#2479;&#2492;</small>
+        <strong id="q3-timer">20</strong>
+      </div>
+    </div>
+
+    <div class="q3-progress">
+      <div id="q3-bar"></div>
+    </div>
+
+    <div class="q3-qlabel" id="q3-qlabel">&#2488;&#2464;&#2495;&#2453; &#2441;&#2468;&#2509;&#2468;&#2480; &#2472;&#2495;&#2480;&#2509;&#2476;&#2494;&#2458;&#2472; &#2453;&#2480;&#2497;&#2472;</div>
+    <div class="q3-question" id="q3-question"></div>
+    <div class="q3-options" id="q3-options"></div>
+
+    <div class="q3-actions">
+      <button class="q3-secondary" id="q3-quit" type="button">&#2453;&#2497;&#2439;&#2460; &#2476;&#2472;&#2509;&#2471;</button>
+      <button class="q3-primary" id="q3-next" type="button" disabled>&#2474;&#2480;&#2476;&#2480;&#2509;&#2468;&#2496; &#2474;&#2509;&#2480;&#2486;&#2509;&#2472;</button>
+    </div>
+  </div>
+
+  <div class="q3-card q3-result q3-hidden" id="q3-result">
+    <h2>&#2453;&#2497;&#2439;&#2460; &#2488;&#2478;&#2509;&#2474;&#2472;&#2509;&#2472;!</h2>
+    <p>&#2468;&#2507;&#2478;&#2494;&#2480; &#2478;&#2507;&#2463; &#2488;&#2509;&#2453;&#2507;&#2480;</p>
+    <div class="q3-score" id="q3-final">0/20</div>
+    <p id="q3-msg"></p>
+
+    <div class="q3-stats" style="margin-top:22px">
+      <div class="q3-stat">
+        <small>&#2488;&#2464;&#2495;&#2453;</small>
+        <strong id="q3-correct">0</strong>
+      </div>
+      <div class="q3-stat">
+        <small>&#2477;&#2497;&#2482;</small>
+        <strong id="q3-wrongcount">0</strong>
+      </div>
+      <div class="q3-stat">
+        <small>&#2486;&#2468;&#2453;&#2480;&#2494;</small>
+        <strong id="q3-pct">0%</strong>
+      </div>
+    </div>
+
+    <div id="q3-review"></div>
+
+    <div class="q3-actions">
+      <button class="q3-primary" id="q3-restart" type="button">&#2438;&#2476;&#2494;&#2480; &#2453;&#2497;&#2439;&#2460; &#2470;&#2495;&#2472;</button>
+    </div>
+  </div>
+
+  <div class="q3-card" id="q3-listcard">
+    <details>
+      <summary>&#2488;&#2476; &#2486;&#2476;&#2509;&#2470; &#2451; &#2437;&#2480;&#2509;&#2469; &#2470;&#2503;&#2454;&#2497;&#2472;</summary>
+      <div style="margin-top:14px">
+        <input type="search" id="q3-search" placeholder="&#2486;&#2476;&#2509;&#2470; &#2476;&#2494; &#2437;&#2480;&#2509;&#2469; &#2454;&#2497;&#2433;&#2460;&#2497;&#2472;">
+      </div>
+      <div class="q3-list" id="q3-list"></div>
+    </details>
+  </div>
+
+  <p class="q3-footer" id="q3-footer">JoyAriF Version &#8226; Vocabulary Part 1</p>
+
+<script>
+(function(){
+
+  /* =================================
+     VOCABULARY DATA
+  ================================= */
+  var TOPICS = (function(raw){
+    function d(s){
+      var bin = atob(s);
+      var u = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(u);
+    }
+    return raw.map(function(r){
+      return {
+        id: r[0],
+        en: r[1],
+        bn: d(r[2]),
+        words: r[3].split("\n").map(function(l){
+          var k = l.indexOf("|");
+          return { en: l.slice(0, k), bn: d(l.slice(k + 1)) };
+        })
+      };
+    });
+  })([["t01","Daily Life","4Kam4KeI4Kao4Kao4KeN4Kam4Ka/4KaoIOCmnOCngOCmrOCmqA==","Wake up|4KaY4KeB4KauIOCmpeCnh+CmleCnhyDgppzgpr7gppfgpr4=\nGet up|4Kas4Ka/4Kab4Ka+4Kao4Ka+IOCmpeCnh+CmleCnhyDgppPgpqDgpr4=\nSleep|4KaY4KeB4Kau4Ka+4Kao4KeL\nRest|4Kas4Ka/4Ka24KeN4Kaw4Ka+4KauIOCmqOCnh+Cmk+Cnn+Cmvg==\nBrush|4Kam4Ka+4KaB4KakIOCmruCmvuCmnOCmvg==\nBathe|4KaX4KeL4Ka44KayIOCmleCmsOCmvg==\nShower|4Kad4Kaw4Kao4Ka+IOCmpuCmv+Cnn+CnhyDgppfgp4vgprjgprI=\nWash|4Kan4KeL4Kef4Ka+\nClean|4Kaq4Kaw4Ka/4Ka34KeN4KaV4Ka+4KawIOCmleCmsOCmvg==\nSweep|4Kad4Ka+4Kah4Ka84KeBIOCmpuCnh+Cmk+Cnn+Cmvg==\nMop|4Kau4KeL4Kab4Ka+\nCook|4Kaw4Ka+4Kao4KeN4Kao4Ka+IOCmleCmsOCmvg==\nPrepare|4Kaq4KeN4Kaw4Ka44KeN4Kak4KeB4KakIOCmleCmsOCmvg==\nEat|4KaW4Ka+4KaT4Kef4Ka+\nDrink|4Kaq4Ka+4KaoIOCmleCmsOCmvg==\nServe|4Kaq4Kaw4Ka/4Kas4KeH4Ka24KaoIOCmleCmsOCmvg==\nBreakfast|4Ka44KaV4Ka+4Kay4KeH4KawIOCmqOCmvuCmtuCmpOCmvg==\nLunch|4Kam4KeB4Kaq4KeB4Kaw4KeH4KawIOCmluCmvuCmrOCmvuCmsA==\nDinner|4Kaw4Ka+4Kak4KeH4KawIOCmluCmvuCmrOCmvuCmsA==\nSnack|4Ka54Ka+4Kay4KaV4Ka+IOCmluCmvuCmrOCmvuCmsA==\nHunger|4KaV4KeN4Ka34KeB4Kan4Ka+\nThirst|4Kak4KeD4Ka34KeN4Kaj4Ka+\nRoutine|4Kam4KeI4Kao4Kao4KeN4Kam4Ka/4KaoIOCmsOCngeCmn+Cmv+CmqA==\nHabit|4KaF4Kat4KeN4Kav4Ka+4Ka4\nSchedule|4Ka44Kau4Kef4Ka44KeC4Kaa4Ka/\nUsually|4Ka44Ka+4Kan4Ka+4Kaw4Kaj4Kak\nRegularly|4Kao4Ka/4Kef4Kau4Ka/4Kak4Kat4Ka+4Kas4KeH\nOccasionally|4Kau4Ka+4Kad4KeHIOCmruCmvuCmneCnhw==\nRarely|4KaV4Kam4Ka+4Kaa4Ka/4KeO\nDaily|4Kaq4KeN4Kaw4Kak4Ka/4Kam4Ka/4Kao\nHousehold|4KaX4KeD4Ka54Ka44KeN4Kal4Ka+4Kay4Ka/\nChore|4KaY4Kaw4KeH4KawIOCmleCmvuCmnA==\nLaundry|4KaV4Ka+4Kaq4KecIOCmp+Cni+Cnn+CmvuCmsCDgppXgpr7gppw=\nIron|4KaH4Ka44KeN4Kak4KeN4Kaw4Ka/IOCmleCmsOCmvg==\nFold|4Kat4Ka+4KaB4KacIOCmleCmsOCmvg==\nArrange|4Ka44Ka+4Kac4Ka+4Kao4KeLIC8g4Kas4KeN4Kav4Kas4Ka44KeN4Kal4Ka+IOCmleCmsOCmvg==\nOrganize|4KaX4KeB4Kab4Ka/4Kef4KeHIOCmsOCmvuCmluCmvg==\nRepair|4Kau4KeH4Kaw4Ka+4Kau4KakIOCmleCmsOCmvg==\nMaintain|4Kaw4KaV4KeN4Ka34Kaj4Ka+4Kas4KeH4KaV4KeN4Ka34KajIOCmleCmsOCmvg==\nReplace|4Kaq4Kaw4Ka/4Kas4Kaw4KeN4Kak4KeHIOCmheCmqOCnjeCmryDgppXgpr/gppvgp4Eg4Kam4KeH4KaT4Kef4Ka+\nSpend|4Ka44Kau4KefIOCmrOCmviDgpoXgprDgp43gpqUg4Kas4KeN4Kav4KefIOCmleCmsOCmvg==\nSave|4Ka44Kae4KeN4Kaa4KefIOCmleCmsOCmvg==\nWaste|4KaF4Kaq4Kaa4KefIOCmleCmsOCmvg==\nBorrow|4Kan4Ka+4KawIOCmqOCnh+Cmk+Cnn+Cmvg==\nLend|4Kan4Ka+4KawIOCmpuCnh+Cmk+Cnn+Cmvg==\nCarry|4Kas4Ka54KaoIOCmleCmsOCmvg==\nBring|4Kao4Ka/4Kef4KeHIOCmhuCmuOCmvg==\nTake|4Kao4KeH4KaT4Kef4Ka+\nKeep|4Kaw4Ka+4KaW4Ka+\nPut|4Kaw4Ka+4KaW4Ka+IC8g4Ka44KeN4Kal4Ka+4Kaq4KaoIOCmleCmsOCmvg==\nRemove|4Ka44Kaw4Ka/4Kef4KeHIOCmq+Cnh+CmsuCmvg==\nOpen|4KaW4KeL4Kay4Ka+\nClose|4Kas4Kao4KeN4KanIOCmleCmsOCmvg==\nLock|4Kak4Ka+4Kay4Ka+IOCmpuCnh+Cmk+Cnn+Cmvg==\nUnlock|4Kak4Ka+4Kay4Ka+IOCmluCni+CmsuCmvg==\nTurn on|4Kaa4Ka+4Kay4KeBIOCmleCmsOCmvg==\nTurn off|4Kas4Kao4KeN4KanIOCmleCmsOCmvg==\nSwitch|4Ka44KeB4KaH4KaaIOCmleCmsOCmvg==\nCharge|4Kaa4Ka+4Kaw4KeN4KacIOCmpuCnh+Cmk+Cnn+Cmvg==\nPlug|4Kaq4KeN4Kay4Ka+4KaXIOCmsuCmvuCml+CmvuCmqOCniw==\nUnplug|4Kaq4KeN4Kay4Ka+4KaXIOCmluCngeCmsuCnhyDgpqvgp4fgprLgpr4=\nHurry|4Kak4Ka+4Kec4Ka+4Ka54KeB4Kec4Ka+IOCmleCmsOCmvg==\nWait|4KaF4Kaq4KeH4KaV4KeN4Ka34Ka+IOCmleCmsOCmvg==\nLeave|4Kaa4Kay4KeHIOCmr+CmvuCmk+Cnn+Cmvg==\nReturn|4Kar4Ka/4Kaw4KeHIOCmhuCmuOCmvg==\nArrive|4Kaq4KeM4KaB4Kab4Ka+4Kao4KeL\nDepart|4Kaw4KaT4Kao4Ka+IOCmueCmk+Cnn+Cmvg==\nWalk|4Ka54Ka+4KaB4Kaf4Ka+\nRun|4Kam4KeM4Kec4Ka+4Kao4KeL\nExercise|4Kas4KeN4Kav4Ka+4Kef4Ka+4KauIOCmleCmsOCmvg==\nRelax|4KaG4Kaw4Ka+4KauIOCmleCmsOCmvg==\nEnjoy|4KaJ4Kaq4Kat4KeL4KaXIOCmleCmsOCmvg==\nFeel|4KaF4Kao4KeB4Kat4KasIOCmleCmsOCmvg==\nNeed|4Kaq4KeN4Kaw4Kef4KeL4Kac4KaoIOCmueCmk+Cnn+Cmvg==\nWant|4Kaa4Ka+4KaT4Kef4Ka+\nPrefer|4Kas4KeH4Ka24Ka/IOCmquCmm+CmqOCnjeCmpiDgppXgprDgpr4=\nChoose|4Kas4KeH4Kab4KeHIOCmqOCnh+Cmk+Cnn+Cmvg==\nDecide|4Ka44Ka/4Kam4KeN4Kan4Ka+4Kao4KeN4KakIOCmqOCnh+Cmk+Cnn+Cmvg==\nForget|4Kat4KeB4Kay4KeHIOCmr+CmvuCmk+Cnn+Cmvg==\nRemember|4Kau4Kao4KeHIOCmsOCmvuCmluCmvg==\nRemind|4Kau4Kao4KeHIOCmleCmsOCmv+Cnn+CnhyDgpqbgp4fgppPgp5/gpr4=\nNotice|4Kay4KaV4KeN4Ka34KeN4KavIOCmleCmsOCmvg==\nSearch|4KaW4KeL4KaB4Kac4Ka+\nFind|4KaW4KeB4KaB4Kac4KeHIOCmquCmvuCmk+Cnn+Cmvg==\nLose|4Ka54Ka+4Kaw4Ka+4Kao4KeL\nFind out|4Kac4Ka+4Kao4Kak4KeHIOCmquCmvuCmsOCmvg==\nManage|4Ka44Ka+4Kau4Kay4Ka+4Kao4KeL\nComplete|4Ka44Kau4KeN4Kaq4Kao4KeN4KaoIOCmleCmsOCmvg==\nFinish|4Ka24KeH4Ka3IOCmleCmsOCmvg==\nContinue|4Kaa4Ka+4Kay4Ka/4Kef4KeHIOCmr+CmvuCmk+Cnn+Cmvg==\nSuddenly|4Ka54Kag4Ka+4KeO\nImmediately|4Ka44KaZ4KeN4KaX4KeHIOCmuOCmmeCnjeCml+Cnhw==\nEventually|4Ka24KeH4Ka3IOCmquCmsOCnjeCmr+CmqOCnjeCmpA==\nAlready|4KaH4Kak4Ka/4Kau4Kan4KeN4Kav4KeH\nStill|4KaP4KaW4Kao4KaT\nPerhaps|4Ka44Kau4KeN4Kat4Kas4Kak\nNecessary|4Kaq4KeN4Kaw4Kef4KeL4Kac4Kao4KeA4Kef\nConvenient|4Ka44KeB4Kas4Ka/4Kan4Ka+4Kac4Kao4KaV\nComfortable|4KaG4Kaw4Ka+4Kau4Kam4Ka+4Kef4KaV\nResponsible|4Kam4Ka+4Kef4Ka/4Kak4KeN4Kas4Ka24KeA4Kay"],["t02","Family","4Kaq4Kaw4Ka/4Kas4Ka+4Kaw","Family|4Kaq4Kaw4Ka/4Kas4Ka+4Kaw\nFather|4Kas4Ka+4Kas4Ka+\nMother|4Kau4Ka+\nParents|4Kas4Ka+4Kas4Ka+LeCmruCmvg==\nSon|4Kab4KeH4Kay4KeHLyDgpqrgp4HgpqTgp43gprA=\nDaughter|4Kau4KeH4Kef4KeHLyDgppXgpqjgp43gpq/gpr4=\nChild|4Ka24Ka/4Ka24KeBIC8g4Ka44Kao4KeN4Kak4Ka+4Kao\nChildren|4Ka44Kao4KeN4Kak4Ka+4Kao4Kaw4Ka+\nBrother|4Kat4Ka+4KaH\nSister|4Kas4KeL4Kao\nSibling|4Kat4Ka+4KaHIOCmheCmpeCmrOCmviDgpqzgp4vgpqg=\nSiblings|4Kat4Ka+4KaH4Kas4KeL4Kao\nHusband|4Ka44KeN4Kas4Ka+4Kau4KeA\nWife|4Ka44KeN4Kak4KeN4Kaw4KeA\nSpouse|4Kac4KeA4Kas4Kao4Ka44KaZ4KeN4KaX4KeA\nGrandfather|4Kam4Ka+4Kam4Ka+LyDgpqjgpr7gpqjgpr4=\nGrandmother|4Kam4Ka+4Kam4Ka/IC8g4Kao4Ka+4Kao4Ka/\nGrandparents|4Kam4Ka+4Kam4Ka+LeCmpuCmvuCmpuCmvyAvIOCmqOCmvuCmqOCmvi3gpqjgpr7gpqjgpr8=\nGrandson|4Kao4Ka+4Kak4Ka/\nGranddaughter|4Kao4Ka+4Kak4Kao4Ka/\nUncle|4Kaa4Ka+4Kaa4Ka+L+CmruCmvuCmruCmvi8g4KaV4Ka+4KaV4Ka+\nAunt|4Kaa4Ka+4Kaa4Ka/IC8g4Kau4Ka+4Kau4Ka/IC8g4Kar4KeB4Kar4KeBLyDgppbgpr7gprLgpr4=\nCousin|4Kaa4Ka+4Kaa4Ka+4Kak4KeLIC8g4Kau4Ka+4Kau4Ka+4Kak4KeLIC8g4KaW4Ka+4Kay4Ka+4Kak4KeLIC8g4Kar4KeB4Kar4Ka+4Kak4KeLIOCmreCmvuCmh+CmrOCni+CmqA==\nNephew|4Kat4Ka+4KaHIOCmrOCmviDgpqzgp4vgpqjgp4fgprAg4Kab4KeH4Kay4KeH\nNiece|4Kat4Ka+4KaHIOCmrOCmviDgpqzgp4vgpqjgp4fgprAg4Kau4KeH4Kef4KeH\nRelative|4KaG4Kak4KeN4Kau4KeA4Kef\nRelatives|4KaG4Kak4KeN4Kau4KeA4Kef4Ka44KeN4Kas4Kac4Kao\nAncestor|4Kaq4KeC4Kaw4KeN4Kas4Kaq4KeB4Kaw4KeB4Ka3\nDescendant|4Kas4KaC4Ka24Kan4Kaw\nOrphan|4KaP4Kak4Ka/4Kau\nGuardian|4KaF4Kat4Ka/4Kat4Ka+4Kas4KaV\nStepfather|4Ka44KeOIOCmrOCmvuCmrOCmvg==\nStepmother|4Ka44KeOIOCmruCmvg==\nStepson|4Ka44KeOIOCmm+Cnh+CmsuCnhw==\nStepdaughter|4Ka44KeOIOCmruCnh+Cnn+Cnhw==\nHalf-brother|4Kas4KeI4Kau4Ka+4Kak4KeN4Kaw4KeH4KefLyDgpqzgp4jgpqrgpr/gpqTgp43gprDgp4fgp58g4Kat4Ka+4KaH\nHalf-sister|4Kas4KeI4Kau4Ka+4Kak4KeN4Kaw4KeH4KefLyDgpqzgp4jgpqrgpr/gpqTgp43gprDgp4fgp58g4Kas4KeL4Kao\nFather-in-law|4Ka24KeN4Kas4Ka24KeB4Kaw\nMother-in-law|4Ka24Ka+4Ka24KeB4Kec4Ka/\nBrother-in-law|4Ka24KeN4Kav4Ka+4Kay4KaVIC8g4Kam4KeH4Kas4KawIC8g4Kat4Ka+4Ka24KeB4KawLyDgpqbgp4HgprLgpr7gpq3gpr7gpoc=\nSister-in-law|4Ka24KeN4Kav4Ka+4Kay4Ka/4KaV4Ka+IC8g4Kao4Kao4KamIC8g4Kat4Ka+4Kas4Ka/\nSon-in-law|4Kac4Ka+4Kau4Ka+4KaH\nDaughter-in-law|4Kaq4KeB4Kak4KeN4Kaw4Kas4Kan4KeC\nMarriage|4Kas4Ka/4Kef4KeH\nWedding|4Kas4Ka/4Kef4KeH4KawIOCmheCmqOCngeCmt+CnjeCmoOCmvuCmqA==\nBride|4KaV4Kao4KeH\nGroom|4Kas4Kaw\nEngagement|4Kas4Ka+4KaX4Kam4Ka+4Kao\nDivorce|4Kas4Ka/4Kas4Ka+4Ka54Kas4Ka/4Kaa4KeN4Kab4KeH4Kam\nSeparation|4KaG4Kay4Ka+4Kam4Ka+IOCmpeCmvuCmleCmviAvIOCmrOCmv+CmmuCnjeCmm+Cnh+Cmpg==\nRelationship|4Ka44Kau4KeN4Kaq4Kaw4KeN4KaV\nBond|4Kas4Kao4KeN4Kan4Kao\nLove|4Kat4Ka+4Kay4KeL4Kas4Ka+4Ka44Ka+\nAffection|4Ka44KeN4Kao4KeH4Ka5\nCare|4Kav4Kak4KeN4Kao\nRespect|4Ka44Kau4KeN4Kau4Ka+4Kao\nTrust|4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka4\nSupport|4Ka44Ka54Kav4KeL4KaX4Ka/4Kak4Ka+IC8g4Ka44Kau4Kaw4KeN4Kal4Kao\nUnderstanding|4Kas4KeL4Kad4Ka+4Kaq4Kec4Ka+\nResponsibility|4Kam4Ka+4Kef4Ka/4Kak4KeN4Kas\nDuty|4KaV4Kaw4KeN4Kak4Kas4KeN4Kav\nProtection|4Ka44KeB4Kaw4KaV4KeN4Ka34Ka+\nSecurity|4Kao4Ka/4Kaw4Ka+4Kaq4Kak4KeN4Kak4Ka+\nGuidance|4Kam4Ka/4KaV4Kao4Ka/4Kaw4KeN4Kam4KeH4Ka24Kao4Ka+\nAdvice|4Kaq4Kaw4Ka+4Kau4Kaw4KeN4Ka2\nPermission|4KaF4Kao4KeB4Kau4Kak4Ka/\nDecision|4Ka44Ka/4Kam4KeN4Kan4Ka+4Kao4KeN4Kak\nDiscussion|4KaG4Kay4KeL4Kaa4Kao4Ka+\nArgument|4Kak4Kaw4KeN4KaVIC8g4Kas4Ka/4Kak4Kaw4KeN4KaV\nDisagreement|4Kau4Kak4Kas4Ka/4Kaw4KeL4Kan\nConflict|4Kam4KeN4Kas4Kao4KeN4Kam4KeB\nForgiveness|4KaV4KeN4Ka34Kau4Ka+\nPatience|4Kan4KeI4Kaw4KeN4Kav\nHonesty|4Ka44Kak4Kak4Ka+\nLoyalty|4Kas4Ka/4Ka24KeN4Kas4Ka44KeN4Kak4Kak4Ka+\nKindness|4Kam4Kef4Ka+IC8g4Ka44Kam4KefIOCmhuCmmuCmsOCmow==\nHappiness|4Ka44KeB4KaW\nSadness|4Kam4KeB4KaD4KaW\nEmotion|4KaG4Kas4KeH4KaX\nFeeling|4KaF4Kao4KeB4Kat4KeC4Kak4Ka/\nHousehold|4Ka44KaC4Ka44Ka+4KawIC8g4KaX4KeD4Ka54Ka44KeN4Kal4Ka+4Kay4Ka/\nHousehold expenses|4Ka44KaC4Ka44Ka+4Kaw4KeH4KawIOCmluCmsOCmmg==\nIncome|4KaG4Kef\nExpense|4Kas4KeN4Kav4Kef\nSavings|4Ka44Kae4KeN4Kaa4Kef\nProperty|4Ka44Kau4KeN4Kaq4Kak4KeN4Kak4Ka/\nInheritance|4KaJ4Kak4KeN4Kak4Kaw4Ka+4Kan4Ka/4KaV4Ka+4Kaw\nFamily gathering|4Kaq4Ka+4Kaw4Ka/4Kas4Ka+4Kaw4Ka/4KaVIOCmuOCmruCmvuCmrOCnh+Cmtg==\nFamily reunion|4Kaq4Ka+4Kaw4Ka/4Kas4Ka+4Kaw4Ka/4KaVIOCmquCngeCmqOCmsOCnjeCmruCmv+CmsuCmqOCngA==\nCelebration|4KaJ4Kam4KeN4Kav4Ka+4Kaq4Kao\nTradition|4Kaq4Ka+4Kaw4Ka/4Kas4Ka+4Kaw4Ka/4KaVIOCmkOCmpOCmv+CmueCnjeCmrw==\nCulture|4Ka44KaC4Ka44KeN4KaV4KeD4Kak4Ka/\nUpbringing|4Kay4Ka+4Kay4KaoLeCmquCmvuCmsuCmqA==\nChildhood|4Ka24KeI4Ka24Kas\nAdulthood|4Kaq4KeN4Kaw4Ka+4Kaq4KeN4Kak4Kas4Kef4Ka44KeN4KaVIOCmnOCngOCmrOCmqA==\nPregnancy|4KaX4Kaw4KeN4Kat4Ka+4Kas4Ka44KeN4Kal4Ka+\nBirth|4Kac4Kao4KeN4Kau\nParenthood|4Kaq4Ka/4Kak4Ka+4Kau4Ka+4Kak4Ka+4KawIOCmpuCmvuCnn+Cmv+CmpOCnjeCmrA==\nElderly|4Kas4Kef4Ka44KeN4KaV\nGenerations|4Kaq4KeN4Kaw4Kac4Kao4KeN4Kau4Ka44Kau4KeC4Ka5"],["t03","Friends","4Kas4Kao4KeN4Kan4KeB4Kas4Ka+4Kao4KeN4Kan4Kas","Friend|4Kas4Kao4KeN4Kan4KeB\nFriendship|4Kas4Kao4KeN4Kan4KeB4Kak4KeN4Kas\nBest friend|4Ka44Kas4Kaa4KeH4Kef4KeHIOCmreCmvuCmsuCniyDgpqzgpqjgp43gpqfgp4E=\nClose friend|4KaY4Kao4Ka/4Ka34KeN4KagIOCmrOCmqOCnjeCmp+CngQ==\nChildhood friend|4Ka24KeI4Ka24Kas4KeH4KawIOCmrOCmqOCnjeCmp+CngQ==\nSchool friend|4Ka44KeN4KaV4KeB4Kay4KeH4KawIOCmrOCmqOCnjeCmp+CngQ==\nClassmate|4Ka44Ka54Kaq4Ka+4Kag4KeA\nRoommate|4KaP4KaV4KaHIOCmmOCmsOCnhyDgpqXgpr7gppXgpr4g4Kas4KeN4Kav4KaV4KeN4Kak4Ka/\nColleague|4Ka44Ka54KaV4Kaw4KeN4Kau4KeA\nCompanion|4Ka44KaZ4KeN4KaX4KeA\nPartner|4KaF4KaC4Ka24KeA4Kam4Ka+4KawIC8g4Ka44KaZ4KeN4KaX4KeA\nAcquaintance|4Kaq4Kaw4Ka/4Kaa4Ka/4KakIOCmrOCnjeCmr+CmleCnjeCmpOCmvw==\nStranger|4KaF4Kaq4Kaw4Ka/4Kaa4Ka/4KakIOCmrOCnjeCmr+CmleCnjeCmpOCmvw==\nNeighbor|4Kaq4KeN4Kaw4Kak4Ka/4Kas4KeH4Ka24KeA\nGroup|4Kam4Kay\nGang|4Kas4Kao4KeN4Kan4KeB4Kau4Ka54KayIC8g4Kam4Kay\nCrowd|4Kac4Kao4Kak4Ka+IC8g4Kat4Ka/4Kec\nRelationship|4Ka44Kau4KeN4Kaq4Kaw4KeN4KaV\nBond|4Kas4Kao4KeN4Kan4Kao\nConnection|4Kav4KeL4KaX4Ka+4Kav4KeL4KaXIC8g4Ka44KaC4Kav4KeL4KaX\nMeet|4Kam4KeH4KaW4Ka+IOCmleCmsOCmvg==\nVisit|4Kam4KeH4KaW4Ka+IOCmleCmsOCmpOCnhyDgpq/gpr7gppPgp5/gpr4=\nInvite|4KaG4Kau4Kao4KeN4Kak4KeN4Kaw4KajIOCmnOCmvuCmqOCmvuCmqOCniw==\nJoin|4Kav4KeL4KaXIOCmpuCnh+Cmk+Cnn+Cmvg==\nGather|4KaP4KaV4Kak4KeN4Kaw4Ka/4KakIOCmueCmk+Cnn+Cmvg==\nHang out|4KaP4KaV4Ka44KaZ4KeN4KaX4KeHIOCmuOCmruCnnyDgppXgpr7gpp/gpr7gpqjgp4s=\nChat|4KaX4Kay4KeN4KaqIOCmleCmsOCmviAvIOCmhuCmoeCnjeCmoeCmviDgpqbgp4fgppPgp5/gpr4=\nTalk|4KaV4Kal4Ka+IOCmrOCmsuCmvg==\nDiscuss|4KaG4Kay4KeL4Kaa4Kao4Ka+IOCmleCmsOCmvg==\nShare|4Kat4Ka+4KaX4Ka+4Kat4Ka+4KaX4Ka/IOCmleCmsOCmvg==\nIntroduce|4Kaq4Kaw4Ka/4Kaa4KefIOCmleCmsOCmv+Cnn+CnhyDgpqbgp4fgppPgp5/gpr4=\nContact|4Kav4KeL4KaX4Ka+4Kav4KeL4KaXIOCmleCmsOCmvg==\nCall|4Kar4KeL4KaoIOCmleCmsOCmvg==\nText|4Kau4KeH4Ka44KeH4KacIOCmquCmvuCmoOCmvuCmqOCniw==\nReply|4KaJ4Kak4KeN4Kak4KawIOCmpuCnh+Cmk+Cnn+Cmvg==\nRespond|4Kac4Kas4Ka+4KasIOCmpuCnh+Cmk+Cnn+Cmvg==\nMessage|4Kas4Ka+4Kaw4KeN4Kak4Ka+\nConversation|4KaV4Kal4KeL4Kaq4KaV4Kal4Kao\nGossip|4Kaq4Kaw4Kaa4Kaw4KeN4Kaa4Ka+\nJoke|4KaV4KeM4Kak4KeB4KaV\nLaugh|4Ka54Ka+4Ka44Ka+\nSmile|4Kau4KeB4Kaa4KaV4Ka/IOCmueCmvuCmuOCmvg==\nEnjoy|4KaJ4Kaq4Kat4KeL4KaXIOCmleCmsOCmvg==\nCelebrate|4KaJ4Kam4KeN4Kav4Ka+4Kaq4KaoIOCmleCmsOCmvg==\nTravel|4Kat4KeN4Kaw4Kau4KajIOCmleCmsOCmvg==\nAccompany|4Ka44KaZ4KeN4KaX4KeHIOCmr+CmvuCmk+Cnn+Cmvg==\nHelp|4Ka44Ka+4Ka54Ka+4Kav4KeN4KavIOCmleCmsOCmvg==\nSupport|4Ka44Ka54Kav4KeL4KaX4Ka/4Kak4Ka+IOCmleCmsOCmvg==\nEncourage|4KaJ4KeO4Ka44Ka+4Ka54Ka/4KakIOCmleCmsOCmvg==\nMotivate|4KaF4Kao4KeB4Kaq4KeN4Kaw4Ka+4Kaj4Ka/4KakIOCmleCmsOCmvg==\nTrust|4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka4IOCmleCmsOCmvg==\nBelieve|4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka4IOCmleCmsOCmvg==\nDepend|4Kao4Ka/4Kaw4KeN4Kat4KawIOCmleCmsOCmvg==\nRely on|4Kao4Ka/4Kaw4KeN4Kat4KawIOCmleCmsOCmvg==\nRespect|4Ka44Kau4KeN4Kau4Ka+4KaoIOCmleCmsOCmvg==\nAppreciate|4Kaq4KeN4Kaw4Ka24KaC4Ka44Ka+IOCmleCmsOCmviAvIOCmleCng+CmpOCmnOCnjeCmnuCmpOCmviDgpqrgp43gprDgppXgpr7gprYg4KaV4Kaw4Ka+\nUnderstand|4Kas4KeB4Kad4Kak4KeHIOCmquCmvuCmsOCmvg==\nCare|4Kav4Kak4KeN4KaoIOCmqOCnh+Cmk+Cnn+Cmvg==\nProtect|4Kaw4KaV4KeN4Ka34Ka+IOCmleCmsOCmvg==\nForgive|4KaV4KeN4Ka34Kau4Ka+IOCmleCmsOCmvg==\nApologize|4KaV4KeN4Ka34Kau4Ka+IOCmmuCmvuCmk+Cnn+Cmvg==\nPromise|4Kaq4KeN4Kaw4Kak4Ka/4Ka24KeN4Kaw4KeB4Kak4Ka/IOCmpuCnh+Cmk+Cnn+Cmvg==\nKeep a promise|4Kaq4KeN4Kaw4Kak4Ka/4Ka24KeN4Kaw4KeB4Kak4Ka/IOCmsOCmleCnjeCmt+CmviDgppXgprDgpr4=\nCheat|4Kaq4KeN4Kaw4Kak4Ka+4Kaw4Kaj4Ka+IOCmleCmsOCmvg==\nBetray|4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka44KaY4Ka+4Kak4KaV4Kak4Ka+IOCmleCmsOCmvg==\nLie|4Kau4Ka/4Kal4KeN4Kav4Ka+IOCmrOCmsuCmvg==\nArgue|4Kak4Kaw4KeN4KaVIOCmleCmsOCmvg==\nQuarrel|4Kad4KaX4Kec4Ka+IOCmleCmsOCmvg==\nFight|4Kau4Ka+4Kaw4Ka+4Kau4Ka+4Kaw4Ka/IC8g4Kad4KaX4Kec4Ka+IOCmleCmsOCmvg==\nDisagree|4Kam4KeN4Kas4Ka/4Kau4KakIOCmquCni+Cmt+CmoyDgppXgprDgpr4=\nAgree|4KaP4KaV4Kau4KakIOCmueCmk+Cnn+Cmvg==\nReconcile|4Kau4Ka/4Kaf4Kau4Ka+4KafIOCmleCmsOCmvg==\nMiss|4KaV4Ka+4KaJ4KaV4KeHIOCmruCmqOCnhyDgpqrgp5zgpr4=\nRemember|4Kau4Kao4KeHIOCmsOCmvuCmluCmvg==\nForget|4Kat4KeB4Kay4KeHIOCmr+CmvuCmk+Cnn+Cmvg==\nLonely|4KaP4KaV4Ka+4KaV4KeA\nFriendly|4Kas4Kao4KeN4Kan4KeB4Kak4KeN4Kas4Kaq4KeC4Kaw4KeN4Kaj\nKind|4Kam4Kef4Ka+4Kay4KeB\nHonest|4Ka44KeO\nLoyal|4Kas4Ka/4Ka24KeN4Kas4Ka44KeN4Kak\nFaithful|4KaF4Kao4KeB4KaX4KakIC8g4Kas4Ka/4Ka24KeN4Kas4Ka44KeN4Kak\nHelpful|4Ka44Ka+4Ka54Ka+4Kav4KeN4Kav4KaV4Ka+4Kaw4KeA\nSelfish|4Ka44KeN4Kas4Ka+4Kaw4KeN4Kal4Kaq4Kaw\nRude|4KaF4Kat4Kam4KeN4Kaw\nPolite|4Kat4Kam4KeN4Kaw\nFunny|4Kau4Kac4Ka+4Kaw\nCheerful|4Ka54Ka+4Ka44Ka/4KaW4KeB4Ka24Ka/\nHumorous|4Kaw4Ka44Ka/4KaV4Kak4Ka+4Kaq4KeC4Kaw4KeN4Kaj\nGenerous|4KaJ4Kam4Ka+4Kaw\nReliable|4Kao4Ka/4Kaw4KeN4Kat4Kaw4Kav4KeL4KaX4KeN4Kav\nJealous|4KaI4Kaw4KeN4Ka34Ka+4Kao4KeN4Kas4Ka/4Kak\nGreedy|4Kay4KeL4Kat4KeA\nSelfishness|4Ka44KeN4Kas4Ka+4Kaw4KeN4Kal4Kaq4Kaw4Kak4Ka+\nHappiness|4KaG4Kao4Kao4KeN4Kam\nSadness|4Kam4KeB4KaD4KaW\nExcitement|4KaJ4Kak4KeN4Kak4KeH4Kac4Kao4Ka+IC8g4KaG4Kao4Kao4KeN4Kam\nDisappointment|4Ka54Kak4Ka+4Ka24Ka+\nSecret|4KaX4KeL4Kaq4KaoIOCmleCmpeCmvg==\nMemory|4Ka44KeN4Kau4KeD4Kak4Ka/\nTrustworthiness|4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka44Kav4KeL4KaX4KeN4Kav4Kak4Ka+"],["t04","Office & Job","4KaF4Kar4Ka/4Ka4IOCmkyDgpprgpr7gppXgprDgpr8=","Office|4KaF4Kar4Ka/4Ka4IC8g4KaV4Ka+4Kaw4KeN4Kav4Ka+4Kay4Kef\nJob|4Kaa4Ka+4KaV4Kaw4Ka/\nWork|4KaV4Ka+4Kac\nWorkplace|4KaV4Kaw4KeN4Kau4KaV4KeN4Ka34KeH4Kak4KeN4Kaw\nCompany|4KaV4KeL4Kau4KeN4Kaq4Ka+4Kao4Ka/IC8g4Kaq4KeN4Kaw4Kak4Ka/4Ka34KeN4Kag4Ka+4Kao\nOrganization|4Ka44KaC4Ka44KeN4Kal4Ka+\nInstitution|4Kaq4KeN4Kaw4Kak4Ka/4Ka34KeN4Kag4Ka+4Kao\nEmployee|4KaV4Kaw4KeN4Kau4Kaa4Ka+4Kaw4KeA\nEmployer|4Kao4Ka/4Kef4KeL4KaX4KaV4Kaw4KeN4Kak4Ka+\nStaff|4KaV4Kaw4KeN4Kau4KeA4Ka44Kau4Ka34KeN4Kaf4Ka/\nColleague|4Ka44Ka54KaV4Kaw4KeN4Kau4KeA\nCoworker|4Ka44Ka54KaV4Kaw4KeN4Kau4KeA\nManager|4Kas4KeN4Kav4Kas4Ka44KeN4Kal4Ka+4Kaq4KaV\nSupervisor|4Kak4Kak4KeN4Kak4KeN4Kas4Ka+4Kas4Kan4Ka+4Kef4KaV\nDirector|4Kaq4Kaw4Ka/4Kaa4Ka+4Kay4KaV\nChairman|4Kaa4KeH4Kef4Ka+4Kaw4Kau4KeN4Kav4Ka+4Kao\nCEO|4Kaq4KeN4Kaw4Kan4Ka+4KaoIOCmqOCmv+CmsOCnjeCmrOCmvuCmueCngCDgppXgprDgp43gpq7gppXgprDgp43gpqTgpr4=\nOwner|4Kau4Ka+4Kay4Ka/4KaV\nBoss|4Kas4Ka4IC8g4KaK4Kaw4KeN4Kan4KeN4Kas4Kak4KaoIOCmleCmsOCnjeCmruCmleCmsOCnjeCmpOCmvg==\nAssistant|4Ka44Ka54KaV4Ka+4Kaw4KeA\nSecretary|4Ka44Kaa4Ka/4Kas\nReceptionist|4KaF4Kat4KeN4Kav4Kaw4KeN4Kal4Kao4Ka+4KaV4Ka+4Kaw4KeA\nAccountant|4Ka54Ka/4Ka44Ka+4Kas4Kaw4KaV4KeN4Ka34KaV\nExecutive|4Kao4Ka/4Kaw4KeN4Kas4Ka+4Ka54KeAIOCmleCmsOCnjeCmruCmleCmsOCnjeCmpOCmvg==\nOfficer|4KaV4Kaw4KeN4Kau4KaV4Kaw4KeN4Kak4Ka+\nCandidate|4Kaq4KeN4Kaw4Ka+4Kaw4KeN4Kal4KeA\nApplicant|4KaG4Kas4KeH4Kam4Kao4KaV4Ka+4Kaw4KeA\nVacancy|4Ka24KeC4Kao4KeN4Kav4Kaq4Kam\nRecruitment|4Kao4Ka/4Kef4KeL4KaX4Kaq4KeN4Kaw4KaV4KeN4Kaw4Ka/4Kef4Ka+\nAppointment|4Kao4Ka/4Kef4KeL4KaXIC8g4Ka44Ka+4KaV4KeN4Ka34Ka+4Kak4KeH4KawIOCmqOCmv+CmsOCnjeCmp+CmvuCmsOCmv+CmpCDgprjgpq7gp58=\nApplication|4KaG4Kas4KeH4Kam4Kao\nResume|4Kac4KeA4Kas4Kao4Kas4KeD4Kak4KeN4Kak4Ka+4Kao4KeN4Kak\nCV|4Kac4KeA4Kas4Kao4Kas4KeD4Kak4KeN4Kak4Ka+4Kao4KeN4Kak\nInterview|4Ka44Ka+4KaV4KeN4Ka34Ka+4KeO4KaV4Ka+4Kaw\nQualification|4Kav4KeL4KaX4KeN4Kav4Kak4Ka+\nExperience|4KaF4Kat4Ka/4Kac4KeN4Kae4Kak4Ka+\nSkill|4Kam4KaV4KeN4Ka34Kak4Ka+\nAbility|4Ka44Ka+4Kau4Kaw4KeN4Kal4KeN4Kav\nTalent|4Kaq4KeN4Kaw4Kak4Ka/4Kat4Ka+\nCertificate|4Ka44Kao4Kam4Kaq4Kak4KeN4Kaw\nDegree|4Ka24Ka/4KaV4KeN4Ka34Ka+4KaX4KakIOCmoeCmv+Cml+CnjeCmsOCmvw==\nTraining|4Kaq4KeN4Kaw4Ka24Ka/4KaV4KeN4Ka34Kaj\nInternship|4Ka24Ka/4KaV4KeN4Ka34Ka+4Kao4Kas4Ka/4Ka24Ka/\nProbation|4Kaq4Kaw4KeA4KaV4KeN4Ka34Ka+4Kau4KeC4Kay4KaVIOCmmuCmvuCmleCmsOCmv+CmsCDgprjgpq7gp58=\nSalary|4Kas4KeH4Kak4Kao\nWage|4Kau4Kac4KeB4Kaw4Ka/\nBonus|4Kas4KeL4Kao4Ka+4Ka4\nAllowance|4Kat4Ka+4Kak4Ka+\nCommission|4KaV4Kau4Ka/4Ka24Kao\nIncentive|4Kaq4KeN4Kaw4Kaj4KeL4Kam4Kao4Ka+\nPromotion|4Kaq4Kam4KeL4Kao4KeN4Kao4Kak4Ka/\nDemotion|4Kaq4Kam4Ka+4Kas4Kao4Kak4Ka/\nIncrement|4Kas4KeH4Kak4KaoIOCmrOCng+CmpuCnjeCmp+Cmvw==\nResignation|4Kaq4Kam4Kak4KeN4Kav4Ka+4KaX\nRetirement|4KaF4Kas4Ka44KawIOCml+CnjeCmsOCmueCmow==\nTermination|4Kaa4Ka+4KaV4Kaw4Ka/4KawIOCmheCmrOCmuOCmvuCmqA==\nDismissal|4Kaa4Ka+4KaV4Kaw4Ka/IOCmpeCnh+CmleCnhyDgpqzgprDgppbgpr7gprjgp43gpqQ=\nTransfer|4Kas4Kam4Kay4Ka/\nContract|4Kaa4KeB4KaV4KeN4Kak4Ka/\nAgreement|4Ka44Kau4Kad4KeL4Kak4Ka+IC8g4Kaa4KeB4KaV4KeN4Kak4Ka/\nResponsibility|4Kam4Ka+4Kef4Ka/4Kak4KeN4Kas\nDuty|4KaV4Kaw4KeN4Kak4Kas4KeN4Kav\nTask|4Kao4Ka/4Kaw4KeN4Kam4Ka/4Ka34KeN4KafIOCmleCmvuCmnA==\nAssignment|4Kam4Ka+4Kef4Ka/4Kak4KeN4Kas4Kaq4KeN4Kaw4Ka+4Kaq4KeN4Kak4KaV4Ka+4Kac\nDeadline|4KaV4Ka+4KacIOCmtuCnh+CmtyDgppXgprDgpr7gprAg4Kao4Ka/4Kaw4KeN4Kan4Ka+4Kaw4Ka/4KakIOCmuOCmruCnnw==\nTarget|4Kay4KaV4KeN4Ka34KeN4Kav4Kau4Ka+4Kak4KeN4Kaw4Ka+\nGoal|4Kay4KaV4KeN4Ka34KeN4Kav\nPerformance|4KaV4Kaw4KeN4Kau4Kam4KaV4KeN4Ka34Kak4Ka+\nProductivity|4KaJ4KeO4Kaq4Ka+4Kam4Kao4Ka24KeA4Kay4Kak4Ka+\nEfficiency|4Kam4KaV4KeN4Ka34Kak4Ka+IC8g4KaV4Ka+4Kaw4KeN4Kav4KaV4Ka+4Kaw4Ka/4Kak4Ka+\nAttendance|4KaJ4Kaq4Ka44KeN4Kal4Ka/4Kak4Ka/\nAbsence|4KaF4Kao4KeB4Kaq4Ka44KeN4Kal4Ka/4Kak4Ka/\nLeave|4Kab4KeB4Kaf4Ka/\nHoliday|4Kab4KeB4Kaf4Ka/4KawIOCmpuCmv+CmqA==\nOvertime|4KaF4Kak4Ka/4Kaw4Ka/4KaV4KeN4KakIOCmleCmsOCnjeCmruCmmOCmo+CnjeCmn+Cmvg==\nBreak|4Kas4Ka/4Kaw4Kak4Ka/\nShift|4KaV4Kaw4KeN4Kau4Kaq4Kaw4KeN4KasIC8g4Kah4Ka/4KaJ4Kaf4Ka/4KawIOCmuOCmruCnnw==\nSchedule|4Ka44Kau4Kef4Ka44KeC4Kaa4Ka/\nTimetable|4Ka44Kau4Kef4Kak4Ka+4Kay4Ka/4KaV4Ka+\nMeeting|4Ka44Kat4Ka+LyDgpq7gpr/gpp/gpr/gpoI=\nConference|4Ka44Kau4KeN4Kau4KeH4Kay4Kao\nDiscussion|4KaG4Kay4KeL4Kaa4Kao4Ka+\nPresentation|4KaJ4Kaq4Ka44KeN4Kal4Ka+4Kaq4Kao4Ka+\nReport|4Kaq4KeN4Kaw4Kak4Ka/4Kas4KeH4Kam4Kao\nDocument|4Kao4Kal4Ka/4Kaq4Kak4KeN4Kaw\nFile|4Kar4Ka+4KaH4Kay\nRecord|4Kaw4KeH4KaV4Kaw4KeN4KahLyDgpqjgpqXgpr8=\nNotice|4Kas4Ka/4Kac4KeN4Kae4Kaq4KeN4Kak4Ka/\nAnnouncement|4KaY4KeL4Ka34Kaj4Ka+\nInstruction|4Kao4Ka/4Kaw4KeN4Kam4KeH4Ka24Kao4Ka+\nPolicy|4Kao4KeA4Kak4Ka/4Kau4Ka+4Kay4Ka+\nProcedure|4Kaq4Kam4KeN4Kan4Kak4Ka/\nPermission|4KaF4Kao4KeB4Kau4Kak4Ka/\nApproval|4KaF4Kao4KeB4Kau4KeL4Kam4Kao\nFeedback|4Kau4Kak4Ka+4Kau4KakIC8g4Kaq4KeN4Kaw4Kak4Ka/4KaV4KeN4Kaw4Ka/4Kef4Ka+\nComplaint|4KaF4Kat4Ka/4Kav4KeL4KaX\nCooperation|4Ka44Ka54Kav4KeL4KaX4Ka/4Kak4Ka+\nCommunication|4Kav4KeL4KaX4Ka+4Kav4KeL4KaX\nNegotiation|4KaG4Kay4KeL4Kaa4Kao4Ka+IOCmleCmsOCnhyDgprjgpq7gpp3gp4vgpqTgpr4=\nAchievement|4KaF4Kaw4KeN4Kac4KaoIC8g4Ka44Ka+4Kar4Kay4KeN4Kav"],["t05","Business & Commerce","4Kas4KeN4Kav4Kas4Ka44Ka+IOCmkyDgpqzgpr7gpqPgpr/gppzgp43gpq8=","Business|4Kas4KeN4Kav4Kas4Ka44Ka+\nCommerce|4Kas4Ka+4Kaj4Ka/4Kac4KeN4Kav\nTrade|4Kas4Ka+4Kaj4Ka/4Kac4KeN4KavIC8g4Kas4KeN4Kav4Kas4Ka44Ka+\nEntrepreneur|4KaJ4Kam4KeN4Kav4KeL4KaV4KeN4Kak4Ka+\nEntrepreneurship|4KaJ4Kam4KeN4Kav4KeL4KaV4KeN4Kak4Ka+IOCmueCmk+Cnn+CmvuCmsCDgppXgpr7gprDgp43gpq/gppXgp43gprDgpq4=\nCompany|4KaV4KeL4Kau4KeN4Kaq4Ka+4Kao4Ka/\nOrganization|4Kaq4KeN4Kaw4Kak4Ka/4Ka34KeN4Kag4Ka+4KaoIC8g4Ka44KaC4Ka44KeN4Kal4Ka+\nEnterprise|4Kas4KeN4Kav4Kas4Ka44Ka+4Kef4Ka/4KaVIOCmquCnjeCmsOCmpOCmv+Cmt+CnjeCmoOCmvuCmqA==\nIndustry|4Ka24Ka/4Kay4KeN4Kaq\nFactory|4KaV4Ka+4Kaw4KaW4Ka+4Kao4Ka+\nManufacturer|4KaJ4KeO4Kaq4Ka+4Kam4Kao4KaV4Ka+4Kaw4KeA\nSupplier|4Ka44Kaw4Kas4Kaw4Ka+4Ka54KaV4Ka+4Kaw4KeA\nDistributor|4Kaq4Kaw4Ka/4Kas4KeH4Ka24KaV\nWholesaler|4Kaq4Ka+4KaH4KaV4Ka+4Kaw4Ka/IOCmrOCmv+CmleCnjeCmsOCnh+CmpOCmvg==\nRetailer|4KaW4KeB4Kaa4Kaw4Ka+IOCmrOCmv+CmleCnjeCmsOCnh+CmpOCmvg==\nMerchant|4Kas4KeN4Kav4Kas4Ka44Ka+4Kef4KeA\nTrader|4Kaq4Kaj4KeN4KavIOCmrOCnjeCmr+CmrOCmuOCmvuCnn+CngA==\nCustomer|4KaV4KeN4Kaw4KeH4Kak4Ka+IC8g4KaX4KeN4Kaw4Ka+4Ka54KaV\nConsumer|4Kat4KeL4KaV4KeN4Kak4Ka+\nClient|4Kau4KaV4KeN4KaV4KeH4KayIC8g4KaX4KeN4Kaw4Ka+4Ka54KaV\nProduct|4Kaq4Kaj4KeN4Kav\nService|4Ka44KeH4Kas4Ka+\nGoods|4Kaq4Kaj4KeN4Kav4Ka44Ka+4Kau4KaX4KeN4Kaw4KeA\nCommodity|4Kaq4Kaj4KeN4Kav4Kam4KeN4Kaw4Kas4KeN4Kav\nRaw materials|4KaV4Ka+4KaB4Kaa4Ka+4Kau4Ka+4Kay\nInventory|4Kau4Kac4KeB4KakIOCmquCmo+CnjeCmrw==\nStock|4Kau4Kac4KeB4Kak\nWarehouse|4KaX4KeB4Kam4Ka+4Kau\nMarket|4Kas4Ka+4Kac4Ka+4Kaw\nMarketplace|4Kaq4Kaj4KeN4KavIOCmleCnh+CmqOCmvuCmrOCnh+CmmuCmvuCmsCDgprjgp43gpqXgpr7gpqg=\nMarketing|4Kas4Ka/4Kaq4Kaj4Kao\nAdvertisement|4Kas4Ka/4Kac4KeN4Kae4Ka+4Kaq4Kao\nPromotion|4Kaq4KeN4Kaw4Kaa4Ka+4KawIC8g4Kas4Ka/4KaV4KeN4Kaw4KefIOCmrOCng+CmpuCnjeCmp+Cmvw==\nBrand|4Kas4KeN4Kaw4KeN4Kav4Ka+4Kao4KeN4Kah\nBranding|4Kas4KeN4Kaw4KeN4Kav4Ka+4Kao4KeN4KahIOCmquCmsOCmv+CmmuCmv+CmpOCmvyDgpqTgp4jgprDgpr8=\nReputation|4Ka44KeB4Kao4Ka+4Kau\nCompetition|4Kaq4KeN4Kaw4Kak4Ka/4Kav4KeL4KaX4Ka/4Kak4Ka+\nCompetitor|4Kaq4KeN4Kaw4Kak4Ka/4Kav4KeL4KaX4KeA\nDemand|4Kaa4Ka+4Ka54Ka/4Kam4Ka+\nSupply|4Ka44Kaw4Kas4Kaw4Ka+4Ka5\nProfit|4Kay4Ka+4Kat\nLoss|4KaV4KeN4Ka34Kak4Ka/IC8g4Kay4KeL4KaV4Ka44Ka+4Kao\nRevenue|4Kau4KeL4KafIOCmhuCnnw==\nIncome|4KaG4Kef\nExpense|4Kas4KeN4Kav4Kef\nExpenditure|4KaW4Kaw4KaaL+CmrOCnjeCmr+Cnnw==\nCost|4KaW4Kaw4KaaIC8g4Kau4KeC4Kay4KeN4Kav\nPrice|4Kam4Ka+4Kau\nValue|4Kau4KeC4Kay4KeN4KavIC8g4Kau4Ka+4Kao\nCapital|4Kau4KeC4Kay4Kan4Kao\nInvestment|4Kas4Ka/4Kao4Ka/4Kef4KeL4KaX\nInvestor|4Kas4Ka/4Kao4Ka/4Kef4KeL4KaX4KaV4Ka+4Kaw4KeA\nAsset|4Ka44Kau4KeN4Kaq4Kam\nLiability|4Kam4Ka+4KefIC8g4Kam4KeH4Kao4Ka+\nDebt|4KaL4Kaj\nLoan|4Kan4Ka+4KawIC8g4KaL4Kaj\nInterest|4Ka44KeB4Kam\nBudget|4Kas4Ka+4Kac4KeH4Kaf\nFinance|4KaF4Kaw4KeN4Kal4Kas4KeN4Kav4Kas4Ka44KeN4Kal4Ka+\nFinancial|4KaG4Kaw4KeN4Kal4Ka/4KaV\nTransaction|4Kay4KeH4Kao4Kam4KeH4Kao\nPayment|4KaF4Kaw4KeN4KalIOCmquCmsOCmv+CmtuCni+Cmpw==\nCash|4Kao4KaX4KamIOCmn+CmvuCmleCmvg==\nCredit|4Kas4Ka+4KaV4Ka/4Kak4KeHIOCmleCnh+CmqOCmvuCmrOCnh+CmmuCmviAvIOCmi+Cmo+CmuOCngeCmrOCmv+Cmp+Cmvg==\nDebit|4Ka54Ka/4Ka44Ka+4KasIOCmpeCnh+CmleCnhyDgpp/gpr7gppXgpr4g4KaV4Kaw4KeN4Kak4Kao\nInvoice|4Kaq4Kaj4KeN4Kav4KeH4KawIOCmruCnguCmsuCnjeCmr+CmpOCmvuCmsuCmv+CmleCmvuCmuOCmuSDgpqzgpr/gprI=\nReceipt|4Kaw4Ka44Ka/4Kam\nBill|4Kas4Ka/4Kay\nAccount|4Ka54Ka/4Ka44Ka+4Kas\nAccounting|4Ka54Ka/4Ka44Ka+4Kas4Kaw4KaV4KeN4Ka34Kaj\nAccountant|4Ka54Ka/4Ka44Ka+4Kas4Kaw4KaV4KeN4Ka34KaV\nBank|4Kas4KeN4Kav4Ka+4KaC4KaV\nBanking|4Kas4KeN4Kav4Ka+4KaC4KaV4Ka/4KaCIOCmleCmvuCmsOCnjeCmr+CmleCnjeCmsOCmrg==\nDeposit|4Kac4Kau4Ka+\nWithdrawal|4Kaf4Ka+4KaV4Ka+IOCmieCmpOCnjeCmpOCni+CmsuCmqA==\nBalance|4KaF4Kas4Ka24Ka/4Ka34KeN4KafIOCmn+CmvuCmleCmviAvIOCmreCmvuCmsOCmuOCmvuCmruCnjeCmrw==\nTax|4KaV4Kaw\nVAT|4Kau4KeC4Kay4KeN4KavIOCmuOCmguCmr+Cni+CmnOCmqCDgppXgprA=\nCustoms|4Ka24KeB4Kay4KeN4KaVIOCmrOCmv+CmreCmvuCmly/gprbgp4HgprLgp43gppU=\nExport|4Kaw4Kaq4KeN4Kak4Ka+4Kao4Ka/\nImport|4KaG4Kau4Kam4Ka+4Kao4Ka/\nShipment|4Kaq4Kaj4KeN4KavIOCmmuCmvuCmsuCmvuCmqA==\nDelivery|4Kaq4Kaj4KeN4KavIOCmquCnjOCmgeCmm+CnhyDgpqbgp4fgppPgp5/gpr4=\nPackaging|4Kau4KeL4Kec4KaV4Kac4Ka+4Kak4KaV4Kaw4Kaj\nOrder|4KaF4Kaw4KeN4Kah4Ka+4KawIC8g4Kar4Kaw4Kau4Ka+4Ka2\nPurchase|4KaV4KeN4Kaw4Kef\nSale|4Kas4Ka/4KaV4KeN4Kaw4Kef\nBargain|4Kam4Kaw4Kam4Ka+4Kau\nDiscount|4Kab4Ka+4Kec\nWholesale|4Kaq4Ka+4KaH4KaV4Ka+4Kaw4Ka/\nRetail|4KaW4KeB4Kaa4Kaw4Ka+\nContract|4Kaa4KeB4KaV4KeN4Kak4Ka/\nAgreement|4Ka44Kau4Kad4KeL4Kak4Ka+IC8g4Kaa4KeB4KaV4KeN4Kak4Ka/\nPartnership|4KaF4KaC4Ka24KeA4Kam4Ka+4Kaw4Kak4KeN4Kas\nShareholder|4Ka24KeH4Kef4Ka+4Kaw4Ka54KeL4Kay4KeN4Kah4Ka+4Kaw\nNegotiation|4KaG4Kay4KeL4Kaa4Kao4Ka+IOCmleCmsOCnhyDgprjgpq7gpp3gp4vgpqTgpr4=\nStrategy|4KaV4KeM4Ka24Kay\nExpansion|4Ka44Kau4KeN4Kaq4KeN4Kaw4Ka44Ka+4Kaw4Kaj\nFranchise|4Kar4KeN4Kaw4KeN4Kav4Ka+4Kae4KeN4Kaa4Ka+4KaH4Kac4Ka/\nBankruptcy|4Kam4KeH4KaJ4Kay4Ka/4Kef4Ka+4Kak4KeN4Kas"],["t06","Shopping","4KaV4KeH4Kao4Ka+4KaV4Ka+4Kaf4Ka+","Shopping|4KaV4KeH4Kao4Ka+4KaV4Ka+4Kaf4Ka+\nShop|4Kam4KeL4KaV4Ka+4Kao\nStore|4Kam4KeL4KaV4Ka+4KaoIOCmrOCmv+CmquCmo+Cmv+CmleCnh+CmqOCnjeCmpuCnjeCmsC8=\nSupermarket|4Ka44KeB4Kaq4Ka+4Kaw4Kau4Ka+4Kaw4KeN4KaV4KeH4Kaf\nMarketplace|4Kas4Ka+4Kac4Ka+4Kaw\nShopping mall|4Kas4Ka/4Kaq4Kaj4Ka/4Kas4Ka/4Kak4Ka+4Kao\nDepartment store|4Kas4Ka/4Kat4Ka/4Kao4KeN4KaoIOCmquCmo+CnjeCmr+Cnh+CmsCDgpqzgp5wg4Kam4KeL4KaV4Ka+4Kao\nGrocery|4Kau4KeB4Kam4Ka/4KaW4Ka+4Kao4Ka+4KawIOCmquCmo+CnjeCmrw==\nGroceries|4Kao4Ka/4Kak4KeN4Kav4Kaq4KeN4Kaw4Kef4KeL4Kac4Kao4KeA4KefIOCmluCmvuCmpuCnjeCmr+CmuOCmvuCmruCml+CnjeCmsOCngA==\nCustomer|4KaV4KeN4Kaw4KeH4Kak4Ka+\nShopkeeper|4Kam4KeL4KaV4Ka+4Kao4Kam4Ka+4Kaw\nSeller|4Kas4Ka/4KaV4KeN4Kaw4KeH4Kak4Ka+\nBuyer|4KaV4KeN4Kaw4KeH4Kak4Ka+\nCashier|4KaV4KeN4Kav4Ka+4Ka24Ka/4Kef4Ka+4Kaw\nSalesperson|4Kas4Ka/4KaV4KeN4Kaw4Kef4KaV4Kaw4KeN4Kau4KeA\nProduct|4Kaq4Kaj4KeN4Kav\nItem|4Kac4Ka/4Kao4Ka/4Ka4IC8g4Kaq4Kaj4KeN4Kav\nGoods|4Kaq4Kaj4KeN4Kav4Ka44Ka+4Kau4KaX4KeN4Kaw4KeA\nBrand|4Kas4KeN4Kaw4KeN4Kav4Ka+4Kao4KeN4Kah\nQuality|4KaX4KeB4Kaj4KaX4KakIOCmruCmvuCmqA==\nQuantity|4Kaq4Kaw4Ka/4Kau4Ka+4Kaj\nPrice|4Kam4Ka+4Kau\nCost|4KaW4Kaw4KaaIC8g4Kau4KeC4Kay4KeN4Kav\nValue|4Kau4KeC4Kay4KeN4Kav\nCheap|4Ka44Ka44KeN4Kak4Ka+\nExpensive|4Kam4Ka+4Kau4Ka/\nAffordable|4Ka44Ka+4Kan4KeN4Kav4KeH4KawIOCmruCmp+CnjeCmr+Cnhw==\nReasonable|4Kav4KeB4KaV4KeN4Kak4Ka/4Ka44KaC4KaX4Kak\nDiscount|4Kau4KeC4Kay4KeN4Kav4Kab4Ka+4Kec\nOffer|4Kas4Ka/4Ka24KeH4Ka3IOCmm+CmvuCnnCAvIOCmquCnjeCmsOCmuOCnjeCmpOCmvuCmrA==\nSale|4Kas4Ka/4KaV4KeN4Kaw4KefIC8g4Kab4Ka+4Kec4KeH4KawIOCmrOCmv+CmleCnjeCmsOCmvw==\nBargain|4Kam4Kaw4Kam4Ka+4Kau\nNegotiation|4Kam4Kaw4KaV4Ka34Ka+4KaV4Ka34Ka/\nWholesale|4Kaq4Ka+4KaH4KaV4Ka+4Kaw4Ka/\nRetail|4KaW4KeB4Kaa4Kaw4Ka+\nOriginal|4KaG4Ka44Kay\nDuplicate|4Kao4KaV4Kay\nFake|4Kat4KeB4Kef4Ka+\nGenuine|4KaW4Ka+4KaB4Kaf4Ka/IC8g4KaG4Ka44Kay\nAvailable|4Kaq4Ka+4KaT4Kef4Ka+IOCmr+CmvuCmmuCnjeCmm+Cnhw==\nUnavailable|4Kaq4Ka+4KaT4Kef4Ka+IOCmr+CmvuCmmuCnjeCmm+CnhyDgpqjgpr4=\nIn stock|4Kau4Kac4KeB4KakIOCmhuCmm+Cnhw==\nOut of stock|4Kau4Kac4KeB4KakIOCmqOCnh+Cmhw==\nPurchase|4KaV4KeN4Kaw4Kef\nBuy|4KaV4KeH4Kao4Ka+\nSell|4Kas4Ka/4KaV4KeN4Kaw4Ka/IOCmleCmsOCmvg==\nExchange|4Kas4Kam4KayIOCmleCmsOCmvg==\nReturn|4Kar4KeH4Kaw4KakIOCmpuCnh+Cmk+Cnn+Cmvg==\nRefund|4Kaf4Ka+4KaV4Ka+IOCmq+Cnh+CmsOCmpA==\nReplace|4Kaq4Kaw4Ka/4Kas4Kaw4KeN4Kak4KeHIOCmheCmqOCnjeCmryDgpqrgpqPgp43gpq8g4Kam4KeH4KaT4Kef4Ka+\nReceipt|4Kaw4Ka44Ka/4Kam\nBill|4Kas4Ka/4Kay\nInvoice|4Kaa4Ka+4Kay4Ka+4KaoIC8g4Kau4KeC4Kay4KeN4Kav4Ka44KaC4Kas4Kay4Ka/4KakIOCmrOCmv+Cmsg==\nCash|4Kao4KaX4KamIOCmn+CmvuCmleCmvg==\nCashless|4Kao4KaX4Kam4Kas4Ka/4Ka54KeA4Kao\nPayment|4KaF4Kaw4KeN4KalIOCmquCmsOCmv+CmtuCni+Cmpw==\nCash payment|4Kao4KaX4Kam4KeHIOCmquCnh+CmruCnh+CmqOCnjeCmnw==\nOnline payment|4KaF4Kao4Kay4Ka+4KaH4KaoIOCmquCnh+CmruCnh+CmqOCnjeCmnw==\nCard|4KaV4Ka+4Kaw4KeN4Kah\nDebit card|4Kah4KeH4Kas4Ka/4KafIOCmleCmvuCmsOCnjeCmoQ==\nCredit card|4KaV4KeN4Kaw4KeH4Kah4Ka/4KafIOCmleCmvuCmsOCnjeCmoQ==\nWallet|4Kau4Ka+4Kao4Ka/4Kas4KeN4Kav4Ka+4KaX\nDigital wallet|4Kah4Ka/4Kac4Ka/4Kaf4Ka+4KayIOCmk+Cnn+CmvuCmsuCnh+Cmnw==\nChange|4Kat4Ka+4KaZ4Kak4Ka/IOCmn+CmvuCmleCmvg==\nBalance|4KaF4Kas4Ka24Ka/4Ka34KeN4KafIOCmn+CmvuCmleCmvg==\nPackaging|4Kau4KeL4Kec4KaV4Kac4Ka+4Kak4KaV4Kaw4Kaj\nPacket|4Kaq4KeN4Kav4Ka+4KaV4KeH4Kaf\nBag|4Kas4KeN4Kav4Ka+4KaX\nBasket|4Kad4KeB4Kec4Ka/\nCart|4Kaq4Kaj4KeN4KavIOCmrOCmueCmqOCnh+CmsCDgpp/gp43gprDgprLgpr8=\nTrolley|4Kaa4Ka+4KaV4Ka+4KawIOCmn+CnjeCmsOCmsuCmvw==\nCounter|4KaV4Ka+4KaJ4Kao4KeN4Kaf4Ka+4Kaw\nQueue|4Ka44Ka+4Kaw4Ka/\nWaiting|4KaF4Kaq4KeH4KaV4KeN4Ka34Ka+\nFitting room|4Kaq4KeL4Ka24Ka+4KaVIOCmquCmsOCmliDgppXgprDgpr7gprAg4KaV4KaV4KeN4Ka3\nTrial|4Kaq4Kaw4KaWIOCmleCmsOCmvg==\nSize|4Kau4Ka+4KaqIC8g4KaG4KaV4Ka+4Kaw\nSmall|4Kab4KeL4Kaf\nMedium|4Kau4Ka+4Kad4Ka+4Kaw4Ka/\nLarge|4Kas4Kec\nExtra large|4KaF4Kak4Ka/4Kaw4Ka/4KaV4KeN4KakIOCmrOCnnA==\nColor|4Kaw4KaC\nDesign|4Kao4KaV4Ka24Ka+\nStyle|4Kan4Kaw4KaoIC8g4Ka24KeI4Kay4KeA\nMaterial|4KaJ4Kaq4Ka+4Kam4Ka+4KaoIC8g4KaV4Ka+4Kaq4Kec4KeH4KawIOCmp+CmsOCmqA==\nFabric|4KaV4Ka+4Kaq4Kec\nCotton|4Ka44KeB4Kak4Ka/IOCmleCmvuCmquCnnA==\nLeather|4Kaa4Ka+4Kau4Kec4Ka+\nDurable|4Kaf4KeH4KaV4Ka44KaH\nComfortable|4KaG4Kaw4Ka+4Kau4Kam4Ka+4Kef4KaV\nDefective|4Kak4KeN4Kaw4KeB4Kaf4Ka/4Kaq4KeC4Kaw4KeN4Kaj\nDamaged|4KaV4KeN4Ka34Kak4Ka/4KaX4KeN4Kaw4Ka44KeN4Kak\nExpiry date|4Kau4KeH4Kef4Ka+4KamIOCmtuCnh+CmtyDgprngppPgp5/gpr7gprAg4Kak4Ka+4Kaw4Ka/4KaW\nWarranty|4Kaq4Kaj4KeN4Kav4KeH4KawIOCmk+Cnn+CmvuCmsOCnh+CmqOCnjeCmn+Cmvw==\nGuarantee|4KaX4KeN4Kav4Ka+4Kaw4Ka+4Kao4KeN4Kaf4Ka/\nDelivery|4Kaq4Kaj4KeN4KavIOCmquCnjOCmgeCmm+CnhyDgpqbgp4fgppPgp5/gpr4=\nShipping|4Kaq4Kaj4KeN4KavIOCmquCmvuCmoOCmvuCmqOCni+CmsCDgpqzgp43gpq/gpqzgprjgp43gpqXgpr4=\nOrder|4KaF4Kaw4KeN4Kah4Ka+4Kaw\nTracking|4Kaq4Kaj4KeN4Kav4KeH4KawIOCmheCmrOCmuOCnjeCmpeCmvuCmqCDgpoXgpqjgp4HgprjgprDgpqM=\nSeller rating|4Kas4Ka/4KaV4KeN4Kaw4KeH4Kak4Ka+4KawIOCmsOCnh+Cmn+Cmv+Cmgg=="],["t07","Travel","4Kat4KeN4Kaw4Kau4Kaj","Travel|4Kat4KeN4Kaw4Kau4KajIOCmleCmsOCmvg==\nJourney|4Kav4Ka+4Kak4KeN4Kaw4Ka+\nTrip|4Ka44Kar4Kaw\nTour|4Kat4KeN4Kaw4Kau4KajIC8g4Kaq4Kaw4KeN4Kav4Kaf4Kao\nTourist|4Kaq4Kaw4KeN4Kav4Kaf4KaV\nPassenger|4Kav4Ka+4Kak4KeN4Kaw4KeA\nTraveler|4Kat4KeN4Kaw4Kau4Kaj4KaV4Ka+4Kaw4KeA\nDestination|4KaX4Kao4KeN4Kak4Kas4KeN4Kav\nLocation|4KaF4Kas4Ka44KeN4Kal4Ka+4Kao\nRoute|4Kaq4KalLyDgprDgp4Hgpp8=\nDirection|4Kam4Ka/4KaV4Kao4Ka/4Kaw4KeN4Kam4KeH4Ka24Kao4Ka+\nDistance|4Kam4KeC4Kaw4Kak4KeN4Kas\nMap|4Kau4Ka+4Kao4Kaa4Ka/4Kak4KeN4Kaw\nTicket|4Kaf4Ka/4KaV4Ka/4Kaf\nPassport|4Kaq4Ka+4Ka44Kaq4KeL4Kaw4KeN4Kaf\nVisa|4Kat4Ka/4Ka44Ka+\nLuggage|4Kat4KeN4Kaw4Kau4Kaj4KeH4KawIOCmruCmvuCmsuCmquCmpOCnjeCmsA==\nBaggage|4Kau4Ka+4Kay4Kaq4Kak4KeN4Kaw\nSuitcase|4Ka44KeN4Kav4KeB4Kaf4KaV4KeH4Ka4\nBackpack|4Kaq4Ka/4Kag4KeHIOCmrOCmueCmqOCmr+Cni+Cml+CnjeCmryDgpqzgp43gpq/gpr7gppc=\nAirport|4Kas4Ka/4Kau4Ka+4Kao4Kas4Kao4KeN4Kam4Kaw\nAirplane|4Kas4Ka/4Kau4Ka+4Kao\nFlight|4Kar4KeN4Kay4Ka+4KaH4Kaf\nPilot|4Kas4Ka/4Kau4Ka+4Kao4Kaa4Ka+4Kay4KaV\nCrew|4KaV4Kaw4KeN4Kau4KeA4Kam4Kay\nRailway|4Kaw4KeH4Kay4Kaq4Kal\nStation|4Ka44KeN4Kaf4KeH4Ka24Kao\nPlatform|4Kaq4KeN4Kay4KeN4Kav4Ka+4Kaf4Kar4Kaw4KeN4Kau\nTrain|4Kaf4KeN4Kaw4KeH4Kao\nBus|4Kas4Ka+4Ka4\nBus stop|4Kas4Ka+4Ka44Ka44KeN4Kaf4Kaq\nTaxi|4Kaf4KeN4Kav4Ka+4KaV4KeN4Ka44Ka/\nRickshaw|4Kaw4Ka/4KaV4Ka24Ka+\nMotorcycle|4Kau4KeL4Kaf4Kaw4Ka44Ka+4KaH4KaV4KeH4Kay\nBicycle|4Ka44Ka+4KaH4KaV4KeH4Kay\nCar|4KaX4Ka+4Kec4Ka/\nShip|4Kac4Ka+4Ka54Ka+4Kac\nBoat|4Kao4KeM4KaV4Ka+\nFerry|4Kar4KeH4Kaw4Ka/\nHarbor|4Kaq4KeL4Kak4Ka+4Ka24KeN4Kaw4Kef\nHotel|4Ka54KeL4Kaf4KeH4Kay\nMotel|4Kau4KeL4Kaf4KeH4Kay\nResort|4KaF4Kas4KaV4Ka+4Ka24Kav4Ka+4Kaq4KaoIOCmleCnh+CmqOCnjeCmpuCnjeCmsA==\nHostel|4Ka54KeL4Ka44KeN4Kaf4KeH4Kay\nReception|4KaF4Kat4KeN4Kav4Kaw4KeN4Kal4Kao4Ka+IOCmoeCnh+CmuOCnjeCmlQ==\nReservation|4KaG4KaX4Ka+4KauIOCmrOCngeCmleCmv+Cmgg==\nBooking|4Kas4KeB4KaV4Ka/4KaC\nCheck-in|4Kaq4KeN4Kaw4Kas4KeH4Ka2IOCmqOCmv+CmrOCmqOCnjeCmp+CmqA==\nCheck-out|4Kaq4KeN4Kaw4Ka44KeN4Kal4Ka+4KaoIOCmqOCmv+CmrOCmqOCnjeCmp+CmqA==\nRoom|4KaV4KaV4KeN4Ka3\nSingle room|4KaP4KaVIOCmrOCnjeCmr+CmleCnjeCmpOCmv+CmsCDgppXgppXgp43gprc=\nDouble room|4Kam4KeB4KaHIOCmrOCnjeCmr+CmleCnjeCmpOCmv+CmsCDgppXgppXgp43gprc=\nBed|4Kas4Ka/4Kab4Ka+4Kao4Ka+\nBathroom|4KaX4KeL4Ka44Kay4KaW4Ka+4Kao4Ka+\nRestaurant|4Kaw4KeH4Ka44KeN4Kak4KeL4Kaw4Ka+4KaB\nMenu|4KaW4Ka+4Kas4Ka+4Kaw4KeH4KawIOCmpOCmvuCmsuCmv+CmleCmvg==\nBreakfast|4Ka44KaV4Ka+4Kay4KeH4KawIOCmqOCmvuCmtuCmpOCmvg==\nLunch|4Kam4KeB4Kaq4KeB4Kaw4KeH4KawIOCmluCmvuCmrOCmvuCmsA==\nDinner|4Kaw4Ka+4Kak4KeH4KawIOCmluCmvuCmrOCmvuCmsA==\nGuide|4Kaq4Kal4Kaq4KeN4Kaw4Kam4Kaw4KeN4Ka24KaV\nTour guide|4Kaq4Kaw4KeN4Kav4Kaf4KaVIOCml+CmvuCmh+CmoQ==\nTourist spot|4Kaq4Kaw4KeN4Kav4Kaf4Kao4KaV4KeH4Kao4KeN4Kam4KeN4Kaw\nMuseum|4Kac4Ka+4Kam4KeB4KaY4Kaw\nMonument|4Ka44KeN4Kau4KeD4Kak4Ka/4Ka44KeN4Kak4Kau4KeN4Kat\nBeach|4Ka44Kau4KeB4Kam4KeN4Kaw4Ka44KeI4KaV4Kak\nMountain|4Kaq4Ka+4Ka54Ka+4Kec\nForest|4Kas4Kao\nIsland|4Kam4KeN4Kas4KeA4Kaq\nRiver|4Kao4Kam4KeA\nWaterfall|4Kac4Kay4Kaq4KeN4Kaw4Kaq4Ka+4Kak\nVillage|4KaX4KeN4Kaw4Ka+4Kau\nCity|4Ka24Ka54Kaw\nCountry|4Kam4KeH4Ka2\nBorder|4Ka44KeA4Kau4Ka+4Kao4KeN4Kak\nCustoms|4Ka24KeB4Kay4KeN4KaVIOCmrOCmv+CmreCmvuCmlw==\nImmigration|4KaF4Kat4Ka/4Kas4Ka+4Ka44KaoIOCmrOCmv+CmreCmvuCmlw==\nSecurity|4Kao4Ka/4Kaw4Ka+4Kaq4Kak4KeN4Kak4Ka+\nEmergency|4Kac4Kaw4KeB4Kaw4Ka/IOCmheCmrOCmuOCnjeCmpeCmvg==\nAccident|4Kam4KeB4Kaw4KeN4KaY4Kaf4Kao4Ka+\nTraffic|4Kav4Ka+4KaoIOCmmuCmsuCmvuCmmuCmsg==\nTraffic jam|4Kav4Ka+4Kao4Kac4Kaf\nFuel|4Kac4KeN4Kas4Ka+4Kay4Ka+4Kao4Ka/\nPetrol|4Kaq4KeH4Kaf4KeN4Kaw4KeL4Kay\nDriver|4Kaa4Ka+4Kay4KaV\nFare|4Kat4Ka+4Kec4Ka+\nRent|4Kat4Ka+4Kec4Ka+\nCost|4KaW4Kaw4Kaa\nExpense|4Kas4KeN4Kav4Kef\nCheap|4Ka44Ka44KeN4Kak4Ka+\nExpensive|4Kam4Ka+4Kau4Ka/\nComfortable|4KaG4Kaw4Ka+4Kau4Kam4Ka+4Kef4KaV\nCrowded|4Kat4Ka/4Kec4Kaq4KeC4Kaw4KeN4Kaj\nBeautiful|4Ka44KeB4Kao4KeN4Kam4Kaw\nNearby|4KaV4Ka+4Kab4Ka+4KaV4Ka+4Kab4Ka/\nAbroad|4Kas4Ka/4Kam4KeH4Ka24KeH\nOverseas|4Kas4Ka/4Kam4KeH4Ka24KeHIC8g4Ka44Kau4KeB4Kam4KeN4Kaw4Kaq4Ka+4Kaw4KeH4KawIOCmpuCnh+CmtuCnhw==\nArrive|4Kaq4KeM4KaB4Kab4Ka+4Kao4KeL\nDepart|4Kaw4KaT4Kao4Ka+IOCmueCmk+Cnn+Cmvg==\nExplore|4KaY4KeB4Kaw4KeHIOCmpuCnh+CmluCmviAvIOCmheCmqOCngeCmuOCmqOCnjeCmp+CmvuCmqCDgppXgprDgpr4=\nReturn|4Kar4Ka/4Kaw4KeHIOCmhuCmuOCmvg=="],["t08","Education","4Ka24Ka/4KaV4KeN4Ka34Ka+","Education|4Ka24Ka/4KaV4KeN4Ka34Ka+\nStudent|4Ka24Ka/4KaV4KeN4Ka34Ka+4Kaw4KeN4Kal4KeA\nTeacher|4Ka24Ka/4KaV4KeN4Ka34KaV\nHeadmaster|4Kaq4KeN4Kaw4Kan4Ka+4KaoIOCmtuCmv+CmleCnjeCmt+CmlQ==\nPrincipal|4KaF4Kan4KeN4Kav4KaV4KeN4Ka3\nProfessor|4KaF4Kan4KeN4Kav4Ka+4Kaq4KaV\nLecturer|4Kaq4KeN4Kaw4Kat4Ka+4Ka34KaV\nInstructor|4Kaq4KeN4Kaw4Ka24Ka/4KaV4KeN4Ka34KaV\nClassmate|4Ka44Ka54Kaq4Ka+4Kag4KeA\nClass|4Ka24KeN4Kaw4KeH4Kaj4Ka/L+CmleCnjeCmsuCmvuCmuA==\nClassroom|4Ka24KeN4Kaw4KeH4Kaj4Ka/4KaV4KaV4KeN4Ka3\nSchool|4Kas4Ka/4Kam4KeN4Kav4Ka+4Kay4Kef\nCollege|4Kau4Ka54Ka+4Kas4Ka/4Kam4KeN4Kav4Ka+4Kay4Kef\nUniversity|4Kas4Ka/4Ka24KeN4Kas4Kas4Ka/4Kam4KeN4Kav4Ka+4Kay4Kef\nInstitute|4Kaq4KeN4Kaw4Kak4Ka/4Ka34KeN4Kag4Ka+4Kao\nAcademy|4Ka24Ka/4KaV4KeN4Ka34Ka+4Kaq4KeN4Kaw4Kak4Ka/4Ka34KeN4Kag4Ka+4Kao\nKindergarten|4Ka24Ka/4Ka24KeB4Ka24Ka/4KaV4KeN4Ka34Ka+4KaV4KeH4Kao4KeN4Kam4KeN4Kaw\nLibrary|4KaX4KeN4Kaw4Kao4KeN4Kal4Ka+4KaX4Ka+4Kaw\nLaboratory|4Kaq4Kaw4KeA4KaV4KeN4Ka34Ka+4KaX4Ka+4Kaw\nPlayground|4KaW4KeH4Kay4Ka+4KawIOCmruCmvuCmoA==\nBook|4Kas4KaH\nNotebook|4KaW4Ka+4Kak4Ka+\nTextbook|4Kaq4Ka+4Kag4KeN4Kav4Kas4KaH\nDictionary|4KaF4Kat4Ka/4Kan4Ka+4Kao\nPen|4KaV4Kay4Kau\nPencil|4Kaq4KeH4Kao4KeN4Ka44Ka/4Kay\nEraser|4Kaw4Ka+4Kas4Ka+4Kaw\nRuler|4Ka44KeN4KaV4KeH4Kay\nSharpener|4Kaq4KeH4Kao4KeN4Ka44Ka/4KayIOCmleCmvuCmn+CmvuCmsA==\nBlackboard|4Kas4KeN4Kay4oCN4KeN4Kav4Ka+4KaV4Kas4KeL4Kaw4KeN4Kah\nWhiteboard|4Ka44Ka+4Kam4Ka+IOCmrOCni+CmsOCnjeCmoQ==\nChalk|4Kaa4KaV\nMarker|4Kau4Ka+4Kaw4KeN4KaV4Ka+4Kaw\nDesk|4Kaq4Kec4Ka+4KawIOCmn+Cnh+CmrOCmv+Cmsg==\nChair|4Kaa4KeH4Kef4Ka+4Kaw\nLesson|4Kaq4Ka+4Kag\nSubject|4Kas4Ka/4Ka34Kef\nMathematics|4KaX4Kaj4Ka/4Kak\nScience|4Kas4Ka/4Kac4KeN4Kae4Ka+4Kao\nEnglish|4KaH4KaC4Kaw4KeH4Kac4Ka/\nGrammar|4Kas4KeN4Kav4Ka+4KaV4Kaw4Kaj\nLiterature|4Ka44Ka+4Ka54Ka/4Kak4KeN4Kav\nHistory|4KaH4Kak4Ka/4Ka54Ka+4Ka4\nGeography|4Kat4KeC4KaX4KeL4Kay\nBiology|4Kac4KeA4Kas4Kas4Ka/4Kac4KeN4Kae4Ka+4Kao\nChemistry|4Kaw4Ka44Ka+4Kef4Kao\nPhysics|4Kaq4Kam4Ka+4Kaw4KeN4Kal4Kas4Ka/4Kac4KeN4Kae4Ka+4Kao\nReligion|4Kan4Kaw4KeN4Kau4Ka24Ka/4KaV4KeN4Ka34Ka+\nComputer|4KaV4Kau4KeN4Kaq4Ka/4KaJ4Kaf4Ka+4Kaw\nKnowledge|4Kac4KeN4Kae4Ka+4Kao\nLearning|4Ka24KeH4KaW4Ka+\nTeaching|4Ka24Ka/4KaV4KeN4Ka34Ka+4Kam4Ka+4Kao\nStudy|4Kaq4Kec4Ka+4Ka24KeL4Kao4Ka+\nReading|4Kaq4Kec4Ka+\nWriting|4Kay4KeH4KaW4Ka+\nSpeaking|4KaV4Kal4Ka+IOCmrOCmsuCmvg==\nListening|4Ka24KeL4Kao4Ka+\nPronunciation|4KaJ4Kaa4KeN4Kaa4Ka+4Kaw4Kaj\nVocabulary|4Ka24Kas4KeN4Kam4Kat4Ka+4Kao4KeN4Kah4Ka+4Kaw\nTranslation|4KaF4Kao4KeB4Kas4Ka+4Kam\nMeaning|4KaF4Kaw4KeN4Kal\nExplanation|4Kas4KeN4Kav4Ka+4KaW4KeN4Kav4Ka+\nExample|4KaJ4Kam4Ka+4Ka54Kaw4Kaj\nQuestion|4Kaq4KeN4Kaw4Ka24KeN4Kao\nAnswer|4KaJ4Kak4KeN4Kak4Kaw\nExamination|4Kaq4Kaw4KeA4KaV4KeN4Ka34Ka+\nExam|4Kaq4Kaw4KeA4KaV4KeN4Ka34Ka+\nTest|4Kav4Ka+4Kaa4Ka+4KaHIC8g4Kaq4Kaw4KeA4KaV4KeN4Ka34Ka+\nQuiz|4Ka44KaC4KaV4KeN4Ka34Ka/4Kaq4KeN4Kak4Kaq4Kaw4KeA4KaV4KeN4Ka34Ka+\nResult|4Kar4Kay4Ka+4Kar4Kay\nMark|4Kao4Kau4KeN4Kas4Kaw\nGrade|4KaX4KeN4Kaw4KeH4Kah\nCertificate|4Ka44Kao4Kam4Kaq4Kak4KeN4Kaw\nDegree|4Kah4Ka/4KaX4KeN4Kaw4Ka/\nDiploma|4Kah4Ka/4Kaq4KeN4Kay4KeL4Kau4Ka+\nScholarship|4Kas4KeD4Kak4KeN4Kak4Ka/\nAdmission|4Kat4Kaw4KeN4Kak4Ka/\nAttendance|4KaJ4Kaq4Ka44KeN4Kal4Ka/4Kak4Ka/\nAbsence|4KaF4Kao4KeB4Kaq4Ka44KeN4Kal4Ka/4Kak4Ka/\nHomework|4Kas4Ka+4Kec4Ka/4KawIOCmleCmvuCmnA==\nAssignment|4Kao4Ka/4Kaw4KeN4Kan4Ka+4Kaw4Ka/4KakIOCmleCmvuCmnA==\nProject|4Kaq4KeN4Kaw4KaV4Kay4KeN4Kaq\nResearch|4KaX4Kas4KeH4Ka34Kaj4Ka+\nRevision|4Kaq4KeB4Kao4Kaw4Ka+4Kas4KeD4Kak4KeN4Kak4Ka/\nPractice|4KaF4Kao4KeB4Ka24KeA4Kay4Kao\nExercise|4KaF4Kao4KeB4Ka24KeA4Kay4Kao4KeA\nChapter|4KaF4Kan4KeN4Kav4Ka+4Kef\nParagraph|4KaF4Kao4KeB4Kaa4KeN4Kab4KeH4Kam\nSentence|4Kas4Ka+4KaV4KeN4Kav\nWord|4Ka24Kas4KeN4Kam\nLetter|4KaF4KaV4KeN4Ka34KawIC8g4Kaa4Ka/4Kag4Ka/\nAlphabet|4Kas4Kaw4KeN4Kaj4Kau4Ka+4Kay4Ka+\nTopic|4KaG4Kay4KeL4Kaa4KeN4KavIOCmrOCmv+Cmt+Cnnw==\nLecture|4Kas4KaV4KeN4Kak4KeD4Kak4Ka+IC8g4Kaq4Ka+4Kag4Kam4Ka+4Kao\nDiscussion|4KaG4Kay4KeL4Kaa4Kao4Ka+\nImprove|4KaJ4Kao4KeN4Kao4Kak4Ka/IOCmleCmsOCmvg==\nUnderstand|4Kas4KeB4Kad4Kak4KeHIOCmquCmvuCmsOCmvg==\nMemorize|4Kau4KeB4KaW4Ka44KeN4KalIOCmleCmsOCmvg==\nConcentrate|4Kau4Kao4KeL4Kav4KeL4KaXIOCmpuCnh+Cmk+Cnn+Cmvg==\nGraduate|4Ka44KeN4Kao4Ka+4Kak4KaVIOCmueCmk+Cnn+Cmvg=="],["t09","Social Communication","4Ka44Ka+4Kau4Ka+4Kac4Ka/4KaVIOCmr+Cni+Cml+CmvuCmr+Cni+Cmlw==","Communication|4Kav4KeL4KaX4Ka+4Kav4KeL4KaX\nConversation|4KaV4Kal4KeL4Kaq4KaV4Kal4Kao\nDiscussion|4KaG4Kay4KeL4Kaa4Kao4Ka+\nInteraction|4Kaq4Ka+4Kaw4Ka44KeN4Kaq4Kaw4Ka/4KaVIOCmr+Cni+Cml+CmvuCmr+Cni+Cmlw==\nIntroduction|4Kaq4Kaw4Ka/4Kaa4Kef\nGreeting|4KaF4Kat4Ka/4Kas4Ka+4Kam4Kao\nInvitation|4KaG4Kau4Kao4KeN4Kak4KeN4Kaw4Kaj\nReply|4Kac4Kas4Ka+4Kas\nResponse|4Kaq4KeN4Kaw4Kak4Ka/4KaV4KeN4Kaw4Ka/4Kef4Ka+\nMessage|4Kas4Ka+4Kaw4KeN4Kak4Ka+\nInformation|4Kak4Kal4KeN4Kav\nOpinion|4Kau4Kak4Ka+4Kau4Kak\nAdvice|4Kaq4Kaw4Ka+4Kau4Kaw4KeN4Ka2\nSuggestion|4Kaq4KeN4Kaw4Ka44KeN4Kak4Ka+4Kas\nRequest|4KaF4Kao4KeB4Kaw4KeL4Kan\nPermission|4KaF4Kao4KeB4Kau4Kak4Ka/\nAgreement|4Ka44Kau4KeN4Kau4Kak4Ka/\nDisagreement|4KaF4Ka44Kau4KeN4Kau4Kak4Ka/\nArgument|4Kak4Kaw4KeN4KaV\nDebate|4Kas4Ka/4Kak4Kaw4KeN4KaV\nQuestion|4Kaq4KeN4Kaw4Ka24KeN4Kao\nAnswer|4KaJ4Kak4KeN4Kak4Kaw\nExplanation|4Kas4KeN4Kav4Ka+4KaW4KeN4Kav4Ka+\nExample|4KaJ4Kam4Ka+4Ka54Kaw4Kaj\nReason|4KaV4Ka+4Kaw4Kaj\nPurpose|4KaJ4Kam4KeN4Kam4KeH4Ka24KeN4Kav\nMeaning|4KaF4Kaw4KeN4Kal\nExpression|4Kaq4KeN4Kaw4KaV4Ka+4Ka24Kat4KaZ4KeN4KaX4Ka/\nLanguage|4Kat4Ka+4Ka34Ka+\nVoice|4KaV4Kaj4KeN4Kag4Ka44KeN4Kas4Kaw\nTone|4KaV4Kal4Ka+4KawIOCmuOCngeCmsA==\nAccent|4KaJ4Kaa4KeN4Kaa4Ka+4Kaw4Kaj4KeH4KawIOCmp+CmsOCmqA==\nPronunciation|4KaJ4Kaa4KeN4Kaa4Ka+4Kaw4Kaj\nFluency|4Ka44Ka+4Kas4Kay4KeA4Kay4Kak4Ka+\nConfidence|4KaG4Kak4KeN4Kau4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka4\nRespect|4Ka44Kau4KeN4Kau4Ka+4Kao\nPoliteness|4Kat4Kam4KeN4Kaw4Kak4Ka+\nHonesty|4Ka44Kak4Kak4Ka+\nKindness|4Kam4Kef4Ka+\nBehavior|4KaG4Kaa4Kaw4Kaj\nAttitude|4Kau4Kao4KeL4Kat4Ka+4Kas\nCharacter|4Kaa4Kaw4Ka/4Kak4KeN4Kaw\nPersonality|4Kas4KeN4Kav4KaV4KeN4Kak4Ka/4Kak4KeN4Kas\nFriendship|4Kas4Kao4KeN4Kan4KeB4Kak4KeN4Kas\nRelationship|4Ka44Kau4KeN4Kaq4Kaw4KeN4KaV\nNeighbor|4Kaq4KeN4Kaw4Kak4Ka/4Kas4KeH4Ka24KeA\nStranger|4KaF4Kaq4Kaw4Ka/4Kaa4Ka/4KakIOCmrOCnjeCmr+CmleCnjeCmpOCmvw==\nGuest|4KaF4Kak4Ka/4Kal4Ka/\nHost|4KaG4Kak4Ka/4Kal4KeH4Kef4Kak4Ka+IOCmquCnjeCmsOCmpuCmvuCmqOCmleCmvuCmsOCngA==\nAudience|4Ka24KeN4Kaw4KeL4Kak4Ka+IC8g4Kam4Kaw4KeN4Ka24KaV\nSpeaker|4Kas4KaV4KeN4Kak4Ka+\nListener|4Ka24KeN4Kaw4KeL4Kak4Ka+\nPartner|4Ka44KaZ4KeN4KaX4KeA\nColleague|4Ka44Ka54KaV4Kaw4KeN4Kau4KeA\nCommunity|4Ka44Kau4KeN4Kaq4KeN4Kaw4Kam4Ka+4Kef\nSociety|4Ka44Kau4Ka+4Kac\nPublic|4Kac4Kao4Ka44Ka+4Kan4Ka+4Kaw4Kaj\nMeeting|4Ka44Kat4Ka+\nEvent|4KaF4Kao4KeB4Ka34KeN4Kag4Ka+4Kao\nCeremony|4KaG4Kao4KeB4Ka34KeN4Kag4Ka+4Kao4Ka/4KaVIOCmheCmqOCngeCmt+CnjeCmoOCmvuCmqA==\nCelebration|4KaJ4Kam4KeN4Kav4Ka+4Kaq4Kao\nFestival|4KaJ4KeO4Ka44Kas\nGathering|4Ka44Kau4Ka+4Kas4KeH4Ka2\nContact|4Kav4KeL4KaX4Ka+4Kav4KeL4KaX\nConnection|4Ka44KaC4Kav4KeL4KaX\nNetwork|4Kav4KeL4KaX4Ka+4Kav4KeL4KaX4KeH4KawIOCmqOCnh+Cmn+Cmk+Cnn+CmvuCmsOCnjeCmlQ==\nSocial media|4Ka44Ka+4Kau4Ka+4Kac4Ka/4KaVIOCmr+Cni+Cml+CmvuCmr+Cni+Cml+CmruCmvuCmp+CnjeCmr+Cmrg==\nPlatform|4Kau4Ka+4Kan4KeN4Kav4KauIC8g4Kaq4KeN4Kay4KeN4Kav4Ka+4Kaf4Kar4Kaw4KeN4Kau\nProfile|4Kas4KeN4Kav4KaV4KeN4Kak4Ka/4KaX4KakIOCmquCmsOCmv+CmmuCmv+CmpOCmvw==\nComment|4Kau4Kao4KeN4Kak4Kas4KeN4Kav\nPost|4Kaq4KeL4Ka44KeN4Kaf\nShare|4Kat4Ka+4KaXIOCmleCmsOCnhyDgpqbgp4fgppPgp5/gpr4=\nLike|4Kaq4Kab4Kao4KeN4KamIOCmleCmsOCmvg==\nFollow|4KaF4Kao4KeB4Ka44Kaw4KajIOCmleCmsOCmvg==\nSubscribe|4Ka44Ka+4Kas4Ka44KeN4KaV4KeN4Kaw4Ka+4KaH4KasIOCmleCmsOCmvg==\nNotification|4Kas4Ka/4Kac4KeN4Kae4Kaq4KeN4Kak4Ka/\nPrivacy|4KaX4KeL4Kaq4Kao4KeA4Kef4Kak4Ka+\nFeedback|4Kau4Kak4Ka+4Kau4KakIC8g4Kaq4KeN4Kaw4Kak4Ka/4KaV4KeN4Kaw4Ka/4Kef4Ka+\nSupport|4Ka44Ka54Kav4KeL4KaX4Ka/4Kak4Ka+\nCooperation|4Ka44Ka54Kav4KeL4KaX4Ka/4Kak4Ka+\nTrust|4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka4\nSympathy|4Ka44Ka54Kau4Kaw4KeN4Kau4Ka/4Kak4Ka+\nEmpathy|4KaF4Kao4KeN4Kav4KeH4KawIOCmheCmqOCngeCmreCnguCmpOCmvyDgpongpqrgprLgpqzgp43gpqfgpr8=\nApology|4KaV4KeN4Ka34Kau4Ka+IOCmquCnjeCmsOCmvuCmsOCnjeCmpeCmqOCmvg==\nForgiveness|4KaV4KeN4Ka34Kau4Ka+\nCompliment|4Kaq4KeN4Kaw4Ka24KaC4Ka44Ka+\nAppreciation|4Kaq4KeN4Kaw4Ka24KaC4Ka44Ka+IC8g4KaV4KeD4Kak4Kac4KeN4Kae4Kak4Ka+IOCmquCnjeCmsOCmleCmvuCmtg==\nCriticism|4Ka44Kau4Ka+4Kay4KeL4Kaa4Kao4Ka+\nComplaint|4KaF4Kat4Ka/4Kav4KeL4KaX\nRumor|4KaX4KeB4Kac4Kas\nGossip|4Kaq4Kaw4Kaa4Kaw4KeN4Kaa4Ka+\nSecret|4KaX4KeL4Kaq4KaoIOCmrOCmv+Cmt+Cnnw==\nPromise|4Kaq4KeN4Kaw4Kak4Ka/4Ka24KeN4Kaw4KeB4Kak4Ka/\nTruth|4Ka44Kak4KeN4Kav\nLie|4Kau4Ka/4Kal4KeN4Kav4Ka+\nHumor|4Kaw4Ka44Kas4KeL4Kan\nJoke|4KaV4KeM4Kak4KeB4KaV\nEmotion|4KaG4Kas4KeH4KaX\nFeeling|4KaF4Kao4KeB4Kat4KeC4Kak4Ka/\nUnderstanding|4Kas4KeL4Kad4Ka+4Kaq4Kec4Ka+"],["t10","Real-life Conversation","4Kas4Ka+4Ka44KeN4Kak4KasIOCmnOCngOCmrOCmqOCnh+CmsCDgppXgpqXgp4vgpqrgppXgpqXgpqg=","Hello|4Ka54KeN4Kav4Ka+4Kay4KeLIC8g4Kao4Kau4Ka44KeN4KaV4Ka+4Kaw\nHi|4Ka54Ka+4KaH\nGoodbye|4Kas4Ka/4Kam4Ka+4Kef\nWelcome|4Ka44KeN4Kas4Ka+4KaX4Kak4Kau\nPlease|4Kam4Kef4Ka+IOCmleCmsOCnhw==\nThanks|4Kan4Kao4KeN4Kav4Kas4Ka+4Kam\nSorry|4Kam4KeB4KaD4KaW4Ka/4Kak\nExcuse|4KaV4KeN4Ka34Kau4Ka+IOCmleCmsOCmrOCnh+CmqA==\nCertainly|4KaF4Kas4Ka24KeN4Kav4KaH\nMaybe|4Ka54Kef4Kak4KeL\nProbably|4Ka44Kau4KeN4Kat4Kas4Kak\nActually|4KaG4Ka44Kay4KeH\nReally|4Ka44Kak4KeN4Kav4Ka/4KaH\nExactly|4KaP4KaV4Kam4KauIOCmoOCmv+CmlQ==\nDefinitely|4Kao4Ka/4Ka24KeN4Kaa4Ka/4Kak4Kat4Ka+4Kas4KeH\nAnyway|4Kav4Ka+4KaHIOCmueCni+CmlQ==\nHowever|4Kak4Kas4KeH\nInstead|4Kaq4Kaw4Ka/4Kas4Kaw4KeN4Kak4KeH\nOtherwise|4KaF4Kao4KeN4Kav4Kal4Ka+4Kef\nEspecially|4Kas4Ka/4Ka24KeH4Ka3IOCmleCmsOCnhw==\nUsually|4Ka44Ka+4Kan4Ka+4Kaw4Kaj4Kak\nNormally|4Ka44KeN4Kas4Ka+4Kat4Ka+4Kas4Ka/4KaV4Kat4Ka+4Kas4KeH\nSuddenly|4Ka54Kag4Ka+4KeO\nImmediately|4Ka44KaZ4KeN4KaX4KeHIOCmuOCmmeCnjeCml+Cnhw==\nRecently|4Ka44Kau4KeN4Kaq4KeN4Kaw4Kak4Ka/\nAlready|4KaH4Kak4Ka/4Kau4Kan4KeN4Kav4KeH\nStill|4KaP4KaW4Kao4KaT\nYet|4KaP4KaW4Kao4KaTIC8g4Kak4Kas4KeB4KaT\nAlmost|4Kaq4KeN4Kaw4Ka+4Kef\nEnough|4Kav4Kal4KeH4Ka34KeN4Kaf\nSomething|4KaV4Ka/4Kab4KeBIOCmj+CmleCmn+Cmvg==\nAnything|4Kav4KeH4KaV4KeL4Kao4KeLIOCmleCmv+Cmm+CngQ==\nNothing|4KaV4Ka/4Kab4KeB4KaHIOCmqOCmvg==\nEverything|4Ka44Kas4KaV4Ka/4Kab4KeB\nSomeone|4KaV4KeH4KaJIOCmj+CmleCmnOCmqA==\nAnyone|4Kav4KeHIOCmleCnh+CmiQ==\nEveryone|4Ka44Kas4Ka+4KaH\nNobody|4KaV4KeH4KaJIOCmqOCmvg==\nSomewhere|4KaV4KeL4Kal4Ka+4KaT\nAnywhere|4Kav4KeH4KaV4KeL4Kao4KeLIOCmnOCmvuCnn+Cml+CmvuCnnw==\nEverywhere|4Ka44Kaw4KeN4Kas4Kak4KeN4Kaw\nNowhere|4KaV4KeL4Kal4Ka+4KaTIOCmqOCmvg==\nPerhaps|4Ka44Kau4KeN4Kat4Kas4Kak\nSomehow|4KaV4KeL4Kao4KeL4Kat4Ka+4Kas4KeH\nTherefore|4Kak4Ka+4KaHIC8g4Ka44KeB4Kak4Kaw4Ka+4KaC\nBecause|4KaV4Ka+4Kaw4Kaj\nAlthough|4Kav4Kam4Ka/4KaT\nUnless|4Kav4Kam4Ka/IOCmqOCmvg==\nUntil|4Kav4Kak4KaV4KeN4Ka34KajIOCmquCmsOCnjeCmr+CmqOCnjeCmpA==\nWhile|4Kav4KaW4KaoLyDgpq/gpqTgppXgp43gprfgpqM=\nBefore|4KaG4KaX4KeH\nAfter|4Kaq4Kaw4KeH\nDuring|4Kaa4Kay4Ka+4KaV4Ka+4Kay4KeH\nSince|4Kal4KeH4KaV4KeHIC8g4Kav4KeH4Ka54KeH4Kak4KeB\nBetween|4Kau4Ka+4Kad4KaW4Ka+4Kao4KeH\nAmong|4KaF4Kao4KeH4KaV4KeH4KawIOCmruCmp+CnjeCmr+Cnhw==\nAround|4Kaa4Ka+4Kaw4Kaq4Ka+4Ka24KeHLyDgpqrgp43gprDgpr7gp58=\nThrough|4Kau4Kan4KeN4KavIOCmpuCmv+Cnn+Cnhw==\nWithout|4Kab4Ka+4Kec4Ka+\nWithin|4Kat4KeH4Kak4Kaw4KeHIC8g4Kao4Ka/4Kaw4KeN4Kam4Ka/4Ka34KeN4KafIOCmuOCmruCnn+Cnh+CmsCDgpq7gpqfgp43gpq/gp4c=\nNeed|4Kaq4KeN4Kaw4Kef4KeL4Kac4Kao\nWant|4Kaa4Ka+4KaT4Kef4Ka+\nPrefer|4Kas4KeH4Ka24Ka/IOCmquCmm+CmqOCnjeCmpiDgppXgprDgpr4=\nExpect|4KaG4Ka24Ka+IOCmleCmsOCmvg==\nHope|4KaG4Ka24Ka+\nBelieve|4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka4IOCmleCmsOCmvg==\nSuppose|4Kau4Kao4KeHIOCmleCmsOCmvg==\nGuess|4KaF4Kao4KeB4Kau4Ka+4KaoIOCmleCmsOCmvg==\nRealize|4KaJ4Kaq4Kay4Kas4KeN4Kan4Ka/IOCmleCmsOCmvg==\nNotice|4Kay4KaV4KeN4Ka34KeN4KavIOCmleCmsOCmvg==\nRemember|4Kau4Kao4KeHIOCmsOCmvuCmluCmvg==\nForget|4Kat4KeB4Kay4KeHIOCmr+CmvuCmk+Cnn+Cmvg==\nDecide|4Ka44Ka/4Kam4KeN4Kan4Ka+4Kao4KeN4KakIOCmqOCnh+Cmk+Cnn+Cmvg==\nChoose|4Kas4KeH4Kab4KeHIOCmqOCnh+Cmk+Cnn+Cmvg==\nExplain|4Kas4KeN4Kav4Ka+4KaW4KeN4Kav4Ka+IOCmleCmsOCmvg==\nUnderstand|4Kas4KeB4Kad4Kak4KeHIOCmquCmvuCmsOCmvg==\nAgree|4KaP4KaV4Kau4KakIOCmueCmk+Cnn+Cmvg==\nRefuse|4Kaq4KeN4Kaw4Kak4KeN4Kav4Ka+4KaW4KeN4Kav4Ka+4KaoIOCmleCmsOCmvg==\nAccept|4KaX4KeN4Kaw4Ka54KajIOCmleCmsOCmvg==\nOffer|4Kaq4KeN4Kaw4Ka44KeN4Kak4Ka+4KasIOCmpuCnh+Cmk+Cnn+Cmvg==\nBorrow|4Kan4Ka+4KawIOCmqOCnh+Cmk+Cnn+Cmvg==\nLend|4Kan4Ka+4KawIOCmpuCnh+Cmk+Cnn+Cmvg==\nReturn|4Kar4KeH4Kaw4KakIOCmpuCnh+Cmk+Cnn+Cmvg==\nWait|4KaF4Kaq4KeH4KaV4KeN4Ka34Ka+IOCmleCmsOCmvg==\nHurry|4Kak4Ka+4Kec4Ka+4Ka54KeB4Kec4Ka+IOCmleCmsOCmvg==\nManage|4Ka44Ka+4Kau4Kay4Ka+4Kao4KeLIC8g4Kas4KeN4Kav4Kas4Ka44KeN4Kal4Ka+IOCmleCmsOCmvg==\nArrange|4Kas4KeN4Kav4Kas4Ka44KeN4Kal4Ka+IOCmleCmsOCmvg==\nPrepare|4Kaq4KeN4Kaw4Ka44KeN4Kak4KeB4KakIOCmleCmsOCmvg==\nCheck|4Kaq4Kaw4KeA4KaV4KeN4Ka34Ka+IOCmleCmsOCnhyDgpqbgp4fgppbgpr4=\nConfirm|4Kao4Ka/4Ka24KeN4Kaa4Ka/4KakIOCmleCmsOCmvg==\nContinue|4Kaa4Ka+4Kay4Ka/4Kef4KeHIOCmr+CmvuCmk+Cnn+Cmvg==\nStop|4Kal4Ka+4Kau4Ka+\nAvoid|4KaP4Kec4Ka/4Kef4KeHIOCmmuCmsuCmvg==\nAllow|4KaF4Kao4KeB4Kau4Kak4Ka/IOCmpuCnh+Cmk+Cnn+Cmvg==\nSuggest|4Kaq4Kaw4Ka+4Kau4Kaw4KeN4Ka2IOCmpuCnh+Cmk+Cnn+Cmvg==\nRemind|4Kau4Kao4KeHIOCmleCmsOCmv+Cnn+CnhyDgpqbgp4fgppPgp5/gpr4=\nShare|4Kat4Ka+4KaXIOCmleCmsOCnhyDgpqbgp4fgppPgp5/gpr4=\nSolve|4Ka44Kau4Ka+4Kan4Ka+4KaoIOCmleCmsOCmvg==\nHandle|4Ka44Ka+4Kau4Kay4Ka+4Kao4KeL\nHappen|4KaY4Kaf4Ka+"],["t11","Professional Communication","4Kaq4KeH4Ka24Ka+4KaX4KakIOCmr+Cni+Cml+CmvuCmr+Cni+Cmlw==","Professional|4Kaq4KeH4Ka24Ka+4Kam4Ka+4Kaw\nProfession|4Kaq4KeH4Ka24Ka+\nCareer|4KaV4Kaw4KeN4Kau4Kac4KeA4Kas4Kao\nWorkplace|4KaV4Kaw4KeN4Kau4KaV4KeN4Ka34KeH4Kak4KeN4Kaw\nEmployee|4KaV4Kaw4KeN4Kau4Kaa4Ka+4Kaw4KeA\nEmployer|4Kao4Ka/4Kef4KeL4KaX4KaV4Kaw4KeN4Kak4Ka+\nManager|4Kas4KeN4Kav4Kas4Ka44KeN4Kal4Ka+4Kaq4KaV\nDirector|4Kaq4Kaw4Ka/4Kaa4Ka+4Kay4KaV\nSupervisor|4Kak4Kak4KeN4Kak4KeN4Kas4Ka+4Kas4Kan4Ka+4Kef4KaV\nAssistant|4Ka44Ka54KaV4Ka+4Kaw4KeA\nStaff|4KaV4Kaw4KeN4Kau4Kaa4Ka+4Kaw4KeA4Kas4KeD4Kao4KeN4Kam\nColleague|4Ka44Ka54KaV4Kaw4KeN4Kau4KeA\nDepartment|4Kas4Ka/4Kat4Ka+4KaX\nOffice|4KaV4Ka+4Kaw4KeN4Kav4Ka+4Kay4Kef\nOrganization|4Ka44KaC4Ka44KeN4Kal4Ka+\nCompany|4KaV4KeL4Kau4KeN4Kaq4Ka+4Kao4Ka/\nBusiness|4Kas4KeN4Kav4Kas4Ka44Ka+\nPosition|4Kaq4Kam\nResponsibility|4Kam4Ka+4Kef4Ka/4Kak4KeN4Kas\nDuty|4KaV4Kaw4KeN4Kak4Kas4KeN4Kav\nTask|4KaV4Ka+4Kac\nAssignment|4Kao4Ka/4Kaw4KeN4Kan4Ka+4Kaw4Ka/4KakIOCmleCmvuCmnA==\nProject|4Kaq4KeN4Kaw4KaV4Kay4KeN4Kaq\nDeadline|4KaV4Ka+4KacIOCmtuCnh+CmtyDgppXgprDgpr7gprAg4Ka24KeH4Ka3IOCmuOCmruCnnw==\nSchedule|4Ka44Kau4Kef4Ka44KeC4Kaa4Ka/\nAppointment|4Ka44Ka+4KaV4KeN4Ka34Ka+4Kak4KeH4KawIOCmqOCmv+CmsOCnjeCmp+CmvuCmsOCmv+CmpCDgprjgpq7gp58=\nMeeting|4Ka44Kat4Ka+\nConference|4Ka44Kau4KeN4Kau4KeH4Kay4Kao\nPresentation|4KaJ4Kaq4Ka44KeN4Kal4Ka+4Kaq4Kao4Ka+\nInterview|4Ka44Ka+4KaV4KeN4Ka34Ka+4KeO4KaV4Ka+4Kaw\nApplication|4KaG4Kas4KeH4Kam4Kao\nResume|4Kac4KeA4Kas4Kao4Kas4KeD4Kak4KeN4Kak4Ka+4Kao4KeN4Kak\nCV|4Kac4KeA4Kas4Kao4Kas4KeD4Kak4KeN4Kak4Ka+4Kao4KeN4Kak\nQualification|4Kav4KeL4KaX4KeN4Kav4Kak4Ka+\nExperience|4KaF4Kat4Ka/4Kac4KeN4Kae4Kak4Ka+\nSkill|4Kam4KaV4KeN4Ka34Kak4Ka+\nExpertise|4Kas4Ka/4Ka24KeH4Ka34Kac4KeN4KaeIOCmnOCnjeCmnuCmvuCmqA==\nTraining|4Kaq4KeN4Kaw4Ka24Ka/4KaV4KeN4Ka34Kaj\nPromotion|4Kaq4Kam4KeL4Kao4KeN4Kao4Kak4Ka/\nSalary|4Kas4KeH4Kak4Kao\nBonus|4Kas4KeL4Kao4Ka+4Ka4\nAllowance|4Kat4Ka+4Kak4Ka+\nContract|4Kaa4KeB4KaV4KeN4Kak4Ka/\nAgreement|4Ka44Kau4Kad4KeL4Kak4Ka+IC8g4Kaa4KeB4KaV4KeN4Kak4Ka/\nPolicy|4Kao4KeA4Kak4Ka/4Kau4Ka+4Kay4Ka+\nRegulation|4Kas4Ka/4Kan4Ka/4Kas4Ka/4Kan4Ka+4Kao\nPerformance|4KaV4Kaw4KeN4Kau4Kam4KaV4KeN4Ka34Kak4Ka+\nProductivity|4KaJ4KeO4Kaq4Ka+4Kam4Kao4Ka24KeA4Kay4Kak4Ka+\nEfficiency|4Kam4KaV4KeN4Ka34Kak4Ka+IC8g4KaV4Ka+4Kaw4KeN4Kav4KaV4Ka+4Kaw4Ka/4Kak4Ka+\nTarget|4Kay4KaV4KeN4Ka34KeN4Kav4Kau4Ka+4Kak4KeN4Kaw4Ka+\nGoal|4Kay4KaV4KeN4Ka34KeN4Kav\nAchievement|4KaF4Kaw4KeN4Kac4Kao\nSuccess|4Ka44Ka+4Kar4Kay4KeN4Kav\nFailure|4Kas4KeN4Kav4Kaw4KeN4Kal4Kak4Ka+\nImprovement|4KaJ4Kao4KeN4Kao4Kak4Ka/\nFeedback|4Kau4Kak4Ka+4Kau4KakIC8g4Kaq4KeN4Kaw4Kak4Ka/4KaV4KeN4Kaw4Ka/4Kef4Ka+\nEvaluation|4Kau4KeC4Kay4KeN4Kav4Ka+4Kef4Kao\nAssessment|4Kav4Ka+4Kaa4Ka+4KaHIC8g4Kau4KeC4Kay4KeN4Kav4Ka+4Kef4Kao\nReport|4Kaq4KeN4Kaw4Kak4Ka/4Kas4KeH4Kam4Kao\nDocument|4Kao4Kal4Ka/4Kaq4Kak4KeN4Kaw\nFile|4Kar4Ka+4KaH4Kay\nRecord|4Kaw4KeH4KaV4Kaw4KeN4KahLyDgpqjgpqXgpr8=\nEmail|4KaH4Kau4KeH4KaH4Kay\nAttachment|4Ka44KaC4Kav4KeB4KaV4KeN4Kak4Ka/\nSubject|4Kas4Ka/4Ka34Kef\nRecipient|4Kaq4KeN4Kaw4Ka+4Kaq4KaV\nSender|4Kaq4KeN4Kaw4KeH4Kaw4KaV\nSignature|4Ka44KeN4Kas4Ka+4KaV4KeN4Ka34Kaw\nNotification|4Kas4Ka/4Kac4KeN4Kae4Kaq4KeN4Kak4Ka/\nAnnouncement|4KaY4KeL4Ka34Kaj4Ka+\nInstruction|4Kao4Ka/4Kaw4KeN4Kam4KeH4Ka24Kao4Ka+\nGuideline|4Kao4Ka/4Kaw4KeN4Kam4KeH4Ka24Ka/4KaV4Ka+\nProposal|4Kaq4KeN4Kaw4Ka44KeN4Kak4Ka+4Kas\nNegotiation|4Kam4KawLeCmleCmt+CmvuCmleCmt+Cmvy8g4KaG4Kay4KeL4Kaa4Kao4Ka+\nDecision|4Ka44Ka/4Kam4KeN4Kan4Ka+4Kao4KeN4Kak\nStrategy|4KaV4KeM4Ka24Kay\nSolution|4Ka44Kau4Ka+4Kan4Ka+4Kao\nChallenge|4Kaa4KeN4Kav4Ka+4Kay4KeH4Kae4KeN4Kac\nOpportunity|4Ka44KeB4Kav4KeL4KaX\nRequirement|4Kaq4KeN4Kaw4Kef4KeL4Kac4Kao4KeA4KefIOCmtuCmsOCnjeCmpA==\nResource|4Ka44Kau4KeN4Kaq4Kam\nBudget|4Kas4Ka+4Kac4KeH4Kaf\nExpense|4Kas4KeN4Kav4Kef\nProfit|4Kau4KeB4Kao4Ka+4Kar4Ka+\nLoss|4KaV4KeN4Ka34Kak4Ka/\nClient|4Kau4KaV4KeN4KaV4KeH4KayIC8g4KaX4KeN4Kaw4Ka+4Ka54KaV\nCustomer|4KaV4KeN4Kaw4KeH4Kak4Ka+IC8g4KaX4KeN4Kaw4Ka+4Ka54KaV\nSupplier|4Ka44Kaw4Kas4Kaw4Ka+4Ka54KaV4Ka+4Kaw4KeA\nPartner|4KaF4KaC4Ka24KeA4Kam4Ka+4Kaw\nStakeholder|4KaF4KaC4Ka24KeA4Kac4Kao\nLeadership|4Kao4KeH4Kak4KeD4Kak4KeN4Kas\nManagement|4Kas4KeN4Kav4Kas4Ka44KeN4Kal4Ka+4Kaq4Kao4Ka+\nCooperation|4Ka44Ka54Kav4KeL4KaX4Ka/4Kak4Ka+\nCollaboration|4Kav4KeM4Kal4Kat4Ka+4Kas4KeHIOCmleCmvuCmnCDgppXgprDgpr4=\nCommunication|4Kav4KeL4KaX4Ka+4Kav4KeL4KaX\nNegotiator|4KaG4Kay4KeL4Kaa4KaV\nConfidential|4KaX4KeL4Kaq4Kao4KeA4Kef\nReliable|4Kao4Ka/4Kaw4KeN4Kat4Kaw4Kav4KeL4KaX4KeN4Kav\nPunctual|4Ka44Kau4Kef4Kao4Ka/4Ka34KeN4Kag\nProfessionalism|4Kaq4KeH4Ka24Ka+4Kam4Ka+4Kaw4Ka/4Kak4KeN4Kas"],["t12","Situational Conversation","4Kaq4Kaw4Ka/4Ka44KeN4Kal4Ka/4Kak4Ka/4Kat4Ka/4Kak4KeN4Kak4Ka/4KaVIOCmleCmpeCni+CmquCmleCmpeCmqA==","Situation|4Kaq4Kaw4Ka/4Ka44KeN4Kal4Ka/4Kak4Ka/\nProblem|4Ka44Kau4Ka44KeN4Kav4Ka+\nTrouble|4Kad4Ka+4Kau4KeH4Kay4Ka+IC8g4Kas4Ka/4Kaq4Kam\nEmergency|4Kac4Kaw4KeB4Kaw4Ka/IOCmheCmrOCmuOCnjeCmpeCmvg==\nAccident|4Kam4KeB4Kaw4KeN4KaY4Kaf4Kao4Ka+\nDanger|4Kas4Ka/4Kaq4Kam\nRisk|4Kad4KeB4KaB4KaV4Ka/\nSafety|4Kao4Ka/4Kaw4Ka+4Kaq4Kak4KeN4Kak4Ka+\nHelp|4Ka44Ka+4Ka54Ka+4Kav4KeN4Kav\nAssistance|4Ka44Ka54Ka+4Kef4Kak4Ka+\nHospital|4Ka54Ka+4Ka44Kaq4Ka+4Kak4Ka+4Kay\nDoctor|4Kah4Ka+4KaV4KeN4Kak4Ka+4Kaw\nNurse|4Kao4Ka+4Kaw4KeN4Ka4\nPatient|4Kaw4KeL4KaX4KeA\nMedicine|4KaT4Ka34KeB4Kan\nTreatment|4Kaa4Ka/4KaV4Ka/4KeO4Ka44Ka+\nPrescription|4Kas4KeN4Kav4Kas4Ka44KeN4Kal4Ka+4Kaq4Kak4KeN4Kaw\nFever|4Kac4KeN4Kas4Kaw\nCough|4KaV4Ka+4Ka24Ka/\nPain|4Kas4KeN4Kav4Kal4Ka+\nHeadache|4Kau4Ka+4Kal4Ka+4Kas4KeN4Kav4Kal4Ka+\nInjury|4KaG4KaY4Ka+4Kak\nWound|4KaV4KeN4Ka34Kak\nBlood|4Kaw4KaV4KeN4Kak\nAmbulance|4KaF4KeN4Kav4Ka+4Kau4KeN4Kas4KeB4Kay4KeH4Kao4KeN4Ka4\nPolice|4Kaq4KeB4Kay4Ka/4Ka2\nPolice station|4Kal4Ka+4Kao4Ka+\nOfficer|4KaV4Kaw4KeN4Kau4KaV4Kaw4KeN4Kak4Ka+\nComplaint|4KaF4Kat4Ka/4Kav4KeL4KaX\nRobbery|4Kah4Ka+4KaV4Ka+4Kak4Ka/\nTheft|4Kaa4KeB4Kaw4Ka/\nThief|4Kaa4KeL4Kaw\nWitness|4Ka44Ka+4KaV4KeN4Ka34KeA\nEvidence|4Kaq4KeN4Kaw4Kau4Ka+4Kaj\nReport|4Kaq4KeN4Kaw4Kak4Ka/4Kas4KeH4Kam4Kao\nBank|4Kas4KeN4Kav4Ka+4KaC4KaV\nAccount|4Ka54Ka/4Ka44Ka+4KasLyDgpoXgp43gpq/gpr7gppXgpr7gpongpqjgp43gpp8=\nCash|4Kao4KaX4KamIOCmn+CmvuCmleCmvg==\nDeposit|4Kac4Kau4Ka+\nWithdrawal|4Kaf4Ka+4KaV4Ka+IOCmieCmpOCnjeCmpOCni+CmsuCmqA==\nBalance|4KaF4Kas4Ka24Ka/4Ka34KeN4KafIOCmn+CmvuCmleCmvg==\nTransaction|4Kay4KeH4Kao4Kam4KeH4Kao\nATM|4Kaf4Ka+4KaV4Ka+IOCmpOCni+CmsuCmvuCmsCDgpq7gp4fgprbgpr/gpqg=\nPassword|4KaX4KeL4Kaq4KaoIOCmuOCmguCmleCnh+CmpA==\nPIN|4Kas4KeN4Kav4KaV4KeN4Kak4Ka/4KaX4KakIOCmtuCmqOCmvuCmleCnjeCmpOCmleCmsOCmoyDgpqjgpq7gp43gpqzgprA=\nMarket|4Kas4Ka+4Kac4Ka+4Kaw\nShop|4Kam4KeL4KaV4Ka+4Kao\nSeller|4Kas4Ka/4KaV4KeN4Kaw4KeH4Kak4Ka+\nBuyer|4KaV4KeN4Kaw4KeH4Kak4Ka+\nPrice|4Kam4Ka+4Kau\nDiscount|4Kab4Ka+4Kec\nReceipt|4Kaw4Ka44Ka/4Kam\nBill|4Kas4Ka/4Kay\nPayment|4Kaq4Kaw4Ka/4Ka24KeL4Kan\nCashier|4KaV4KeN4Kav4Ka+4Ka24Ka/4Kef4Ka+4Kaw\nRestaurant|4Kaw4KeH4Ka44KeN4Kak4KeL4Kaw4Ka+4KaB\nWaiter|4Kaq4Kaw4Ka/4Kas4KeH4Ka24KaV\nOrder|4KaW4Ka+4Kas4Ka+4Kaw4KeH4KawIOCmheCmsOCnjeCmoeCmvuCmsA==\nDish|4KaW4Ka+4Kas4Ka+4Kaw4KeH4KawIOCmquCmpg==\nIngredient|4KaJ4Kaq4KaV4Kaw4Kaj\nDelicious|4Ka44KeB4Ka44KeN4Kas4Ka+4Kam4KeB\nSpicy|4Kad4Ka+4Kay\nSweet|4Kau4Ka/4Ka34KeN4Kaf4Ka/\nSalty|4Kay4Kas4Kaj4Ka+4KaV4KeN4Kak\nWater|4Kaq4Ka+4Kao4Ka/\nRoad|4Kaw4Ka+4Ka44KeN4Kak4Ka+\nStreet|4Ka44Kec4KaVIC8g4Kaw4Ka+4Ka44KeN4Kak4Ka+\nAddress|4Kag4Ka/4KaV4Ka+4Kao4Ka+\nLandmark|4Kaq4Kaw4Ka/4Kaa4Ka/4KakIOCmuOCnjeCmpeCmvuCmqOCmmuCmv+CmueCnjeCmqA==\nCrossing|4Kaw4Ka+4Ka44KeN4Kak4Ka+IOCmquCmvuCmsCDgprngppPgp5/gpr7gprAg4Ka44KeN4Kal4Ka+4Kao\nSignal|4Ka44KaC4KaV4KeH4Kak\nVehicle|4Kav4Ka+4Kao4Kas4Ka+4Ka54Kao\nParking|4KaX4Ka+4Kec4Ka/IOCmsOCmvuCmluCmvuCmsCDgprjgp43gpqXgpr7gpqg=\nBridge|4Ka44KeH4Kak4KeB\nTraffic|4Kav4Ka+4KaoIOCmmuCmsuCmvuCmmuCmsg==\nWeather|4KaG4Kas4Ka54Ka+4KaT4Kef4Ka+\nRain|4Kas4KeD4Ka34KeN4Kaf4Ka/\nStorm|4Kad4Kec\nFlood|4Kas4Kao4KeN4Kav4Ka+\nEarthquake|4Kat4KeC4Kau4Ka/4KaV4Kau4KeN4Kaq\nFire|4KaG4KaX4KeB4Kao\nSmoke|4Kan4KeL4KaB4Kef4Ka+\nElectricity|4Kas4Ka/4Kam4KeN4Kav4KeB4KeO\nPower cut|4Kas4Ka/4Kam4KeN4Kav4KeB4KeOIOCmrOCmv+CmmuCnjeCmm+Cmv+CmqOCnjeCmqOCmpOCmvg==\nShelter|4KaG4Ka24KeN4Kaw4Kef\nLost|4Ka54Ka+4Kaw4Ka/4Kef4KeHIOCmr+CmvuCmk+Cnn+Cmvg==\nMissing|4Kao4Ka/4KaW4KeL4KaB4Kac\nFound|4Kaq4Ka+4KaT4Kef4Ka+IOCml+Cnh+Cmm+Cnhw==\nAvailable|4Kaq4Ka+4KaT4Kef4Ka+IOCmr+CmvuCmmuCnjeCmm+CnhyAvIOCmieCmquCmsuCmrOCnjeCmpw==\nUnavailable|4Kaq4Ka+4KaT4Kef4Ka+IOCmr+CmvuCmmuCnjeCmm+CnhyDgpqjgpr4=\nClosed|4Kas4Kao4KeN4Kan\nOpen|4KaW4KeL4Kay4Ka+\nBroken|4Kat4Ka+4KaZ4Ka+IC8g4Kao4Ka34KeN4Kaf\nRepair|4Kau4KeH4Kaw4Ka+4Kau4Kak\nReplace|4Kaq4Kaw4Ka/4Kas4Kaw4KeN4Kak4KeHIOCmqOCmpOCngeCmqCDgppXgpr/gppvgp4Eg4Kam4KeH4KaT4Kef4Ka+\nRefund|4Kaf4Ka+4KaV4Ka+IOCmq+Cnh+CmsOCmpA==\nExchange|4Kas4Ka/4Kao4Ka/4Kau4Kef\nPermission|4KaF4Kao4KeB4Kau4Kak4Ka/\nSolution|4Ka44Kau4Ka+4Kan4Ka+4Kao"],["t13","Interview","4Kat4Ka+4KaH4Kat4Ka+IOCmkyDgpprgpr7gppXgprDgpr/gprAg4Ka44Ka+4KaV4KeN4Ka34Ka+4KeO4KaV4Ka+4Kaw","Interview|4Ka44Ka+4KaV4KeN4Ka34Ka+4KeO4KaV4Ka+4Kaw\nInterviewer|4Ka44Ka+4KaV4KeN4Ka34Ka+4KeO4KaV4Ka+4KawIOCml+CnjeCmsOCmueCmo+CmleCmvuCmsOCngA==\nCandidate|4Kaq4KeN4Kaw4Ka+4Kaw4KeN4Kal4KeA\nApplicant|4KaG4Kas4KeH4Kam4Kao4KaV4Ka+4Kaw4KeA\nIntroduction|4Kaq4Kaw4Ka/4Kaa4Kef\nQualification|4Kav4KeL4KaX4KeN4Kav4Kak4Ka+\nEducation|4Ka24Ka/4KaV4KeN4Ka34Ka+\nBackground|4Kaq4Kaf4Kat4KeC4Kau4Ka/\nExperience|4KaF4Kat4Ka/4Kac4KeN4Kae4Kak4Ka+\nSkill|4Kam4KaV4KeN4Ka34Kak4Ka+\nAbility|4Ka44KaV4KeN4Ka34Kau4Kak4Ka+\nKnowledge|4Kac4KeN4Kae4Ka+4Kao\nStrength|4Ka24KaV4KeN4Kak4Ka/4Ka24Ka+4Kay4KeAIOCmpuCmv+CmlQ==\nWeakness|4Kam4KeB4Kaw4KeN4Kas4Kay4Kak4Ka+\nConfidence|4KaG4Kak4KeN4Kau4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka4\nPersonality|4Kas4KeN4Kav4KaV4KeN4Kak4Ka/4Kak4KeN4Kas\nAttitude|4Kau4Kao4KeL4Kat4Ka+4Kas\nBehavior|4KaG4Kaa4Kaw4Kaj\nCommunication|4Kav4KeL4KaX4Ka+4Kav4KeL4KaX\nFluency|4Ka44Ka+4Kas4Kay4KeA4Kay4Kak4Ka+\nPronunciation|4KaJ4Kaa4KeN4Kaa4Ka+4Kaw4Kaj\nVocabulary|4Ka24Kas4KeN4Kam4Kat4Ka+4Kao4KeN4Kah4Ka+4Kaw\nAppearance|4Kas4Ka+4Ka54KeN4Kav4Ka/4KaVIOCmieCmquCmuOCnjeCmpeCmv+CmpOCmvw==\nDress code|4Kaq4KeL4Ka24Ka+4KaV4Kas4Ka/4Kan4Ka/\nFormal|4KaG4Kao4KeB4Ka34KeN4Kag4Ka+4Kao4Ka/4KaV\nInformal|4KaF4Kao4Ka+4Kao4KeB4Ka34KeN4Kag4Ka+4Kao4Ka/4KaV\nProfessional|4Kaq4KeH4Ka24Ka+4Kam4Ka+4Kaw\nResponsible|4Kam4Ka+4Kef4Ka/4Kak4KeN4Kas4Ka24KeA4Kay\nPunctual|4Ka44Kau4Kef4Kao4Ka/4Ka34KeN4Kag\nHonest|4Ka44KeO\nHardworking|4Kaq4Kaw4Ka/4Ka24KeN4Kaw4Kau4KeA\nDedicated|4Kao4Ka/4Kas4KeH4Kam4Ka/4Kak\nCreative|4Ka44KeD4Kac4Kao4Ka24KeA4Kay\nFlexible|4Kau4Ka+4Kao4Ka/4Kef4KeHIOCmqOCmv+CmpOCnhyDgprjgppXgp43gprfgpq4=\nReliable|4Kao4Ka/4Kaw4KeN4Kat4Kaw4Kav4KeL4KaX4KeN4Kav\nLeadership|4Kao4KeH4Kak4KeD4Kak4KeN4Kas\nTeamwork|4Kam4Kay4KaX4KakIOCmleCmvuCmnA==\nCooperation|4Ka44Ka54Kav4KeL4KaX4Ka/4Kak4Ka+\nDecision|4Ka44Ka/4Kam4KeN4Kan4Ka+4Kao4KeN4Kak\nProblem-solving|4Ka44Kau4Ka44KeN4Kav4Ka+IOCmuOCmruCmvuCmp+CmvuCmqOCnh+CmsCDgpqbgppXgp43gprfgpqTgpr4=\nAchievement|4KaF4Kaw4KeN4Kac4Kao\nSuccess|4Ka44Ka+4Kar4Kay4KeN4Kav\nFailure|4Kas4KeN4Kav4Kaw4KeN4Kal4Kak4Ka+\nChallenge|4Kaa4KeN4Kav4Ka+4Kay4KeH4Kae4KeN4Kac\nOpportunity|4Ka44KeB4Kav4KeL4KaX\nGoal|4Kay4KaV4KeN4Ka34KeN4Kav\nAmbition|4KaJ4Kaa4KeN4Kaa4Ka+4KaV4Ka+4KaZ4KeN4KaV4KeN4Ka34Ka+\nMotivation|4Kaq4KeN4Kaw4KeH4Kaw4Kaj4Ka+\nInspiration|4KaF4Kao4KeB4Kaq4KeN4Kaw4KeH4Kaw4Kaj4Ka+\nPassion|4Kaq4KeN4Kaw4Kas4KayIOCmhuCml+CnjeCmsOCmuQ==\nCareer|4KaV4Kaw4KeN4Kau4Kac4KeA4Kas4Kao\nProfession|4Kaq4KeH4Ka24Ka+\nJob|4Kaa4Ka+4KaV4Kaw4Ka/\nPosition|4Kaq4Kam\nVacancy|4Ka24KeC4Kao4KeN4KavIOCmquCmpg==\nRecruitment|4Kao4Ka/4Kef4KeL4KaX\nSelection|4Kao4Ka/4Kaw4KeN4Kas4Ka+4Kaa4Kao\nAppointment|4Kao4Ka/4Kef4KeL4KaXIC8g4Kaq4Kam4KeHIOCmqOCmv+Cmr+CngeCmleCnjeCmpOCmvw==\nSalary|4Kas4KeH4Kak4Kao\nBenefits|4Ka44KeB4Kav4KeL4KaXLeCmuOCngeCmrOCmv+Cmp+Cmvg==\nDepartment|4Kas4Ka/4Kat4Ka+4KaX\nOrganization|4Kaq4KeN4Kaw4Kak4Ka/4Ka34KeN4Kag4Ka+4Kao\nCompany|4KaV4KeL4Kau4KeN4Kaq4Ka+4Kao4Ka/\nEmployer|4Kao4Ka/4Kef4KeL4KaX4KaV4Kaw4KeN4Kak4Ka+\nEmployee|4KaV4Kaw4KeN4Kau4Kaa4Ka+4Kaw4KeA\nColleague|4Ka44Ka54KaV4Kaw4KeN4Kau4KeA\nSupervisor|4Kak4Kak4KeN4Kak4KeN4Kas4Ka+4Kas4Kan4Ka+4Kef4KaV\nManager|4Kas4KeN4Kav4Kas4Ka44KeN4Kal4Ka+4Kaq4KaV\nResume|4Kac4KeA4Kas4Kao4Kas4KeD4Kak4KeN4Kak4Ka+4Kao4KeN4Kak\nCurriculum Vitae (CV)|4Kac4KeA4Kas4Kao4Kas4KeD4Kak4KeN4Kak4Ka+4Kao4KeN4Kak\nApplication|4KaG4Kas4KeH4Kam4Kao\nCertificate|4Ka44Kao4Kam4Kaq4Kak4KeN4Kaw\nReference|4Ka44KeB4Kaq4Ka+4Kaw4Ka/4Ka24KaV4Ka+4Kaw4KeAIC8g4Kak4Kal4KeN4Kav4Ka44KeC4Kak4KeN4Kaw\nDocument|4Kao4Kal4Ka/4Kaq4Kak4KeN4Kaw\nEligibility|4Kav4KeL4KaX4KeN4Kav4Kak4Ka+4KawIOCmtuCmsOCnjeCmpA==\nRequirement|4Kaq4KeN4Kaw4Kef4KeL4Kac4Kao4KeA4KefIOCmtuCmsOCnjeCmpA==\nExpectation|4Kaq4KeN4Kaw4Kak4KeN4Kav4Ka+4Ka24Ka+\nPreference|4Kaq4Kab4Kao4KeN4Kam\nAvailability|4Ka44Kau4KefIOCmpuCmv+CmpOCnhyDgpqrgpr7gprDgpr7gprAg4Ka44KeB4Kav4KeL4KaX\nCommitment|4KaF4KaZ4KeN4KaX4KeA4KaV4Ka+4KawIC8g4Kaq4KeN4Kaw4Kak4Ka/4Ka24KeN4Kaw4KeB4Kak4Ka/\nExplain|4Kas4KeN4Kav4Ka+4KaW4KeN4Kav4Ka+IOCmleCmsOCmvg==\nDescribe|4Kas4Kaw4KeN4Kaj4Kao4Ka+IOCmleCmsOCmvg==\nIntroduce|4Kaq4Kaw4Ka/4Kaa4KefIOCmleCmsOCmv+Cnn+CnhyDgpqbgp4fgppPgp5/gpr4=\nElaborate|4Kas4Ka/4Ka44KeN4Kak4Ka+4Kaw4Ka/4KakIOCmrOCnjeCmr+CmvuCmluCnjeCmr+CmviDgppXgprDgpr4=\nClarify|4Kaq4Kaw4Ka/4Ka34KeN4KaV4Ka+4KawIOCmleCmsOCmvg==\nRespond|4KaJ4Kak4KeN4Kak4KawIOCmpuCnh+Cmk+Cnn+Cmvg==\nRespondent|4KaJ4Kak4KeN4Kak4Kaw4Kam4Ka+4Kak4Ka+\nDiscuss|4KaG4Kay4KeL4Kaa4Kao4Ka+IOCmleCmsOCmvg==\nSuggest|4Kaq4Kaw4Ka+4Kau4Kaw4KeN4Ka2IOCmpuCnh+Cmk+Cnn+Cmvg==\nDemonstrate|4Kaq4KeN4Kaw4Kam4Kaw4KeN4Ka24KaoIOCmleCmsOCmvg==\nConvince|4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka4IOCmleCmsOCmvuCmqOCniw==\nImpress|4Kau4KeB4KaX4KeN4KanIOCmleCmsOCmvg==\nEvaluate|4Kau4KeC4Kay4KeN4Kav4Ka+4Kef4KaoIOCmleCmsOCmvg==\nAssess|4Kav4Ka+4Kaa4Ka+4KaHIOCmleCmsOCmvg==\nSelect|4Kao4Ka/4Kaw4KeN4Kas4Ka+4Kaa4KaoIOCmleCmsOCmvg==\nReject|4Kaq4KeN4Kaw4Kak4KeN4Kav4Ka+4KaW4KeN4Kav4Ka+4KaoIOCmleCmsOCmvg==\nAccept|4KaX4KeN4Kaw4Ka54KajIOCmleCmsOCmvg==\nImprove|4KaJ4Kao4KeN4Kao4Kak4Ka/IOCmleCmsOCmvg==\nAchieve|4KaF4Kaw4KeN4Kac4KaoIOCmleCmsOCmvg==\nContribute|4KaF4Kas4Kam4Ka+4KaoIOCmsOCmvuCmluCmvg=="],["t14","Vegetables & Fruits","4Ka24Ka+4KaV4Ka44Kas4Kac4Ka/IOCmkyDgpqvgprLgpq7gp4LgprI=","Potato|4KaG4Kay4KeB\nTomato|4Kaf4Kau4KeH4Kaf4KeL\nOnion|4Kaq4KeH4KaB4Kef4Ka+4Kac\nGarlic|4Kaw4Ka44KeB4Kao\nGinger|4KaG4Kam4Ka+\nBrinjal|4Kas4KeH4KaX4KeB4Kao\nCabbage|4Kas4Ka+4KaB4Kan4Ka+4KaV4Kaq4Ka/\nCauliflower|4Kar4KeB4Kay4KaV4Kaq4Ka/\nCarrot|4KaX4Ka+4Kac4Kaw\nRadish|4Kau4KeC4Kay4Ka+\nPumpkin|4Kau4Ka/4Ka34KeN4Kaf4Ka/4KaV4KeB4Kau4Kec4Ka+\nBitter Gourd|4KaV4Kaw4Kay4Ka+\nBottle Gourd|4Kay4Ka+4KaJ\nPointed Gourd|4Kaq4Kaf4Kay\nCucumber|4Ka24Ka44Ka+\nGreen Chili|4KaV4Ka+4KaB4Kaa4Ka+4Kau4Kaw4Ka/4Kaa\nOkra|4Kai4KeH4KaB4Kec4Ka4\nGreen Beans|4Ka24Ka/4Kau\nSpinach|4Kaq4Ka+4Kay4KaC4Ka24Ka+4KaV\nWater Spinach|4KaV4Kay4Kau4Ka/4Ka24Ka+4KaV\nRed Amaranth|4Kay4Ka+4Kay4Ka24Ka+4KaV\nMalabar Spinach|4Kaq4KeB4KaB4KaH4Ka24Ka+4KaV\nCoriander Leaves|4Kan4Kao4KeH4Kaq4Ka+4Kak4Ka+\nDrumstick|4Ka44Kac4Kao4KeHIOCmoeCmvuCmgeCmn+Cmvg==\nRaw Papaya|4KaV4Ka+4KaB4Kaa4Ka+IOCmquCnh+CmgeCmquCnhw==\nMango|4KaG4Kau\nBanana|4KaV4Kay4Ka+\nApple|4KaG4Kaq4KeH4Kay\nOrange|4KaV4Kau4Kay4Ka+\nGrapes|4KaG4KaZ4KeB4Kaw\nGuava|4Kaq4KeH4Kef4Ka+4Kaw4Ka+\nJackfruit|4KaV4Ka+4KaB4Kag4Ka+4Kay\nPineapple|4KaG4Kao4Ka+4Kaw4Ka4\nPapaya|4Kaq4KeH4KaB4Kaq4KeH\nWatermelon|4Kak4Kaw4Kau4KeB4Kac\nCoconut|4Kao4Ka+4Kaw4KaV4KeH4Kay\nLemon|4Kay4KeH4Kas4KeB\nLychee|4Kay4Ka/4Kaa4KeB\nPomegranate|4Kah4Ka+4Kay4Ka/4Kau\nJujube|4Kas4Kaw4KaH\nDate|4KaW4KeH4Kac4KeB4Kaw\nTamarind|4Kak4KeH4KaB4Kak4KeB4Kay\nStar Fruit|4KaV4Ka+4Kau4Kaw4Ka+4KaZ4Ka+\nWood Apple|4Kas4KeH4Kay\nIndian Gooseberry|4KaG4Kau4Kay4KaV4KeA\nHog Plum|4KaG4Kau4Kec4Ka+\nJava Plum|4Kac4Ka+4Kau\nElephant Apple|4Kaa4Ka+4Kay4Kak4Ka+\nPear|4Kao4Ka+4Ka24Kaq4Ka+4Kak4Ka/\nCustard Apple|4KaG4Kak4Ka+\nFresh|4Kak4Ka+4Kac4Ka+\nRipe|4Kaq4Ka+4KaV4Ka+\nUnripe|4KaV4Ka+4KaB4Kaa4Ka+\nRotten|4Kaq4Kaa4Ka+\nSweet|4Kau4Ka/4Ka34KeN4Kaf4Ka/\nSour|4Kaf4KaV\nBitter|4Kak4Ka/4Kak4Ka+\nJuicy|4Kaw4Ka44Ka+4Kay4KeL\nSeed|4Kas4KeA4Kac\nPeel|4KaW4KeL4Ka44Ka+\nPrice|4Kam4Ka+4Kau\nKilogram|4KaV4Ka/4Kay4KeL4KaX4KeN4Kaw4Ka+4Kau\nHalf|4KaF4Kaw4KeN4Kan4KeH4KaV\nDozen|4Kah4Kac4Kao\nSlice|4Kar4Ka+4Kay4Ka/IC8g4Kaf4KeB4KaV4Kaw4Ka+"],["t15","Farming & Market","4Ka54Ka+4Kaf4Kas4Ka+4Kac4Ka+4KawIOCmkyDgppXgp4Pgprfgpr/gppXgpr7gppw=","Potato|4KaG4Kay4KeB\nTomato|4Kaf4Kau4KeH4Kaf4KeL\nOnion|4Kaq4KeH4KaB4Kef4Ka+4Kac\nGarlic|4Kaw4Ka44KeB4Kao\nGinger|4KaG4Kam4Ka+\nBrinjal|4Kas4KeH4KaX4KeB4Kao\nCabbage|4Kas4Ka+4KaB4Kan4Ka+4KaV4Kaq4Ka/\nCauliflower|4Kar4KeB4Kay4KaV4Kaq4Ka/\nCarrot|4KaX4Ka+4Kac4Kaw\nRadish|4Kau4KeC4Kay4Ka+\nPumpkin|4Kau4Ka/4Ka34KeN4Kaf4Ka/4KaV4KeB4Kau4Kec4Ka+\nBitter Gourd|4KaV4Kaw4Kay4Ka+\nBottle Gourd|4Kay4Ka+4KaJ\nPointed Gourd|4Kaq4Kaf4Kay\nRidge Gourd|4Kad4Ka/4KaZ4KeH\nSnake Gourd|4Kaa4Ka/4Kaa4Ka/4KaZ4KeN4KaX4Ka+\nCucumber|4Ka24Ka44Ka+\nOkra|4Kai4KeH4KaB4Kec4Ka4\nGreen Beans|4Ka24Ka/4Kau\nYardlong Beans|4Kas4Kaw4Kas4Kaf4Ka/\nGreen Chili|4KaV4Ka+4KaB4Kaa4Ka+4Kau4Kaw4Ka/4Kaa\nCapsicum|4Kau4Ka/4Ka34KeN4Kaf4Ka/IOCmruCmsOCmv+Cmmg==\nSpinach|4Kaq4Ka+4Kay4KaC4Ka24Ka+4KaV\nRed Amaranth|4Kay4Ka+4Kay4Ka24Ka+4KaV\nWater Spinach|4KaV4Kay4Kau4Ka/4Ka24Ka+4KaV\nMalabar Spinach|4Kaq4KeB4KaB4KaH4Ka24Ka+4KaV\nMustard Greens|4Ka44Kaw4Ka/4Ka34Ka+4Ka24Ka+4KaV\nCoriander Leaves|4Kan4Kao4KeH4Kaq4Ka+4Kak4Ka+\nDrumstick|4Ka44Kac4Kao4KeHIOCmoeCmvuCmgeCmn+Cmvg==\nRaw Papaya|4KaV4Ka+4KaB4Kaa4Ka+IOCmquCnh+CmgeCmquCnhw==\nSweet Potato|4Kau4Ka/4Ka34KeN4Kaf4Ka/IOCmhuCmsuCngQ==\nTaro|4KaV4Kaa4KeB\nTaro Stem|4KaV4Kaa4KeB4KawIOCmsuCmpOCmvw==\nRaw Banana|4KaV4Ka+4KaB4Kaa4KaV4Kay4Ka+\nPeas|4Kau4Kaf4Kaw4Ka24KeB4KaB4Kaf4Ka/\nCorn|4Kat4KeB4Kaf4KeN4Kaf4Ka+\nBeetroot|4Kas4Ka/4Kaf\nTurnip|4Ka24Ka+4Kay4KaX4Kau\nMushroom|4Kau4Ka+4Ka24Kaw4KeB4Kau\nSpring Onion|4Kaq4KeH4KaB4Kef4Ka+4Kac4KaV4Kay4Ka/\nSpade|4KaV4KeL4Kam4Ka+4Kay\nShovel|4Kas4KeH4Kay4Kaa4Ka+\nHoe|4Kao4Ka/4Kec4Ka+4Kao4Ka/IC8g4KaV4KeL4Kam4Ka+4Kay4Kac4Ka+4Kak4KeA4KefIOCmhuCml+CmvuCmm+CmviDgpqrgprDgpr/gprfgp43gppXgpr7gprDgp4fgprAg4Kav4Kao4KeN4Kak4KeN4Kaw\nSickle|4KaV4Ka+4Ka44KeN4Kak4KeH\nAxe|4KaV4KeB4Kec4Ka+4Kay\nPickaxe|4Ka24Ka+4Kas4Kay4Kac4Ka+4Kak4KeA4KefIOCmluCmqOCmqOCmr+CmqOCnjeCmpOCnjeCmsA==\nPlough|4Kay4Ka+4KaZ4Kay\nHarrow|4Kau4KaHLyDgppzgpq7gpr/gprAg4Kai4KeH4Kay4Ka+IOCmreCmvuCmmeCmvuCmsCDgpq/gpqjgp43gpqTgp43gprA=\nRake|4Kau4Ka+4Kaf4Ka/IOCmrOCmviDgpqrgpr7gpqTgpr4g4KaG4KaB4Kaa4Kec4Ka+4Kao4KeL4KawIOCmr+CmqOCnjeCmpOCnjeCmsA==\nHand Trowel|4Kab4KeL4KafIOCmueCmvuCmpC3gppXgp4vgpqbgpr7gprI=\nGarden Fork|4Kau4Ka+4Kaf4Ka/IOCmluCni+CmgeCnnOCmvuCmsCDgppXgpr7gpoHgpp/gpr7gpq/gp4HgppXgp43gpqQg4Kav4Kao4KeN4Kak4KeN4Kaw\nWheelbarrow|4KaP4KaVIOCmmuCmvuCmleCmvuCmsCDgpqDgp4fgprLgpr7gppfgpr7gp5zgpr8=\nWatering Can|4Kaq4Ka+4Kao4Ka/IOCmpuCnh+Cmk+Cnn+CmvuCmsCDgpp3gpr7gpoHgpp3gprDgpr8=\nSprayer|4Ka44KeN4Kaq4KeN4Kaw4KeHIOCmleCmsOCmvuCmsCDgpq/gpqjgp43gpqTgp43gprA=\nKnapsack Sprayer|4Kaq4Ka/4Kag4KeHIOCmrOCmueCmqOCmr+Cni+Cml+CnjeCmryDgprjgp43gpqrgp43gprDgp4cg4Kau4KeH4Ka24Ka/4Kao\nWater Pump|4Kaq4Ka+4Kao4Ka/4KawIOCmquCmvuCmruCnjeCmqg==\nIrrigation Pump|4Ka44KeH4Kaa4KeH4KawIOCmquCmvuCmruCnjeCmqg==\nTractor|4Kaf4KeN4Kaw4Ka+4KaV4KeN4Kaf4Kaw\nPower Tiller|4Kaq4Ka+4KaT4Kef4Ka+4KawIOCmn+Cmv+CmsuCmvuCmsA==\nCultivator|4Kac4Kau4Ka/IOCmmuCmvuCmt+Cnh+CmsCDgpq/gpqjgp43gpqTgp43gprA=\nSeed Drill|4Kas4KeA4KacIOCmrOCmquCmqOCnh+CmsCDgpq/gpqjgp43gpqTgp43gprA=\nRice Transplanter|4Kan4Ka+4Kao4KeH4KawIOCmmuCmvuCmsOCmviDgprDgp4vgpqrgpqPgp4fgprAg4Kav4Kao4KeN4Kak4KeN4Kaw\nHarvester|4Kar4Ka44KayIOCmleCmvuCmn+CmvuCmsCDgpq/gpqjgp43gpqTgp43gprA=\nReaper|4Kar4Ka44KayIOCmleCmvuCmn+CmvuCmsCDgpq7gp4fgprbgpr/gpqg=\nThresher|4Kan4Ka+4KaoIOCmrOCmviDgprbgprjgp43gpq8g4Kau4Ka+4Kec4Ka+4KaH4Kef4KeH4KawIOCmr+CmqOCnjeCmpOCnjeCmsA==\nRice Mill|4Kan4Ka+4KaoIOCmreCmvuCmmeCmvuCmqOCni+CmsCDgppXgprI=\nSprinkler|4Kas4KeD4Ka34KeN4Kaf4Ka/4KawIOCmruCmpOCniyDgpqrgpr7gpqjgpr8g4Kab4Ka/4Kaf4Ka+4Kao4KeL4KawIOCmr+CmqOCnjeCmpOCnjeCmsA==\nDrip Irrigation System|4Kar4KeL4KaB4Kaf4Ka+IOCmq+Cni+CmgeCmn+CmviDgpqrgpr7gpqjgpr8g4Kam4KeH4KaT4Kef4Ka+4KawIOCmrOCnjeCmr+CmrOCmuOCnjeCmpeCmvg==\nChainsaw|4Kav4Ka+4Kao4KeN4Kak4KeN4Kaw4Ka/4KaVIOCmleCmsOCmvuCmpA==\nGrass Cutter|4KaY4Ka+4Ka4IOCmleCmvuCmn+CmvuCmsCDgpq/gpqjgp43gpqTgp43gprA=\nWeeder|4KaG4KaX4Ka+4Kab4Ka+IOCmquCmsOCmv+Cmt+CnjeCmleCmvuCmsOCnh+CmsCDgpq/gpqjgp43gpqTgp43gprA=\nPaddy Cutter|4Kan4Ka+4KaoIOCmleCmvuCmn+CmvuCmsCDgpq/gpqjgp43gpqTgp43gprA=\nGrain Cleaner|4Ka24Ka44KeN4KavIOCmquCmsOCmv+Cmt+CnjeCmleCmvuCmsOCnh+CmsCDgpq/gpqjgp43gpqTgp43gprA=\nWinnowing Fan|4Kad4Ka+4Kec4Ka+4KaHIOCmleCmsOCmvuCmsCDgpqrgpr7gppbgpr4=\nMeasuring Tape|4Kau4Ka+4Kaq4Ka+4KawIOCmq+Cmv+CmpOCmvg==\nSeed|4Kas4KeA4Kac\nSeedling|4Kaa4Ka+4Kaw4Ka+\nFertilizer|4Ka44Ka+4Kaw\nOrganic Fertilizer|4Kac4KeI4KasIOCmuOCmvuCmsA==\nCompost|4Kaq4Kaa4Ka+IOCmnOCniOCmrCDgprjgpr7gprA=\nManure|4KaX4KeL4Kas4KawIOCmuOCmvuCmsA==\nUrea|4KaH4KaJ4Kaw4Ka/4Kef4Ka+IOCmuOCmvuCmsA==\nPesticide|4KaV4KeA4Kaf4Kao4Ka+4Ka24KaV\nInsecticide|4Kaq4KeL4KaV4Ka+IOCmruCmvuCmsOCmvuCmsCDgppPgprfgp4Hgpqc=\nHerbicide|4KaG4KaX4Ka+4Kab4Ka+4Kao4Ka+4Ka24KaV\nFungicide|4Kab4Kak4KeN4Kaw4Ka+4KaV4Kao4Ka+4Ka24KaV\nSoil|4Kau4Ka+4Kaf4Ka/\nLand|4Kac4Kau4Ka/\nField|4KaV4KeN4Ka34KeH4KakIC8g4Kau4Ka+4Kag\nCrop|4Kar4Ka44Kay\nHarvest|4Kar4Ka44KayIOCmleCmvuCmn+Cmvg==\nIrrigation|4Ka44KeH4Kaa\nDrainage|4Kaq4Ka+4Kao4Ka/IOCmqOCmv+Cmt+CnjeCmleCmvuCmtuCmqA==\nWeed|4KaG4KaX4Ka+4Kab4Ka+\nRoot|4Ka24Ka/4KaV4Kec\nStem|4KaV4Ka+4Kaj4KeN4Kah\nLeaf|4Kaq4Ka+4Kak4Ka+\nBranch|4Kah4Ka+4Kay\nFlower|4Kar4KeB4Kay\nFruit|4Kar4Kay\nHarvesting|4Kar4Ka44KayIOCmuOCmguCml+CnjeCmsOCmuQ==\nPloughing|4Kac4Kau4Ka/IOCmmuCmvuCmtyDgppXgprDgpr4=\nSowing|4Kas4KeA4KacIOCmrOCmquCmqA==\nTransplanting|4Kaa4Ka+4Kaw4Ka+IOCmsOCni+CmquCmow==\nCultivation|4Kaa4Ka+4Ka34Ka+4Kas4Ka+4Kam\nMarket|4Kas4Ka+4Kac4Ka+4Kaw\nFarmer|4KaV4KeD4Ka34KaV\nSeller|4Kas4Ka/4KaV4KeN4Kaw4KeH4Kak4Ka+\nBuyer|4KaV4KeN4Kaw4KeH4Kak4Ka+\nCustomer|4KaX4KeN4Kaw4Ka+4Ka54KaV\nWholesale|4Kaq4Ka+4KaH4KaV4Ka+4Kaw4Ka/\nRetail|4KaW4KeB4Kaa4Kaw4Ka+\nPrice|4Kam4Ka+4Kau\nWeight|4KaT4Kac4Kao\nScale|4KaT4Kac4KaoIOCmruCmvuCmquCmvuCmsCDgpqbgpr7gpoHgp5zgpr/gpqrgpr7gprLgp43gprLgpr4gLyDgpq/gpqjgp43gpqTgp43gprA=\nBargain|4Kam4Kaw4Kam4Ka+4KauIOCmleCmsOCmvg==\nProfit|4Kay4Ka+4Kat\nLoss|4KaV4KeN4Ka34Kak4Ka/\nQuantity|4Kaq4Kaw4Ka/4Kau4Ka+4Kaj\nQuality|4KaX4KeB4Kaj4KaX4KakIOCmruCmvuCmqA==\nFresh|4Kak4Ka+4Kac4Ka+\nRotten|4Kaq4Kaa4Ka+\nBasket|4Kad4KeB4Kec4Ka/\nSack|4Kas4Ka44KeN4Kak4Ka+\nWeighing Machine|4KaT4Kac4KaoIOCmruCmvuCmquCmvuCmsCDgpq7gp4fgprbgpr/gpqg="]]);
+
+  var STORE_PREFIX = "q3-used-";
+  var STORE_KEY = "q3-used-t01";
+  var topicIndex = 0;
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  var words = [];
+  function setTopic(i){
+    topicIndex = i;
+    words = TOPICS[i].words;
+    STORE_KEY = STORE_PREFIX + TOPICS[i].id;
+    var ft = document.getElementById("q3-footer");
+    if(ft) ft.textContent = "JoyAriF Version \u2022 \u099f\u09aa\u09bf\u0995: " + TOPICS[i].en + " - " + TOPICS[i].bn;
+  }
+
+  var questions = [];
+  var current = 0;
+  var points = 0;
+  var answers = [];
+  var timerInterval = null;
+  var timeLimit = 20;
+  var selected = false;
+
+  /* ---------- already-asked words (kept in this browser) ---------- */
+  function loadUsed(){
+    try{
+      var list = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    }catch(e){ return []; }
+  }
+  function saveUsed(list){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(list)); }catch(e){}
+  }
+  function markUsed(en){
+    var list = loadUsed();
+    if(list.indexOf(en) === -1){
+      list.push(en);
+      saveUsed(list);
+    }
+  }
+  function updateNote(){
+    var used = loadUsed().length;
+    var left = words.length - used;
+    $("q3-note").textContent = "\u09ae\u09cb\u099f " + words.length + "\u099f\u09bf \u09b6\u09ac\u09cd\u09a6 | \u0986\u0997\u09c7 \u0986\u09b8\u09be: " + used + "\u099f\u09bf | \u09ac\u09be\u0995\u09bf: " + left + "\u099f\u09bf";
+  }
+
+  function shuffle(array){
+    var result = array.slice();
+    for(var i = result.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = result[i]; result[i] = result[j]; result[j] = t;
+    }
+    return result;
+  }
+
+  function show(id, visible){
+    $(id).classList.toggle("q3-hidden", !visible);
+  }
+
+  /* ---------- pick words for a session ---------- */
+  function pickPool(amount){
+    var used = loadUsed();
+    var usedSet = {};
+    used.forEach(function(en){ usedSet[en] = true; });
+
+    if(amount === "all"){
+      return shuffle(words);
+    }
+
+    var n = Number(amount);
+    var fresh = shuffle(words.filter(function(w){ return !usedSet[w.en]; }));
+
+    if(fresh.length >= n){
+      return fresh.slice(0, n);
+    }
+
+    // Not enough new words: start a new cycle, using all remaining new words first
+    var pick = fresh.slice();
+    saveUsed([]);
+    var rest = shuffle(words.filter(function(w){
+      return !pick.some(function(p){ return p.en === w.en; });
+    }));
+    return pick.concat(rest.slice(0, n - pick.length));
+  }
+
+  function startQuiz(){
+    setTopic(Number($("q3-topic").value));
+    if(words.length < 4){
+      alert("\u0995\u09ae\u09aa\u0995\u09cd\u09b7\u09c7 \u09ea\u099f\u09bf \u09b6\u09ac\u09cd\u09a6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964");
+      return;
+    }
+
+    var mode = $("q3-mode").value;
+    var amount = $("q3-amount").value;
+    var limit = Number($("q3-timer-setting").value);
+
+    var pool = pickPool(amount);
+
+    questions = pool.map(function(item){
+      var type = mode === "mixed"
+        ? (Math.random() < 0.5 ? "en-bn" : "bn-en")
+        : mode;
+
+      var correct = type === "en-bn" ? item.bn : item.en;
+
+      var distractors = shuffle(
+        Array.from(new Set(
+          words
+            .filter(function(w){ return w.en !== item.en; })
+            .map(function(w){ return type === "en-bn" ? w.bn : w.en; })
+            .filter(function(value){ return value !== correct; })
+        ))
+      ).slice(0, 3);
+
+      return {
+        item: item,
+        type: type,
+        correct: correct,
+        options: shuffle([correct].concat(distractors))
+      };
+    });
+
+    current = 0;
+    points = 0;
+    answers = [];
+    timeLimit = limit;
+
+    show("q3-setup", false);
+    show("q3-listcard", false);
+    show("q3-result", false);
+    show("q3-quiz", true);
+
+    showQuestion();
+  }
+
+  function showQuestion(){
+    clearInterval(timerInterval);
+    selected = false;
+
+    var q = questions[current];
+
+    markUsed(q.item.en);
+
+    $("q3-qcount").textContent = (current + 1) + "/" + questions.length;
+    $("q3-score").textContent = points;
+    $("q3-bar").style.width = (current / questions.length * 100) + "%";
+
+    $("q3-qlabel").textContent = "\u09b8\u09a0\u09bf\u0995 \u0989\u09a4\u09cd\u09a4\u09b0 \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a8";
+
+    var qEl = $("q3-question");
+    qEl.innerHTML = "";
+    var hl = document.createElement("span");
+    hl.className = "q3-hl";
+    hl.textContent = q.type === "en-bn" ? q.item.en : q.item.bn;
+    qEl.appendChild(hl);
+    qEl.appendChild(document.createTextNode(
+      q.type === "en-bn" ? " \u09b6\u09ac\u09cd\u09a6\u09c7\u09b0 \u09ac\u09be\u0982\u09b2\u09be \u0985\u09b0\u09cd\u09a5 \u0995\u09c0?" : " \u098f\u09b0 \u0987\u0982\u09b0\u09c7\u099c\u09bf \u09b6\u09ac\u09cd\u09a6 \u0995\u09cb\u09a8\u099f\u09bf?"
+    ));
+
+    var box = $("q3-options");
+    box.innerHTML = "";
+
+    q.options.forEach(function(option){
+      var btn = document.createElement("button");
+      btn.className = "q3-option";
+      btn.type = "button";
+      btn.textContent = option;
+      box.appendChild(btn);
+    });
+
+    var nextBtn = $("q3-next");
+    nextBtn.disabled = true;
+    nextBtn.textContent = current === questions.length - 1 ? "\u09ab\u09b2\u09be\u09ab\u09b2 \u09a6\u09c7\u0996\u09c1\u09a8" : "\u09aa\u09b0\u09ac\u09b0\u09cd\u09a4\u09c0 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8";
+
+    if(timeLimit > 0){
+      var remaining = timeLimit;
+      $("q3-timer").textContent = remaining;
+      timerInterval = setInterval(function(){
+        remaining--;
+        $("q3-timer").textContent = remaining;
+        if(remaining <= 0){
+          clearInterval(timerInterval);
+          if(!selected) selectAnswer(null, null);
+        }
+      }, 1000);
+    } else {
+      $("q3-timer").textContent = "\u221e";
+    }
+  }
+
+  function selectAnswer(answer, button){
+    if(selected) return;
+    selected = true;
+    clearInterval(timerInterval);
+
+    var q = questions[current];
+    var correct = answer === q.correct;
+    if(correct) points++;
+
+    answers.push({
+      question: q.type === "en-bn" ? q.item.en : q.item.bn,
+      correctAnswer: q.correct,
+      userAnswer: answer,
+      correct: correct
+    });
+
+    var buttons = document.querySelectorAll("#q3-options .q3-option");
+    var markedCorrect = false;
+    buttons.forEach(function(btn){
+      btn.disabled = true;
+      if(!markedCorrect && btn.textContent === q.correct){
+        btn.classList.add("q3-correct");
+        markedCorrect = true;
+      }
+      if(button && btn === button && !correct){
+        btn.classList.add("q3-wrongpick");
+      }
+    });
+
+    $("q3-score").textContent = points;
+    if(!correct && navigator.vibrate){
+      try{ navigator.vibrate([120,60,120]); }catch(e){}
+    }
+    $("q3-next").disabled = false;
+  }
+
+  function nextQuestion(){
+    if(!selected) return;
+    current++;
+    if(current >= questions.length){
+      showResult();
+    } else {
+      showQuestion();
+    }
+  }
+
+  function showResult(){
+    clearInterval(timerInterval);
+    show("q3-quiz", false);
+    show("q3-result", true);
+
+    var total = questions.length;
+    var wrong = total - points;
+    var percent = Math.round((points / total) * 100);
+
+    $("q3-final").textContent = points + "/" + total;
+    $("q3-correct").textContent = points;
+    $("q3-wrongcount").textContent = wrong;
+    $("q3-pct").textContent = percent + "%";
+
+    $("q3-msg").textContent = percent >= 80
+      ? "\u099a\u09ae\u09ce\u0995\u09be\u09b0 \u09ab\u09b2\u09be\u09ab\u09b2!"
+      : percent >= 50
+        ? "\u09ad\u09be\u09b2\u09cb \u099a\u09c7\u09b7\u09cd\u099f\u09be\u0964 \u0986\u09b0\u0993 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u0995\u09b0\u09cb\u0964"
+        : "\u0986\u09b0\u0993 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964";
+
+    var review = $("q3-review");
+    review.innerHTML = "";
+
+    var mistakes = answers.filter(function(a){ return !a.correct; });
+
+    if(mistakes.length){
+      var heading = document.createElement("h3");
+      heading.textContent = "\u09ad\u09c1\u09b2 \u0989\u09a4\u09cd\u09a4\u09b0\u09c7\u09b0 \u09aa\u09b0\u09cd\u09af\u09be\u09b2\u09cb\u099a\u09a8\u09be";
+      review.appendChild(heading);
+
+      mistakes.forEach(function(a, i){
+        var box = document.createElement("div");
+        box.className = "q3-review-item";
+
+        var q = document.createElement("strong");
+        q.textContent = (i + 1) + ". " + a.question;
+
+        var user = document.createElement("p");
+        user.className = "q3-bad";
+        user.textContent = "\u09a4\u09cb\u09ae\u09be\u09b0 \u0989\u09a4\u09cd\u09a4\u09b0: " + (a.userAnswer === null ? "\u09b8\u09ae\u09af\u09bc \u09b6\u09c7\u09b7" : a.userAnswer);
+
+        var right = document.createElement("p");
+        right.className = "q3-ok";
+        right.textContent = "\u09b8\u09a0\u09bf\u0995 \u0989\u09a4\u09cd\u09a4\u09b0: " + a.correctAnswer;
+
+        box.appendChild(q);
+        box.appendChild(user);
+        box.appendChild(right);
+        review.appendChild(box);
+      });
+    } else {
+      var all = document.createElement("p");
+      all.style.marginTop = "20px";
+      all.textContent = "\u09b8\u09ac \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8\u09c7\u09b0 \u0989\u09a4\u09cd\u09a4\u09b0 \u09b8\u09a0\u09bf\u0995 \u09b9\u09af\u09bc\u09c7\u099b\u09c7!";
+      review.appendChild(all);
+    }
+
+    $("q3-bar").style.width = "100%";
+  }
+
+  function restartQuiz(){
+    clearInterval(timerInterval);
+    show("q3-result", false);
+    show("q3-quiz", false);
+    show("q3-setup", true);
+    show("q3-listcard", true);
+    updateNote();
+  }
+
+  function quitQuiz(){
+    if(confirm("\u0995\u09c1\u0987\u099c \u09ac\u09a8\u09cd\u09a7 \u0995\u09b0\u09a4\u09c7 \u099a\u09be\u0993?")){
+      clearInterval(timerInterval);
+      restartQuiz();
+    }
+  }
+
+  function resetHistory(){
+    if(confirm("\u0986\u0997\u09c7\u09b0 \u09b8\u09ac \u09b6\u09ac\u09cd\u09a6\u09c7\u09b0 \u0987\u09a4\u09bf\u09b9\u09be\u09b8 \u09ae\u09c1\u099b\u09c7 \u09a8\u09a4\u09c1\u09a8 \u0995\u09b0\u09c7 \u09b6\u09c1\u09b0\u09c1 \u0995\u09b0\u09a4\u09c7 \u099a\u09be\u0993?")){
+      saveUsed([]);
+      updateNote();
+    }
+  }
+
+  /* ---------- word list ---------- */
+  function renderList(filter){
+    var box = $("q3-list");
+    box.innerHTML = "";
+    var f = (filter || "").trim().toLowerCase();
+    words.forEach(function(w){
+      if(f && w.en.toLowerCase().indexOf(f) === -1 && w.bn.toLowerCase().indexOf(f) === -1) return;
+      var row = document.createElement("div");
+      row.className = "q3-word";
+      var b = document.createElement("b");
+      b.textContent = w.en;
+      var s = document.createElement("span");
+      s.textContent = "  -  " + w.bn;
+      row.appendChild(b);
+      row.appendChild(s);
+      box.appendChild(row);
+    });
+  }
+
+  $("q3-start").addEventListener("click", startQuiz);
+  $("q3-next").addEventListener("click", nextQuestion);
+  $("q3-restart").addEventListener("click", restartQuiz);
+  $("q3-quit").addEventListener("click", quitQuiz);
+  $("q3-reset-hist").addEventListener("click", resetHistory);
+  $("q3-search").addEventListener("input", function(e){ renderList(e.target.value); });
+  $("q3-options").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".q3-option") : null;
+    if(btn && !btn.disabled) selectAnswer(btn.textContent, btn);
+  });
+
+  var topicSel = $("q3-topic");
+  TOPICS.forEach(function(tp, i){
+    var opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = tp.en + " - " + tp.bn;
+    topicSel.appendChild(opt);
+  });
+  topicSel.addEventListener("change", function(){
+    setTopic(Number(topicSel.value));
+    updateNote();
+    renderList($("q3-search").value);
+  });
+  setTopic(0);
+  updateNote();
+  renderList("");
+
+})();
+</script>
+</div>
+
+<script>if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js");}</script>
+</body>
+</html>

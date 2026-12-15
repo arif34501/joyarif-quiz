@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>My Quiz</title>
+<style>
+  body{margin:0;background:#080d19;}
+  .jq-nav{max-width:760px;margin:0 auto;padding:10px 12px 0;font-family:Arial,sans-serif;font-size:14px;}
+  .jq-nav a{color:#93c5fd;text-decoration:none;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="jq-nav"><a href="index.html">&larr; সব কুইজের তালিকা</a></div>
+<meta charset="UTF-8">
+<div class="mq-wrap">
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap");
+
+  .mq-wrap{
+    font-family:"Hind Siliguri",Arial,sans-serif;
+    background:linear-gradient(135deg,#080d19,#111c32,#101828);
+    color:#f1f5f9;
+    padding:20px;
+    border-radius:20px;
+    max-width:760px;
+    margin:25px auto;
+    line-height:1.5;
+    text-align:left;
+    overflow-wrap:anywhere;
+    box-sizing:border-box;
+  }
+  .mq-wrap *,
+  .mq-wrap *::before,
+  .mq-wrap *::after{box-sizing:border-box}
+  .mq-wrap p{margin:0}
+  .mq-wrap h1{text-align:center;font-size:30px;margin:0 0 8px;line-height:1.3;color:#f1f5f9}
+  .mq-wrap h2{font-size:27px;margin:0 0 15px;color:#f1f5f9;text-align:center}
+  .mq-wrap h3{font-size:19px;margin:25px 0 0;color:#f1f5f9}
+
+  .mq-wrap .mq-card{
+    background:linear-gradient(145deg,#18243a,#111a2c);
+    border:1px solid #293951;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 15px 40px #0005;
+    margin-bottom:16px;
+  }
+  .mq-wrap .mq-subtitle{text-align:center;color:#9eacc2;margin:0 0 25px}
+
+  .mq-wrap .mq-settings{display:grid;gap:12px;margin-bottom:18px}
+  .mq-wrap label{display:block;color:#f1f5f9;font-size:15px}
+  .mq-wrap select,
+  .mq-wrap input[type="search"]{
+    display:block;
+    margin-top:6px;
+    background:#0e192b;
+    color:#ffffff;
+    border:1px solid #34445e;
+    padding:12px;
+    border-radius:10px;
+    width:100%;
+    font-family:inherit;
+    font-size:15px;
+  }
+  .mq-wrap select option{background:#0e192b;color:#ffffff}
+  .mq-wrap .mq-note{color:#9eacc2;font-size:13.5px;margin:14px 0 0;text-align:center}
+
+  .mq-wrap .mq-stats{display:flex;gap:10px;margin-bottom:20px}
+  .mq-wrap .mq-stat{
+    flex:1;
+    background:#0d1728;
+    border:1px solid #293951;
+    border-radius:12px;
+    padding:12px;
+    text-align:center;
+    min-width:0;
+  }
+  .mq-wrap .mq-stat small{display:block;color:#91a2bb;margin-bottom:5px}
+  .mq-wrap .mq-stat strong{font-size:20px;color:#f1f5f9}
+
+  .mq-wrap .mq-progress{height:7px;background:#26344a;border-radius:20px;overflow:hidden;margin-bottom:22px}
+  .mq-wrap .mq-progress div{height:100%;width:0;background:linear-gradient(90deg,#4f8cff,#8b5cf6);transition:width .3s}
+
+  .mq-wrap .mq-qlabel{color:#8fa6c8;font-size:14px;margin-bottom:12px}
+  .mq-wrap .mq-question{font-size:25px;font-weight:700;line-height:1.5;margin-bottom:24px;color:#f1f5f9}
+
+  .mq-wrap .mq-hl{
+    color:#fde047;
+    background:rgba(234,179,8,.18);
+    border:1px solid rgba(253,224,71,.6);
+    border-radius:8px;
+    padding:2px 10px;
+    white-space:normal;
+  }
+  .mq-wrap .mq-options{display:grid;gap:12px}
+  .mq-wrap .mq-option{
+    width:100%;
+    text-align:left;
+    padding:15px;
+    border:1px solid #34445e;
+    border-radius:12px;
+    background:#17243a;
+    color:#f1f5f9;
+    font-family:inherit;
+    font-size:17px;
+    line-height:1.5;
+    cursor:pointer;
+    transition:background .2s,border-color .2s,transform .25s ease;
+  }
+  .mq-wrap .mq-option:hover{background:#243653;border-color:#638ee8}
+  .mq-wrap .mq-option.mq-correct{background:#FFD54F;border:1px solid #FFD54F;color:#1A1A1A;font-weight:700;transform:scale(1.05);box-shadow:0 0 0 2px #3b82f6,0 0 18px 4px rgba(59,130,246,.75)}
+  .mq-wrap .mq-option.mq-wrongpick{background:#dc2626;border-color:#fca5a5;color:#ffffff;font-weight:700;animation:mq-shake .45s ease}
+  @keyframes mq-shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-9px)}
+    40%{transform:translateX(9px)}
+    60%{transform:translateX(-6px)}
+    80%{transform:translateX(6px)}
+  }
+  .mq-wrap .mq-option:disabled{cursor:default;opacity:1}
+
+  .mq-wrap .mq-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .mq-wrap .mq-primary{
+    flex:1;
+    padding:14px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(100deg,#3978ed,#7655e9);
+    color:#ffffff;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .mq-wrap .mq-secondary{
+    padding:14px;
+    border:1px solid #40516c;
+    border-radius:12px;
+    background:#17243a;
+    color:#ffffff;
+    font-family:inherit;
+    font-size:16px;
+    cursor:pointer;
+  }
+  .mq-wrap button:disabled{opacity:.5;cursor:not-allowed}
+
+  .mq-wrap .mq-hidden{display:none !important}
+
+  .mq-wrap .mq-result{text-align:center}
+  .mq-wrap .mq-score{font-size:48px;font-weight:700;color:#70a5ff;margin:15px 0}
+
+  .mq-wrap .mq-review-item{
+    background:#0e192b;
+    border:1px solid #293951;
+    padding:14px;
+    border-radius:12px;
+    margin-top:12px;
+    text-align:left;
+  }
+  .mq-wrap .mq-review-item p{margin-top:7px;line-height:1.5}
+  .mq-wrap .mq-review-item .mq-ok{color:#4adea8}
+  .mq-wrap .mq-review-item .mq-bad{color:#fb7185}
+
+  .mq-wrap details summary{
+    cursor:pointer;
+    font-size:17px;
+    font-weight:700;
+    color:#f1f5f9;
+    list-style:none;
+  }
+  .mq-wrap details summary::-webkit-details-marker{display:none}
+  .mq-wrap details summary::after{content:" +";color:#70a5ff}
+  .mq-wrap details[open] summary::after{content:" -"}
+  .mq-wrap .mq-list{margin-top:14px;max-height:420px;overflow-y:auto;display:grid;gap:8px}
+  .mq-wrap .mq-word{
+    background:#0e192b;
+    border:1px solid #293951;
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:15px;
+  }
+  .mq-wrap .mq-word b{color:#9cc7ff;font-weight:700}
+  .mq-wrap .mq-word span{color:#e1e9fa}
+
+  .mq-wrap .mq-footer{text-align:center;color:#71839f;font-size:12px;margin-top:20px}
+
+  @media(max-width:480px){
+    .mq-wrap{padding:12px;margin:12px auto;border-radius:16px}
+    .mq-wrap .mq-card{padding:18px}
+    .mq-wrap .mq-question{font-size:22px}
+    .mq-wrap .mq-option{font-size:16px}
+    .mq-wrap .mq-stat{padding:9px 5px}
+    .mq-wrap .mq-stat strong{font-size:18px}
+  }
+</style>
+
+  <div class="mq-card" id="mq-setup">
+    <h1>My Quiz</h1>
+    <p class="mq-subtitle">English Vocabulary Practice</p>
+
+    <div class="mq-settings">
+      <label>&#2474;&#2509;&#2480;&#2486;&#2509;&#2472;&#2503;&#2480; &#2471;&#2480;&#2472;
+        <select id="mq-mode">
+          <option value="mixed">&#2470;&#2497;&#2439; &#2471;&#2480;&#2472;&#2503;&#2480; &#2474;&#2509;&#2480;&#2486;&#2509;&#2472; &#2478;&#2495;&#2486;&#2509;&#2480;&#2495;&#2468;</option>
+          <option value="en-bn">English &#8594; &#2476;&#2494;&#2434;&#2482;&#2494; &#2437;&#2480;&#2509;&#2469;</option>
+          <option value="bn-en">&#2476;&#2494;&#2434;&#2482;&#2494; &#2437;&#2480;&#2509;&#2469; &#8594; English</option>
+        </select>
+      </label>
+
+      <label>&#2474;&#2509;&#2480;&#2486;&#2509;&#2472;&#2503;&#2480; &#2488;&#2434;&#2454;&#2509;&#2479;&#2494;
+        <select id="mq-amount">
+          <option value="20">&#2536;&#2534;&#2463;&#2495;</option>
+          <option value="30">&#2537;&#2534;&#2463;&#2495;</option>
+          <option value="50">&#2539;&#2534;&#2463;&#2495;</option>
+          <option value="100">&#2535;&#2534;&#2534;&#2463;&#2495;</option>
+          <option value="all">&#2488;&#2476; &#2474;&#2509;&#2480;&#2486;&#2509;&#2472;</option>
+        </select>
+      </label>
+
+      <label>&#2488;&#2478;&#2479;&#2492; (&#2474;&#2509;&#2480;&#2468;&#2495; &#2474;&#2509;&#2480;&#2486;&#2509;&#2472;&#2503; &#2488;&#2503;&#2453;&#2503;&#2472;&#2509;&#2465;)
+        <select id="mq-timer-setting">
+          <option value="0">&#2488;&#2478;&#2479;&#2492; &#2488;&#2496;&#2478;&#2494; &#2472;&#2503;&#2439;</option>
+          <option value="15">&#2535;&#2539; &#2488;&#2503;&#2453;&#2503;&#2472;&#2509;&#2465;</option>
+          <option value="20" selected>&#2536;&#2534; &#2488;&#2503;&#2453;&#2503;&#2472;&#2509;&#2465;</option>
+          <option value="30">&#2537;&#2534; &#2488;&#2503;&#2453;&#2503;&#2472;&#2509;&#2465;</option>
+        </select>
+      </label>
+    </div>
+
+    <button class="mq-primary" id="mq-start" type="button">&#2453;&#2497;&#2439;&#2460; &#2486;&#2497;&#2480;&#2497; &#2453;&#2480;&#2497;&#2472;</button>
+    <p class="mq-note" id="mq-note"></p>
+    <div class="mq-actions">
+      <button class="mq-secondary" id="mq-reset-hist" type="button">&#2486;&#2476;&#2509;&#2470;&#2503;&#2480; &#2439;&#2468;&#2495;&#2489;&#2494;&#2488; &#2478;&#2497;&#2459;&#2497;&#2472;</button>
+    </div>
+  </div>
+
+  <div class="mq-card mq-hidden" id="mq-quiz">
+    <div class="mq-stats">
+      <div class="mq-stat">
+        <small>&#2474;&#2509;&#2480;&#2486;&#2509;&#2472;</small>
+        <strong id="mq-qcount">1/20</strong>
+      </div>
+      <div class="mq-stat">
+        <small>&#2488;&#2509;&#2453;&#2507;&#2480;</small>
+        <strong id="mq-score">0</strong>
+      </div>
+      <div class="mq-stat">
+        <small>&#2488;&#2478;&#2479;&#2492;</small>
+        <strong id="mq-timer">20</strong>
+      </div>
+    </div>
+
+    <div class="mq-progress">
+      <div id="mq-bar"></div>
+    </div>
+
+    <div class="mq-qlabel" id="mq-qlabel">&#2488;&#2464;&#2495;&#2453; &#2441;&#2468;&#2509;&#2468;&#2480; &#2472;&#2495;&#2480;&#2509;&#2476;&#2494;&#2458;&#2472; &#2453;&#2480;&#2497;&#2472;</div>
+    <div class="mq-question" id="mq-question"></div>
+    <div class="mq-options" id="mq-options"></div>
+
+    <div class="mq-actions">
+      <button class="mq-secondary" id="mq-quit" type="button">&#2453;&#2497;&#2439;&#2460; &#2476;&#2472;&#2509;&#2471;</button>
+      <button class="mq-primary" id="mq-next" type="button" disabled>&#2474;&#2480;&#2476;&#2480;&#2509;&#2468;&#2496; &#2474;&#2509;&#2480;&#2486;&#2509;&#2472;</button>
+    </div>
+  </div>
+
+  <div class="mq-card mq-result mq-hidden" id="mq-result">
+    <h2>&#2453;&#2497;&#2439;&#2460; &#2488;&#2478;&#2509;&#2474;&#2472;&#2509;&#2472;!</h2>
+    <p>&#2468;&#2507;&#2478;&#2494;&#2480; &#2478;&#2507;&#2463; &#2488;&#2509;&#2453;&#2507;&#2480;</p>
+    <div class="mq-score" id="mq-final">0/20</div>
+    <p id="mq-msg"></p>
+
+    <div class="mq-stats" style="margin-top:22px">
+      <div class="mq-stat">
+        <small>&#2488;&#2464;&#2495;&#2453;</small>
+        <strong id="mq-correct">0</strong>
+      </div>
+      <div class="mq-stat">
+        <small>&#2477;&#2497;&#2482;</small>
+        <strong id="mq-wrongcount">0</strong>
+      </div>
+      <div class="mq-stat">
+        <small>&#2486;&#2468;&#2453;&#2480;&#2494;</small>
+        <strong id="mq-pct">0%</strong>
+      </div>
+    </div>
+
+    <div id="mq-review"></div>
+
+    <div class="mq-actions">
+      <button class="mq-primary" id="mq-restart" type="button">&#2438;&#2476;&#2494;&#2480; &#2453;&#2497;&#2439;&#2460; &#2470;&#2495;&#2472;</button>
+    </div>
+  </div>
+
+  <div class="mq-card" id="mq-listcard">
+    <details>
+      <summary>&#2488;&#2476; &#2486;&#2476;&#2509;&#2470; &#2451; &#2437;&#2480;&#2509;&#2469; &#2470;&#2503;&#2454;&#2497;&#2472;</summary>
+      <div style="margin-top:14px">
+        <input type="search" id="mq-search" placeholder="&#2486;&#2476;&#2509;&#2470; &#2476;&#2494; &#2437;&#2480;&#2509;&#2469; &#2454;&#2497;&#2433;&#2460;&#2497;&#2472;">
+      </div>
+      <div class="mq-list" id="mq-list"></div>
+    </details>
+  </div>
+
+  <p class="mq-footer">MY QUIZ &#8226; Vocabulary Learning</p>
+
+<script>
+(function(){
+
+  /* =================================
+     VOCABULARY DATA
+  ================================= */
+  var VOCABULARY = `
+
+Abandon - \u09a4\u09cd\u09af\u09be\u0997 \u0995\u09b0\u09be
+Abstract - \u09ac\u09bf\u09ae\u09c2\u09b0\u09cd\u09a4 / \u09b8\u09be\u09b0\u09b8\u0982\u0995\u09cd\u09b7\u09c7\u09aa
+Academy - \u098f\u0995\u09be\u09a1\u09c7\u09ae\u09bf
+Access - \u09aa\u09cd\u09b0\u09ac\u09c7\u09b6\u09be\u09a7\u09bf\u0995\u09be\u09b0 / \u09b8\u09c1\u09af\u09cb\u0997
+Accommodate - \u09ae\u09be\u09a8\u09bf\u09df\u09c7 \u09a8\u09c7\u0993\u09df\u09be
+Accompany - \u09b8\u0999\u09cd\u0997\u09c7 \u09af\u09be\u0993\u09df\u09be
+Accumulate - \u099c\u09ae\u09be \u0995\u09b0\u09be
+Accurate - \u09b8\u09a0\u09bf\u0995 / \u09a8\u09bf\u09b0\u09cd\u09ad\u09c1\u09b2
+Achieve - \u0985\u09b0\u09cd\u099c\u09a8 \u0995\u09b0\u09be
+Acknowledge - \u09b8\u09cd\u09ac\u09c0\u0995\u09be\u09b0 \u0995\u09b0\u09be
+Acquire - \u0985\u09b0\u09cd\u099c\u09a8 \u0995\u09b0\u09be
+Adapt - \u09ae\u09be\u09a8\u09bf\u09df\u09c7 \u09a8\u09c7\u0993\u09df\u09be
+Adequate - \u09af\u09a5\u09c7\u09b7\u09cd\u099f
+Adjacent - \u09aa\u09be\u09b6\u09c7\u09b0
+Adjust - \u09a0\u09bf\u0995 \u0995\u09b0\u09be
+Administrate - \u09aa\u09b0\u09bf\u099a\u09be\u09b2\u09a8\u09be \u0995\u09b0\u09be
+Adult - \u09aa\u09cd\u09b0\u09be\u09aa\u09cd\u09a4\u09ac\u09df\u09b8\u09cd\u0995
+Advocate - \u09b8\u09ae\u09b0\u09cd\u09a5\u09a8 \u0995\u09b0\u09be / \u0986\u0987\u09a8\u099c\u09c0\u09ac\u09c0
+Affect - \u09aa\u09cd\u09b0\u09ad\u09be\u09ac\u09bf\u09a4 \u0995\u09b0\u09be
+Aggregate - \u09ae\u09cb\u099f \u09aa\u09b0\u09bf\u09ae\u09be\u09a3
+Aid - \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09be
+Albeit - \u09af\u09a6\u09bf\u0993
+Allocate - \u09ac\u09b0\u09be\u09a6\u09cd\u09a6 \u0995\u09b0\u09be
+Alter - \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8 \u0995\u09b0\u09be
+Alternative - \u09ac\u09bf\u0995\u09b2\u09cd\u09aa
+Ambiguous - \u0985\u09b8\u09cd\u09aa\u09b7\u09cd\u099f
+Amend - \u09b8\u0982\u09b6\u09cb\u09a7\u09a8 \u0995\u09b0\u09be
+Analogy - \u09a4\u09c1\u09b2\u09a8\u09be
+Analyze - \u09ac\u09bf\u09b6\u09cd\u09b2\u09c7\u09b7\u09a3 \u0995\u09b0\u09be
+Annual - \u09ac\u09be\u09b0\u09cd\u09b7\u09bf\u0995
+Anticipate - \u0986\u0997\u09be\u09ae \u09a7\u09be\u09b0\u09a3\u09be \u0995\u09b0\u09be
+Apparent - \u09b8\u09cd\u09aa\u09b7\u09cd\u099f
+Append - \u09af\u09cb\u0997 \u0995\u09b0\u09be
+Appreciate - \u09ae\u09c2\u09b2\u09cd\u09af \u09ac\u09cb\u099d\u09be / \u0995\u09c3\u09a4\u099c\u09cd\u099e \u09b9\u0993\u09df\u09be
+Approach - \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf / \u0995\u09be\u099b\u09c7 \u09af\u09be\u0993\u09df\u09be
+Appropriate - \u0989\u09aa\u09af\u09c1\u0995\u09cd\u09a4
+Approximate - \u0986\u09a8\u09c1\u09ae\u09be\u09a8\u09bf\u0995
+Arbitrary - \u0996\u09be\u09ae\u0996\u09c7\u09df\u09be\u09b2\u09bf
+Area - \u098f\u09b2\u09be\u0995\u09be / \u0995\u09cd\u09b7\u09c7\u09a4\u09cd\u09b0
+Aspect - \u09a6\u09bf\u0995
+Assemble - \u098f\u0995\u09a4\u09cd\u09b0 \u0995\u09b0\u09be
+Assess - \u09ae\u09c2\u09b2\u09cd\u09af\u09be\u09df\u09a8 \u0995\u09b0\u09be
+Assign - \u09a6\u09be\u09df\u09bf\u09a4\u09cd\u09ac \u09a6\u09c7\u0993\u09df\u09be
+Assist - \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09be
+Assume - \u09a7\u09b0\u09c7 \u09a8\u09c7\u0993\u09df\u09be
+Assure - \u0986\u09b6\u09cd\u09ac\u09b8\u09cd\u09a4 \u0995\u09b0\u09be
+Attach - \u09af\u09c1\u0995\u09cd\u09a4 \u0995\u09b0\u09be
+Attain - \u0985\u09b0\u09cd\u099c\u09a8 \u0995\u09b0\u09be
+Attitude - \u09ae\u09a8\u09cb\u09ad\u09be\u09ac
+Attribute - \u09ac\u09c8\u09b6\u09bf\u09b7\u09cd\u099f\u09cd\u09af
+Author - \u09b2\u09c7\u0996\u0995
+Authority - \u0995\u09b0\u09cd\u09a4\u09c3\u09aa\u0995\u09cd\u09b7 / \u0995\u09cd\u09b7\u09ae\u09a4\u09be
+Automate - \u09b8\u09cd\u09ac\u09df\u0982\u0995\u09cd\u09b0\u09bf\u09df \u0995\u09b0\u09be
+Available - \u09aa\u09be\u0993\u09df\u09be \u09af\u09be\u09df \u098f\u09ae\u09a8
+Aware - \u09b8\u099a\u09c7\u09a4\u09a8
+Behalf - \u09aa\u0995\u09cd\u09b7\u09c7
+Benefit - \u0989\u09aa\u0995\u09be\u09b0 / \u09b8\u09c1\u09ac\u09bf\u09a7\u09be
+Bias - \u09aa\u0995\u09cd\u09b7\u09aa\u09be\u09a4
+Bond - \u09ac\u09a8\u09cd\u09a7\u09a8
+Brief - \u09b8\u0982\u0995\u09cd\u09b7\u09bf\u09aa\u09cd\u09a4
+Bulk - \u09ac\u09bf\u09aa\u09c1\u09b2 \u09aa\u09b0\u09bf\u09ae\u09be\u09a3
+Capable - \u09b8\u0995\u09cd\u09b7\u09ae
+Capacity - \u09a7\u09be\u09b0\u09a3\u0995\u09cd\u09b7\u09ae\u09a4\u09be / \u09b8\u09be\u09ae\u09b0\u09cd\u09a5\u09cd\u09af
+Category - \u09b6\u09cd\u09b0\u09c7\u09a3\u09bf
+Cease - \u09ac\u09a8\u09cd\u09a7 \u0995\u09b0\u09be
+Challenge - \u099a\u09cd\u09af\u09be\u09b2\u09c7\u099e\u09cd\u099c / \u09ac\u09be\u09a7\u09be
+Channel - \u09ae\u09be\u09a7\u09cd\u09af\u09ae
+Chapter - \u0985\u09a7\u09cd\u09af\u09be\u09df
+Chart - \u099b\u0995 / \u09b2\u09c7\u0996\u099a\u09bf\u09a4\u09cd\u09b0
+Chemical - \u09b0\u09be\u09b8\u09be\u09df\u09a8\u09bf\u0995 \u09aa\u09a6\u09be\u09b0\u09cd\u09a5
+Circumstance - \u09aa\u09b0\u09bf\u09b8\u09cd\u09a5\u09bf\u09a4\u09bf
+Cite - \u0989\u09b2\u09cd\u09b2\u09c7\u0996 \u0995\u09b0\u09be
+Civil - \u09a8\u09be\u0997\u09b0\u09bf\u0995 / \u09a6\u09c7\u0993\u09df\u09be\u09a8\u09bf
+Clarify - \u09aa\u09b0\u09bf\u09b7\u09cd\u0995\u09be\u09b0 \u0995\u09b0\u09be
+Classic - \u099a\u09bf\u09b0\u09be\u09df\u09a4
+Clause - \u09a7\u09be\u09b0\u09be
+Code - \u09b8\u0982\u0995\u09c7\u09a4 / \u0995\u09cb\u09a1
+Coherent - \u09af\u09c1\u0995\u09cd\u09a4\u09bf\u09b8\u0982\u0997\u09a4
+Coincide - \u09ae\u09bf\u09b2\u09c7 \u09af\u09be\u0993\u09df\u09be
+Collapse - \u09ad\u09c7\u0999\u09c7 \u09aa\u09dc\u09be
+Colleague - \u09b8\u09b9\u0995\u09b0\u09cd\u09ae\u09c0
+Commence - \u09b6\u09c1\u09b0\u09c1 \u0995\u09b0\u09be
+Comment - \u09ae\u09a8\u09cd\u09a4\u09ac\u09cd\u09af
+Commission - \u0995\u09ae\u09bf\u09b6\u09a8
+Commit - \u09b8\u09ae\u09cd\u09aa\u09be\u09a6\u09a8 \u0995\u09b0\u09be
+Commodity - \u09aa\u09a3\u09cd\u09af
+Communicate - \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09be
+Community - \u09b8\u09ae\u09be\u099c / \u09b8\u09ae\u09cd\u09aa\u09cd\u09b0\u09a6\u09be\u09df
+Compatible - \u09ae\u09be\u09a8\u09be\u09a8\u09b8\u0987
+Compensate - \u0995\u09cd\u09b7\u09a4\u09bf\u09aa\u09c2\u09b0\u09a3 \u09a6\u09c7\u0993\u09df\u09be
+Compile - \u09b8\u0982\u0995\u09b2\u09a8 \u0995\u09b0\u09be
+Complement - \u09aa\u09b0\u09bf\u09aa\u09c2\u09b0\u0995
+Complex - \u099c\u099f\u09bf\u09b2
+Component - \u0989\u09aa\u09be\u09a6\u09be\u09a8
+Compound - \u09af\u09cc\u0997 / \u09ae\u09bf\u09b6\u09cd\u09b0\u09a3
+Comprehensive - \u09ac\u09cd\u09af\u09be\u09aa\u0995
+Comprise - \u09a8\u09bf\u09df\u09c7 \u0997\u09a0\u09bf\u09a4 \u09b9\u0993\u09df\u09be
+Compute - \u09b9\u09bf\u09b8\u09be\u09ac \u0995\u09b0\u09be
+Conceive - \u0995\u09b2\u09cd\u09aa\u09a8\u09be \u0995\u09b0\u09be
+Concentrate - \u09ae\u09a8\u09cb\u09af\u09cb\u0997 \u09a6\u09c7\u0993\u09df\u09be
+Concept - \u09a7\u09be\u09b0\u09a3\u09be
+Conclude - \u09b8\u09bf\u09a6\u09cd\u09a7\u09be\u09a8\u09cd\u09a4\u09c7 \u0986\u09b8\u09be / \u09b6\u09c7\u09b7 \u0995\u09b0\u09be
+Concurrent - \u098f\u0995\u0987 \u09b8\u09ae\u09df\u09c7 \u0998\u099f\u099b\u09c7 \u098f\u09ae\u09a8
+Conduct - \u09aa\u09b0\u09bf\u099a\u09be\u09b2\u09a8\u09be \u0995\u09b0\u09be / \u0986\u099a\u09b0\u09a3
+Confer - \u0986\u09b2\u09cb\u099a\u09a8\u09be \u0995\u09b0\u09be
+Confine - \u09b8\u09c0\u09ae\u09be\u09ac\u09a6\u09cd\u09a7 \u09b0\u09be\u0996\u09be
+Confirm - \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09b0\u09be
+Conflict - \u09a6\u09cd\u09ac\u09a8\u09cd\u09a6\u09cd\u09ac
+Conform - \u09ae\u09c7\u09a8\u09c7 \u099a\u09b2\u09be
+Consent - \u09b8\u09ae\u09cd\u09ae\u09a4\u09bf
+Consequent - \u09ab\u09b2\u09b8\u09cd\u09ac\u09b0\u09c2\u09aa
+Considerable - \u0989\u09b2\u09cd\u09b2\u09c7\u0996\u09af\u09cb\u0997\u09cd\u09af
+Consist - \u0997\u09a0\u09bf\u09a4 \u09b9\u0993\u09df\u09be
+Constant - \u09b8\u09cd\u09a5\u09bf\u09b0 / \u0985\u09ac\u09bf\u09b0\u09be\u09ae
+Constitute - \u0997\u09a0\u09a8 \u0995\u09b0\u09be
+Constrain - \u09b8\u09c0\u09ae\u09be\u09ac\u09a6\u09cd\u09a7 \u0995\u09b0\u09be
+Construct - \u09a8\u09bf\u09b0\u09cd\u09ae\u09be\u09a3 \u0995\u09b0\u09be
+Consult - \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0995\u09b0\u09be
+Consume - \u09ad\u09cb\u0997 \u0995\u09b0\u09be / \u0996\u09b0\u099a \u0995\u09b0\u09be
+Contact - \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997
+Contemporary - \u09b8\u09ae\u09b8\u09be\u09ae\u09df\u09bf\u0995
+Context - \u09aa\u09cd\u09b0\u09c7\u0995\u09cd\u09b7\u09be\u09aa\u099f
+Contract - \u099a\u09c1\u0995\u09cd\u09a4\u09bf
+Contradict - \u09ac\u09bf\u09b0\u09cb\u09a7\u09bf\u09a4\u09be \u0995\u09b0\u09be
+Contrary - \u09ac\u09bf\u09aa\u09b0\u09c0\u09a4
+Contrast - \u09aa\u09be\u09b0\u09cd\u09a5\u0995\u09cd\u09af
+Contribute - \u0985\u09ac\u09a6\u09be\u09a8 \u09b0\u09be\u0996\u09be
+Controversy - \u09ac\u09bf\u09a4\u09b0\u09cd\u0995
+Convene - \u09b8\u09ad\u09be \u09a1\u09be\u0995\u09be
+Converse - \u0995\u09a5\u09cb\u09aa\u0995\u09a5\u09a8 \u0995\u09b0\u09be
+Convert - \u09b0\u09c2\u09aa\u09be\u09a8\u09cd\u09a4\u09b0 \u0995\u09b0\u09be
+Convince - \u09b0\u09be\u099c\u09bf \u0995\u09b0\u09be\u09a8\u09cb
+Cooperate - \u09b8\u09b9\u09af\u09cb\u0997\u09bf\u09a4\u09be \u0995\u09b0\u09be
+Coordinate - \u09b8\u09ae\u09a8\u09cd\u09ac\u09df \u0995\u09b0\u09be
+Core - \u09ae\u09c2\u09b2
+Corporate - \u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8\u0997\u09a4
+Correspond - \u09ae\u09bf\u09b2 \u09a5\u09be\u0995\u09be
+Couple - \u099c\u09cb\u09dc\u09be
+Create - \u09b8\u09c3\u09b7\u09cd\u099f\u09bf \u0995\u09b0\u09be
+Credit - \u0995\u09c3\u09a4\u09bf\u09a4\u09cd\u09ac / \u098b\u09a3
+Criteria - \u09ae\u09be\u09a8\u09a6\u09a3\u09cd\u09a1
+Crucial - \u0985\u09a4\u09cd\u09af\u09a8\u09cd\u09a4 \u0997\u09c1\u09b0\u09c1\u09a4\u09cd\u09ac\u09aa\u09c2\u09b0\u09cd\u09a3
+Culture - \u09b8\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf
+Currency - \u09ae\u09c1\u09a6\u09cd\u09b0\u09be
+Cycle - \u099a\u0995\u09cd\u09b0 / \u0986\u09ac\u09b0\u09cd\u09a4\u09a8
+Data - \u09a4\u09a5\u09cd\u09af
+Debate - \u09ac\u09bf\u09a4\u09b0\u09cd\u0995
+Decade - \u09a6\u09b6\u0995
+Decline - \u0995\u09ae\u09c7 \u09af\u09be\u0993\u09df\u09be / \u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09be\u0996\u09cd\u09af\u09be\u09a8 \u0995\u09b0\u09be
+Deduce - \u09b8\u09bf\u09a6\u09cd\u09a7\u09be\u09a8\u09cd\u09a4\u09c7 \u0986\u09b8\u09be
+Define - \u09b8\u0982\u099c\u09cd\u099e\u09be \u09a6\u09c7\u0993\u09df\u09be
+Definite - \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f
+Demonstrate - \u09aa\u09cd\u09b0\u09a6\u09b0\u09cd\u09b6\u09a8 \u0995\u09b0\u09be / \u09aa\u09cd\u09b0\u09ae\u09be\u09a3 \u0995\u09b0\u09be
+Denote - \u09ac\u09cb\u099d\u09be\u09a8\u09cb
+Deny - \u0985\u09b8\u09cd\u09ac\u09c0\u0995\u09be\u09b0 \u0995\u09b0\u09be
+Depress - \u09b9\u09a4\u09be\u09b6 \u0995\u09b0\u09be
+Derive - \u0989\u09ce\u09aa\u09a8\u09cd\u09a8 \u09b9\u0993\u09df\u09be
+Design - \u09a8\u0995\u09b6\u09be / \u09aa\u09b0\u09bf\u0995\u09b2\u09cd\u09aa\u09a8\u09be
+Despite - \u09b8\u09a4\u09cd\u09a4\u09cd\u09ac\u09c7\u0993
+Detect - \u09b6\u09a8\u09be\u0995\u09cd\u09a4 \u0995\u09b0\u09be
+Deviate - \u09b8\u09b0\u09c7 \u09af\u09be\u0993\u09df\u09be
+Device - \u09af\u09a8\u09cd\u09a4\u09cd\u09b0
+Devote - \u0989\u09ce\u09b8\u09b0\u09cd\u0997 \u0995\u09b0\u09be
+Differentiate - \u09aa\u09be\u09b0\u09cd\u09a5\u0995\u09cd\u09af \u0995\u09b0\u09be
+Dimension - \u09ae\u09be\u09a4\u09cd\u09b0\u09be
+Diminish - \u0995\u09ae\u09be\u09a8\u09cb
+Discrete - \u09aa\u09c3\u09a5\u0995
+Discriminate - \u09ac\u09c8\u09b7\u09ae\u09cd\u09af \u0995\u09b0\u09be
+Displace - \u09b8\u09b0\u09bf\u09df\u09c7 \u09a6\u09c7\u0993\u09df\u09be
+Display - \u09aa\u09cd\u09b0\u09a6\u09b0\u09cd\u09b6\u09a8 \u0995\u09b0\u09be
+Dispose - \u09a8\u09bf\u09b7\u09cd\u09aa\u09a4\u09cd\u09a4\u09bf \u0995\u09b0\u09be
+Distinct - \u0986\u09b2\u09be\u09a6\u09be
+Distort - \u09ac\u09bf\u0995\u09c3\u09a4 \u0995\u09b0\u09be
+Distribute - \u09ac\u09bf\u09a4\u09b0\u09a3 \u0995\u09b0\u09be
+Diverse - \u09a8\u09be\u09a8\u09be \u09a7\u09b0\u09a8\u09c7\u09b0
+Document - \u09a8\u09a5\u09bf
+Domain - \u0995\u09cd\u09b7\u09c7\u09a4\u09cd\u09b0
+Domestic - \u0997\u09c3\u09b9\u09b8\u09cd\u09a5\u09be\u09b2\u09bf / \u09a6\u09c7\u09b6\u09c0\u09df
+Dominate - \u0986\u09a7\u09bf\u09aa\u09a4\u09cd\u09af \u0995\u09b0\u09be
+Draft - \u0996\u09b8\u09dc\u09be
+Drama - \u09a8\u09be\u099f\u0995
+Duration - \u09b8\u09ae\u09df\u0995\u09be\u09b2
+Dynamic - \u0997\u09a4\u09bf\u09b6\u09c0\u09b2
+Economy - \u0985\u09b0\u09cd\u09a5\u09a8\u09c0\u09a4\u09bf
+Edit - \u09b8\u09ae\u09cd\u09aa\u09be\u09a6\u09a8\u09be \u0995\u09b0\u09be
+Element - \u0989\u09aa\u09be\u09a6\u09be\u09a8
+Eliminate - \u09ac\u09be\u09a6 \u09a6\u09c7\u0993\u09df\u09be
+Emerge - \u09aa\u09cd\u09b0\u0995\u09be\u09b6 \u09aa\u09be\u0993\u09df\u09be
+Emphasis - \u0997\u09c1\u09b0\u09c1\u09a4\u09cd\u09ac
+Empirical - \u0985\u09ad\u09bf\u099c\u09cd\u099e\u09a4\u09be\u09ad\u09bf\u09a4\u09cd\u09a4\u09bf\u0995
+Enable - \u09b8\u0995\u09cd\u09b7\u09ae \u0995\u09b0\u09be
+Encounter - \u09ae\u09c1\u0996\u09cb\u09ae\u09c1\u0996\u09bf \u09b9\u0993\u09df\u09be
+Energy - \u09b6\u0995\u09cd\u09a4\u09bf
+Enforce - \u0995\u09be\u09b0\u09cd\u09af\u0995\u09b0 \u0995\u09b0\u09be
+Enhance - \u0989\u09a8\u09cd\u09a8\u09a4 \u0995\u09b0\u09be
+Enormous - \u09ac\u09bf\u09b6\u09be\u09b2
+Ensure - \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09b0\u09be
+Entity - \u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8 / \u09b8\u09a4\u09cd\u09a4\u09be
+Environment - \u09aa\u09b0\u09bf\u09ac\u09c7\u09b6
+Equate - \u09b8\u09ae\u09be\u09a8 \u09ae\u09a8\u09c7 \u0995\u09b0\u09be
+Equip - \u09b8\u09b0\u099e\u09cd\u099c\u09be\u09ae \u09a6\u09c7\u0993\u09df\u09be
+Equivalent - \u09b8\u09ae\u09be\u09a8
+Erode - \u0995\u09cd\u09b7\u09df \u0995\u09b0\u09be
+Error - \u09ad\u09c1\u09b2
+Establish - \u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be \u0995\u09b0\u09be
+Estate - \u09b8\u09ae\u09cd\u09aa\u09a4\u09cd\u09a4\u09bf
+Estimate - \u0985\u09a8\u09c1\u09ae\u09be\u09a8 \u0995\u09b0\u09be
+Ethic - \u09a8\u09c8\u09a4\u09bf\u0995\u09a4\u09be
+Ethnic - \u099c\u09be\u09a4\u09bf\u0997\u09a4
+Evaluate - \u09ae\u09c2\u09b2\u09cd\u09af\u09be\u09df\u09a8 \u0995\u09b0\u09be
+Eventual - \u09b6\u09c7\u09b7 \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4
+Evident - \u09b8\u09cd\u09aa\u09b7\u09cd\u099f
+Evolve - \u09ac\u09bf\u0995\u09b6\u09bf\u09a4 \u09b9\u0993\u09df\u09be
+Exceed - \u099b\u09be\u09dc\u09bf\u09df\u09c7 \u09af\u09be\u0993\u09df\u09be
+Exclude - \u09ac\u09be\u09a6 \u09a6\u09c7\u0993\u09df\u09be
+Exhibit - \u09aa\u09cd\u09b0\u09a6\u09b0\u09cd\u09b6\u09a8 \u0995\u09b0\u09be
+Expand - \u09aa\u09cd\u09b0\u09b8\u09be\u09b0\u09bf\u09a4 \u0995\u09b0\u09be
+Expert - \u09ac\u09bf\u09b6\u09c7\u09b7\u099c\u09cd\u099e
+Explicit - \u09b8\u09cd\u09aa\u09b7\u09cd\u099f
+Exploit - \u0995\u09be\u099c\u09c7 \u09b2\u09be\u0997\u09be\u09a8\u09cb / \u09b6\u09cb\u09b7\u09a3 \u0995\u09b0\u09be
+Export - \u09b0\u09aa\u09cd\u09a4\u09be\u09a8\u09bf \u0995\u09b0\u09be
+Expose - \u09aa\u09cd\u09b0\u0995\u09be\u09b6 \u0995\u09b0\u09be
+External - \u09ac\u09be\u09b9\u09cd\u09af\u09bf\u0995
+Extract - \u09ac\u09c7\u09b0 \u0995\u09b0\u09be
+Facilitate - \u09b8\u09b9\u099c \u0995\u09b0\u09be
+Factor - \u0995\u09be\u09b0\u09a3 / \u0989\u09aa\u09be\u09a6\u09be\u09a8
+Feature - \u09ac\u09c8\u09b6\u09bf\u09b7\u09cd\u099f\u09cd\u09af
+Federal - \u09af\u09c1\u0995\u09cd\u09a4\u09b0\u09be\u09b7\u09cd\u099f\u09cd\u09b0\u09c0\u09df
+Fee - \u09ab\u09bf
+File - \u09a8\u09a5\u09bf / \u09ab\u09be\u0987\u09b2
+Final - \u099a\u09c2\u09dc\u09be\u09a8\u09cd\u09a4
+Finance - \u0985\u09b0\u09cd\u09a5\u09be\u09df\u09a8
+Finite - \u09b8\u09c0\u09ae\u09bf\u09a4
+Flexible - \u09a8\u09ae\u09a8\u09c0\u09df
+Fluctuate - \u0993\u09a0\u09be\u09a8\u09be\u09ae\u09be \u0995\u09b0\u09be
+Focus - \u09ae\u09a8\u09cb\u09af\u09cb\u0997
+Format - \u09ac\u09bf\u09a8\u09cd\u09af\u09be\u09b8
+Formula - \u09b8\u09c2\u09a4\u09cd\u09b0
+Forthcoming - \u0986\u09b8\u09a8\u09cd\u09a8
+Foundation - \u09ad\u09bf\u09a4\u09cd\u09a4\u09bf
+Found - \u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be \u0995\u09b0\u09be
+Framework - \u0995\u09be\u09a0\u09be\u09ae\u09cb
+Function - \u0995\u09be\u099c/ \u0995\u09be\u09b0\u09cd\u09af
+Fund - \u09a4\u09b9\u09ac\u09bf\u09b2
+Fundamental - \u09ae\u09cc\u09b2\u09bf\u0995
+Furthermore - \u09a4\u09be\u099b\u09be\u09dc\u09be
+Gender - \u09b2\u09bf\u0999\u09cd\u0997
+Generate - \u0989\u09ce\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09be
+Generation - \u09aa\u09cd\u09b0\u099c\u09a8\u09cd\u09ae
+Globe - \u09aa\u09c3\u09a5\u09bf\u09ac\u09c0 / \u0997\u09cb\u09b2\u0995
+Goal - \u09b2\u0995\u09cd\u09b7\u09cd\u09af
+Grade - \u09b6\u09cd\u09b0\u09c7\u09a3\u09bf / \u09ae\u09be\u09a8
+Grant - \u0985\u09a8\u09c1\u09a6\u09be\u09a8
+Guarantee - \u09a8\u09bf\u09b6\u09cd\u099a\u09df\u09a4\u09be
+Guideline - \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09bf\u0995\u09be
+Hence - \u09b8\u09c1\u09a4\u09b0\u09be\u0982
+Hierarchy - \u09aa\u09a6\u09ae\u09b0\u09cd\u09af\u09be\u09a6\u09be\u09b0 \u0995\u09cd\u09b0\u09ae
+Highlight - \u0997\u09c1\u09b0\u09c1\u09a4\u09cd\u09ac \u09a6\u09c7\u0993\u09df\u09be
+Hypothesis - \u0985\u09a8\u09c1\u09ae\u09be\u09a8
+Identical - \u098f\u0995\u0987 \u09b0\u0995\u09ae
+Identify - \u09b6\u09a8\u09be\u0995\u09cd\u09a4 \u0995\u09b0\u09be
+Ideology - \u09ae\u09a4\u09be\u09a6\u09b0\u09cd\u09b6
+Ignorance - \u0985\u099c\u09cd\u099e\u09a4\u09be
+Illustrate - \u0989\u09a6\u09be\u09b9\u09b0\u09a3 \u09a6\u09bf\u09df\u09c7 \u09ac\u09cb\u099d\u09be\u09a8\u09cb
+Image - \u099b\u09ac\u09bf
+Immigrate - \u0985\u09a8\u09cd\u09af \u09a6\u09c7\u09b6\u09c7 \u09ac\u09b8\u09ac\u09be\u09b8 \u0995\u09b0\u09a4\u09c7 \u09af\u09be\u0993\u09df\u09be
+Impact - \u09aa\u09cd\u09b0\u09ad\u09be\u09ac
+Implement - \u09ac\u09be\u09b8\u09cd\u09a4\u09ac\u09be\u09df\u09a8 \u0995\u09b0\u09be
+Implicate - \u099c\u09dc\u09bf\u09a4 \u0995\u09b0\u09be
+Implicit - \u09aa\u09b0\u09cb\u0995\u09cd\u09b7
+Imply - \u0987\u0999\u09cd\u0997\u09bf\u09a4 \u09a6\u09c7\u0993\u09df\u09be
+Impose - \u099a\u09be\u09aa\u09bf\u09df\u09c7 \u09a6\u09c7\u0993\u09df\u09be
+Incentive - \u0989\u09ce\u09b8\u09be\u09b9
+Incidence - \u0998\u099f\u09a8\u09be\u09b0 \u09b9\u09be\u09b0
+Incline - \u099d\u09cb\u0981\u0995
+Income - \u0986\u09df
+Incorporate - \u0985\u09a8\u09cd\u09a4\u09b0\u09cd\u09ad\u09c1\u0995\u09cd\u09a4 \u0995\u09b0\u09be
+Index - \u09b8\u09c2\u099a\u09bf/ \u09b8\u09c2\u099a\u0995
+Indicate - \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6 \u0995\u09b0\u09be
+Individual - \u09ac\u09cd\u09af\u0995\u09cd\u09a4\u09bf
+Induce - \u09aa\u09cd\u09b0\u09b0\u09cb\u099a\u09bf\u09a4 \u0995\u09b0\u09be
+Inevitable - \u0985\u09a8\u09bf\u09ac\u09be\u09b0\u09cd\u09af
+Infer - \u0985\u09a8\u09c1\u09ae\u09be\u09a8 \u0995\u09b0\u09be
+Infrastructure - \u0985\u09ac\u0995\u09be\u09a0\u09be\u09ae\u09cb
+Inherent - \u09b8\u09b9\u099c\u09be\u09a4
+Inhibit - \u09ac\u09be\u09a7\u09be \u09a6\u09c7\u0993\u09df\u09be
+Initial - \u09aa\u09cd\u09b0\u09be\u09a5\u09ae\u09bf\u0995
+Initiate - \u09b6\u09c1\u09b0\u09c1 \u0995\u09b0\u09be
+Injure - \u0986\u09b9\u09a4 \u0995\u09b0\u09be
+Innovate - \u09a8\u09a4\u09c1\u09a8 \u0995\u09bf\u099b\u09c1 \u0989\u09a6\u09cd\u09ad\u09be\u09ac\u09a8 \u0995\u09b0\u09be
+Input - \u0987\u09a8\u09aa\u09c1\u099f / \u09a4\u09a5\u09cd\u09af \u09a6\u09c7\u0993\u09df\u09be
+Insert - \u09a2\u09cb\u0995\u09be\u09a8\u09cb
+Insight - \u0989\u09aa\u09b2\u09ac\u09cd\u09a7\u09bf
+Inspect - \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09b0\u09be
+Instance - \u0989\u09a6\u09be\u09b9\u09b0\u09a3
+Institute - \u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8
+Instruct - \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6 \u09a6\u09c7\u0993\u09df\u09be / \u09b6\u09bf\u0995\u09cd\u09b7\u09be \u09a6\u09c7\u0993\u09df\u09be
+Item - \u09ac\u09b8\u09cd\u09a4\u09c1
+Integral - \u0985\u09ac\u09bf\u099a\u09cd\u099b\u09c7\u09a6\u09cd\u09af
+Integrate - \u098f\u0995\u09c0\u09ad\u09c2\u09a4 \u0995\u09b0\u09be
+Integrity - \u09b8\u09a4\u09a4\u09be
+Intelligence - \u09ac\u09c1\u09a6\u09cd\u09a7\u09bf\u09ae\u09a4\u09cd\u09a4\u09be
+Intense - \u09a4\u09c0\u09ac\u09cd\u09b0
+Interact - \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09be
+Intermediate - \u09ae\u09a7\u09cd\u09af\u09ac\u09b0\u09cd\u09a4\u09c0
+Internal - \u0985\u09ad\u09cd\u09af\u09a8\u09cd\u09a4\u09b0\u09c0\u09a3
+Interpret - \u09ac\u09cd\u09af\u09be\u0996\u09cd\u09af\u09be \u0995\u09b0\u09be
+Interval - \u09ac\u09bf\u09b0\u09a4\u09bf / \u09ac\u09cd\u09af\u09ac\u09a7\u09be\u09a8
+Intervene - \u09b9\u09b8\u09cd\u09a4\u0995\u09cd\u09b7\u09c7\u09aa \u0995\u09b0\u09be
+Intrinsic - \u09b8\u09b9\u099c\u09be\u09a4
+Invest - \u09ac\u09bf\u09a8\u09bf\u09df\u09cb\u0997 \u0995\u09b0\u09be
+Investigate - \u09a4\u09a6\u09a8\u09cd\u09a4 \u0995\u09b0\u09be
+Invoke - \u0986\u09b9\u09cd\u09ac\u09be\u09a8 \u0995\u09b0\u09be
+Involve - \u099c\u09dc\u09bf\u09a4 \u0995\u09b0\u09be
+Isolate - \u0986\u09b2\u09be\u09a6\u09be \u0995\u09b0\u09be
+Issue - \u09ac\u09bf\u09b7\u09df / \u09b8\u09ae\u09b8\u09cd\u09af\u09be
+Job - \u0995\u09be\u099c / \u099a\u09be\u0995\u09b0\u09bf
+Journal - \u09aa\u09a4\u09cd\u09b0\u09bf\u0995\u09be / \u09a6\u09bf\u09a8\u09b2\u09bf\u09aa\u09bf
+Justify - \u09af\u09c1\u0995\u09cd\u09a4\u09bf \u09a6\u09bf\u09df\u09c7 \u09aa\u09cd\u09b0\u09ae\u09be\u09a3 \u0995\u09b0\u09be
+Label - \u09b2\u09c7\u09ac\u09c7\u09b2
+Labor - \u09b6\u09cd\u09b0\u09ae
+Layer - \u09b8\u09cd\u09a4\u09b0
+Lecture - \u09ac\u0995\u09cd\u09a4\u09c3\u09a4\u09be
+Legal - \u0986\u0987\u09a8\u0997\u09a4 / \u09ac\u09c8\u09a7
+Legislate - \u0986\u0987\u09a8 \u09a4\u09c8\u09b0\u09bf \u0995\u09b0\u09be
+Levy - \u0995\u09b0 \u0986\u09b0\u09cb\u09aa \u0995\u09b0\u09be
+Liberal - \u0989\u09a6\u09be\u09b0
+License - \u0985\u09a8\u09c1\u09ae\u09a4\u09bf\u09aa\u09a4\u09cd\u09b0
+Likewise - \u098f\u0995\u0987\u09ad\u09be\u09ac\u09c7
+Link - \u09b8\u0982\u09af\u09cb\u0997
+Locate - \u0996\u09c1\u0981\u099c\u09c7 \u09ac\u09c7\u09b0 \u0995\u09b0\u09be
+Logic - \u09af\u09c1\u0995\u09cd\u09a4\u09bf
+Maintain - \u09ac\u099c\u09be\u09df \u09b0\u09be\u0996\u09be
+Ministry - \u09ae\u09a8\u09cd\u09a4\u09cd\u09b0\u09a3\u09be\u09b2\u09df
+Major - \u09aa\u09cd\u09b0\u09a7\u09be\u09a8
+Manipulate - \u0995\u09cc\u09b6\u09b2\u09c7 \u09a8\u09bf\u09df\u09a8\u09cd\u09a4\u09cd\u09b0\u09a3 \u0995\u09b0\u09be
+Manual - \u09b9\u09be\u09a4\u09c7 \u099a\u09be\u09b2\u09bf\u09a4 / \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09bf\u0995\u09be
+Margin - \u09aa\u09cd\u09b0\u09be\u09a8\u09cd\u09a4
+Mature - \u09aa\u09b0\u09bf\u09a3\u09a4
+Maximize - \u09b8\u09b0\u09cd\u09ac\u09cb\u099a\u09cd\u099a \u0995\u09b0\u09be
+Mechanism - \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf
+Media - \u0997\u09a3\u09ae\u09be\u09a7\u09cd\u09af\u09ae
+Mediate - \u09ae\u09a7\u09cd\u09af\u09b8\u09cd\u09a5\u09a4\u09be \u0995\u09b0\u09be
+Medical - \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be-\u09b8\u0982\u0995\u09cd\u09b0\u09be\u09a8\u09cd\u09a4
+Medium - \u09ae\u09be\u09a7\u09cd\u09af\u09ae / \u09ae\u09be\u099d\u09be\u09b0\u09bf
+Mental - \u09ae\u09be\u09a8\u09b8\u09bf\u0995
+Method - \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf
+Migrate - \u09b8\u09cd\u09a5\u09be\u09a8\u09be\u09a8\u09cd\u09a4\u09b0\u09bf\u09a4 \u09b9\u0993\u09df\u09be
+Military - \u09b8\u09be\u09ae\u09b0\u09bf\u0995
+Minimal - \u09b8\u09be\u09ae\u09be\u09a8\u09cd\u09af
+Minimize - \u0995\u09ae\u09bf\u09df\u09c7 \u0986\u09a8\u09be
+Minimum - \u09b8\u09b0\u09cd\u09ac\u09a8\u09bf\u09ae\u09cd\u09a8
+Minor - \u099b\u09cb\u099f / \u0985\u09aa\u09cd\u09b0\u09be\u09aa\u09cd\u09a4\u09ac\u09df\u09b8\u09cd\u0995
+Mode - \u09a7\u09b0\u09a8 / \u09aa\u09a6\u09cd\u09a7\u09a4\u09bf
+Modify - \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8 \u0995\u09b0\u09be
+Monitor - \u09aa\u09b0\u09cd\u09af\u09ac\u09c7\u0995\u09cd\u09b7\u09a3 \u0995\u09b0\u09be
+Motive - \u0989\u09a6\u09cd\u09a6\u09c7\u09b6\u09cd\u09af
+Mutual - \u09aa\u09be\u09b0\u09b8\u09cd\u09aa\u09b0\u09bf\u0995
+Negate - \u09a8\u09be\u0995\u099a \u0995\u09b0\u09be / \u0985\u09b8\u09cd\u09ac\u09c0\u0995\u09be\u09b0 \u0995\u09b0\u09be
+Network - \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997\u09ac\u09cd\u09af\u09ac\u09b8\u09cd\u09a5\u09be / \u09a8\u09c7\u099f\u0993\u09af\u09bc\u09be\u09b0\u09cd\u0995
+Neutral - \u09a8\u09bf\u09b0\u09aa\u09c7\u0995\u09cd\u09b7
+Nevertheless - \u09a4\u09ac\u09c1\u0993
+Nonetheless - \u09a4\u09ac\u09c1\u0993
+Norm - \u09a8\u09bf\u09df\u09ae
+Normal - \u09b8\u09cd\u09ac\u09be\u09ad\u09be\u09ac\u09bf\u0995
+Notion - \u09a7\u09be\u09b0\u09a3\u09be
+Notwithstanding - \u09b8\u09a4\u09cd\u09a4\u09cd\u09ac\u09c7\u0993
+Nuclear - \u09aa\u09be\u09b0\u09ae\u09be\u09a3\u09ac\u09bf\u0995
+Objective - \u09b2\u0995\u09cd\u09b7\u09cd\u09af / \u0989\u09a6\u09cd\u09a6\u09c7\u09b6\u09cd\u09af
+Obtain - \u09aa\u09be\u0993\u09df\u09be
+Obvious - \u09b8\u09cd\u09aa\u09b7\u09cd\u099f
+Occupy - \u09a6\u0996\u09b2 \u0995\u09b0\u09be
+Occur - \u0998\u099f\u09be
+Odd - \u0985\u09a6\u09cd\u09ad\u09c1\u09a4 / \u09ac\u09bf\u099c\u09cb\u09dc
+Offset - \u09aa\u09c1\u09b7\u09bf\u09df\u09c7 \u09a6\u09c7\u0993\u09df\u09be
+Ongoing - \u099a\u09b2\u09ae\u09be\u09a8
+Option - \u09ac\u09bf\u0995\u09b2\u09cd\u09aa
+Orient - \u09a6\u09bf\u0995 \u09a8\u09bf\u09b0\u09cd\u09a7\u09be\u09b0\u09a3 \u0995\u09b0\u09be
+Outcome - \u09ab\u09b2\u09be\u09ab\u09b2
+Output - \u0989\u09ce\u09aa\u09be\u09a6\u09a8
+Overall - \u09b8\u09be\u09ae\u0997\u09cd\u09b0\u09bf\u0995
+Overlap - \u0986\u0982\u09b6\u09bf\u0995 \u09ae\u09bf\u09b2
+Overseas - \u09ac\u09bf\u09a6\u09c7\u09b6\u09c7
+Panel - \u09ac\u09cb\u09b0\u09cd\u09a1
+Paradigm - \u09a6\u09c3\u09b7\u09cd\u099f\u09be\u09a8\u09cd\u09a4
+Paragraph - \u0985\u09a8\u09c1\u099a\u09cd\u099b\u09c7\u09a6
+Parallel - \u09b8\u09ae\u09be\u09a8\u09cd\u09a4\u09b0\u09be\u09b2
+Parameter - \u09a8\u09bf\u09b0\u09cd\u09a7\u09be\u09b0\u09bf\u09a4 \u09b8\u09c0\u09ae\u09be
+Participate - \u0985\u0982\u09b6\u0997\u09cd\u09b0\u09b9\u09a3 \u0995\u09b0\u09be
+Partner - \u09b8\u0999\u09cd\u0997\u09c0 / \u0985\u0982\u09b6\u09c0\u09a6\u09be\u09b0
+Passive - \u09a8\u09bf\u09b7\u09cd\u0995\u09cd\u09b0\u09bf\u09df
+Perceive - \u0989\u09aa\u09b2\u09ac\u09cd\u09a7\u09bf \u0995\u09b0\u09be
+Percent - \u09b6\u09a4\u0995\u09b0\u09be
+Period - \u09b8\u09ae\u09df\u0995\u09be\u09b2
+Persist - \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be
+Perspective - \u09a6\u09c3\u09b7\u09cd\u099f\u09bf\u09ad\u0999\u09cd\u0997\u09bf
+Phase - \u09a7\u09be\u09aa
+Phenomenon - \u0998\u099f\u09a8\u09be
+Philosophy - \u09a6\u09b0\u09cd\u09b6\u09a8
+Physical - \u09b6\u09be\u09b0\u09c0\u09b0\u09bf\u0995 / \u09ad\u09cc\u09a4
+Plus - \u09af\u09cb\u0997 / \u0985\u09a4\u09bf\u09b0\u09bf\u0995\u09cd\u09a4
+Policy - \u09a8\u09c0\u09a4\u09bf
+Portion - \u0985\u0982\u09b6
+Pose - \u09ad\u0999\u09cd\u0997\u09bf / \u0989\u09a4\u09cd\u09a5\u09be\u09aa\u09a8 \u0995\u09b0\u09be
+Positive - \u0987\u09a4\u09bf\u09ac\u09be\u099a\u0995
+Potential - \u09b8\u09ae\u09cd\u09ad\u09be\u09ac\u09a8\u09be
+Practitioner - \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8\u0995\u09be\u09b0\u09c0
+Precede - \u0986\u0997\u09c7 \u0986\u09b8\u09be
+Precise - \u09a8\u09bf\u09b0\u09cd\u09ad\u09c1\u09b2
+Predict - \u09aa\u09c2\u09b0\u09cd\u09ac\u09be\u09ad\u09be\u09b8 \u09a6\u09c7\u0993\u09df\u09be
+Predominant - \u09aa\u09cd\u09b0\u09a7\u09be\u09a8
+Preliminary - \u09aa\u09cd\u09b0\u09be\u09a5\u09ae\u09bf\u0995
+Presume - \u09a7\u09b0\u09c7 \u09a8\u09c7\u0993\u09df\u09be
+Previous - \u0986\u0997\u09c7\u09b0
+Primary - \u09aa\u09cd\u09b0\u09a7\u09be\u09a8 / \u09aa\u09cd\u09b0\u09be\u09a5\u09ae\u09bf\u0995
+Prime - \u09aa\u09cd\u09b0\u09a7\u09be\u09a8
+Principal - \u09aa\u09cd\u09b0\u09a7\u09be\u09a8 / \u0985\u09a7\u09cd\u09af\u0995\u09cd\u09b7
+Principle - \u09a8\u09c0\u09a4\u09bf
+Prior - \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0
+Priority - \u0985\u0997\u09cd\u09b0\u09be\u09a7\u09bf\u0995\u09be\u09b0
+Proceed - \u098f\u0997\u09bf\u09df\u09c7 \u09af\u09be\u0993\u09df\u09be
+Process - \u09aa\u09cd\u09b0\u0995\u09cd\u09b0\u09bf\u09df\u09be
+Professional - \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0
+Prohibit - \u09a8\u09bf\u09b7\u09bf\u09a6\u09cd\u09a7 \u0995\u09b0\u09be
+Project - \u09aa\u09cd\u09b0\u0995\u09b2\u09cd\u09aa
+Promote - \u0989\u09a8\u09cd\u09a8\u09c0\u09a4 \u0995\u09b0\u09be / \u09aa\u09cd\u09b0\u099a\u09be\u09b0 \u0995\u09b0\u09be
+Proportion - \u0985\u09a8\u09c1\u09aa\u09be\u09a4
+Prospect - \u09b8\u09ae\u09cd\u09ad\u09be\u09ac\u09a8\u09be
+Protocol - \u09a8\u09bf\u09df\u09ae\u09be\u09ac\u09b2\u09bf
+Psychology - \u09ae\u09a8\u09cb\u09ac\u09bf\u099c\u09cd\u099e\u09be\u09a8
+Publication - \u09aa\u09cd\u09b0\u0995\u09be\u09b6\u09a8\u09be
+Publish - \u09aa\u09cd\u09b0\u0995\u09be\u09b6 \u0995\u09b0\u09be
+Purchase - \u0995\u09c7\u09a8\u09be
+Pursue - \u0985\u09a8\u09c1\u09b8\u09b0\u09a3 \u0995\u09b0\u09be
+Qualitative - \u0997\u09c1\u09a3\u0997\u09a4
+Quote - \u0989\u09a6\u09cd\u09a7\u09c3\u09a4\u09bf / \u09a6\u09be\u09ae \u09ac\u09b2\u09be
+Radical - \u0986\u09ae\u09c2\u09b2
+Random - \u098f\u09b2\u09cb\u09ae\u09c7\u09b2\u09cb
+Range - \u09aa\u09b0\u09bf\u09b8\u09b0
+Ratio - \u0985\u09a8\u09c1\u09aa\u09be\u09a4
+Rational - \u09af\u09c1\u0995\u09cd\u09a4\u09bf\u09b8\u0999\u09cd\u0997\u09a4
+Reverse - \u0989\u09b2\u09cd\u099f\u09cb / \u09ac\u09bf\u09aa\u09b0\u09c0\u09a4
+Revise - \u09b8\u0982\u09b6\u09cb\u09a7\u09a8 \u0995\u09b0\u09be
+Revolution - \u09ac\u09bf\u09aa\u09cd\u09b2\u09ac
+Rigid - \u0995\u09a0\u09cb\u09b0
+Role - \u09ad\u09c2\u09ae\u09bf\u0995\u09be
+Route - \u09aa\u09a5
+Scenario - \u09aa\u09b0\u09bf\u09b8\u09cd\u09a5\u09bf\u09a4\u09bf
+Schedule - \u09b8\u09ae\u09df\u09b8\u09c2\u099a\u09bf
+Scheme - \u09aa\u09b0\u09bf\u0995\u09b2\u09cd\u09aa\u09a8\u09be
+React - \u09aa\u09cd\u09b0\u09a4\u09bf\u0995\u09cd\u09b0\u09bf\u09df\u09be \u09a6\u09c7\u0996\u09be\u09a8\u09cb
+Recover - \u09b8\u09c1\u09b8\u09cd\u09a5 \u09b9\u0993\u09df\u09be / \u09ab\u09bf\u09b0\u09c7 \u09aa\u09be\u0993\u09df\u09be
+Refine - \u0989\u09a8\u09cd\u09a8\u09a4 \u0995\u09b0\u09be
+Regime - \u09b6\u09be\u09b8\u09a8\u09ac\u09cd\u09af\u09ac\u09b8\u09cd\u09a5\u09be
+Region - \u0985\u099e\u09cd\u099a\u09b2
+Register - \u09a8\u09bf\u09ac\u09a8\u09cd\u09a7\u09a8 \u0995\u09b0\u09be
+Regulate - \u09a8\u09bf\u09df\u09a8\u09cd\u09a4\u09cd\u09b0\u09a3 \u0995\u09b0\u09be
+Reinforce - \u09b6\u0995\u09cd\u09a4\u09bf\u09b6\u09be\u09b2\u09c0 \u0995\u09b0\u09be
+Reject - \u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09be\u0996\u09cd\u09af\u09be\u09a8 \u0995\u09b0\u09be
+Relax - \u09ac\u09bf\u09b6\u09cd\u09b0\u09be\u09ae \u09a8\u09c7\u0993\u09df\u09be
+Release - \u09ae\u09c1\u0995\u09cd\u09a4\u09bf \u09a6\u09c7\u0993\u09df\u09be / \u09aa\u09cd\u09b0\u0995\u09be\u09b6 \u0995\u09b0\u09be
+Relevant - \u09aa\u09cd\u09b0\u09be\u09b8\u0999\u09cd\u0997\u09bf\u0995
+Reluctance - \u0985\u09a8\u09c0\u09b9\u09be
+Rely - \u09a8\u09bf\u09b0\u09cd\u09ad\u09b0 \u0995\u09b0\u09be
+Remove - \u09b8\u09b0\u09bf\u09df\u09c7 \u09ab\u09c7\u09b2\u09be
+Require - \u09aa\u09cd\u09b0\u09df\u09cb\u099c\u09a8 \u09b9\u0993\u09df\u09be
+Research - \u0997\u09ac\u09c7\u09b7\u09a3\u09be
+Reside - \u09ac\u09b8\u09ac\u09be\u09b8 \u0995\u09b0\u09be
+Resolve - \u09b8\u09ae\u09be\u09a7\u09be\u09a8 \u0995\u09b0\u09be
+Resource - \u09b8\u09ae\u09cd\u09aa\u09a6
+Respond - \u0989\u09a4\u09cd\u09a4\u09b0 \u09a6\u09c7\u0993\u09df\u09be
+Restore - \u09ab\u09bf\u09b0\u09bf\u09df\u09c7 \u0986\u09a8\u09be
+Restrain - \u09b8\u0982\u09af\u09a4 \u09b0\u09be\u0996\u09be
+Restrict - \u09b8\u09c0\u09ae\u09be\u09ac\u09a6\u09cd\u09a7 \u0995\u09b0\u09be
+Retain - \u09a7\u09b0\u09c7 \u09b0\u09be\u0996\u09be
+Reveal - \u09aa\u09cd\u09b0\u0995\u09be\u09b6 \u0995\u09b0\u09be
+Revenue - \u0986\u09df
+Scope - \u09aa\u09b0\u09bf\u09a7\u09bf
+Section - \u09ac\u09bf\u09ad\u09be\u0997 / \u0985\u0982\u09b6
+Sector - \u0996\u09be\u09a4
+Secure - \u09a8\u09bf\u09b0\u09be\u09aa\u09a6
+Seek - \u0996\u09cb\u0981\u099c\u09be
+Select - \u09ac\u09be\u099b\u09be\u0987 \u0995\u09b0\u09be
+Sequence - \u09a7\u09be\u09b0\u09be\u0995\u09cd\u09b0\u09ae
+Series - \u09a7\u09be\u09b0\u09be\u09ac\u09be\u09b9\u09bf\u0995\u09a4\u09be
+Sex - \u099c\u09c8\u09ac\u09bf\u0995 \u09b2\u09bf\u0999\u09cd\u0997
+Shift - \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8 / \u09aa\u09be\u09b2\u09be
+Significant - \u0997\u09c1\u09b0\u09c1\u09a4\u09cd\u09ac\u09aa\u09c2\u09b0\u09cd\u09a3
+Similar - \u098f\u0995\u0987 \u09b0\u0995\u09ae
+Simulate - \u0985\u09a8\u09c1\u0995\u09b0\u09a3 \u0995\u09b0\u09be
+Site - \u09b8\u09cd\u09a5\u09be\u09a8 / \u0993\u09df\u09c7\u09ac\u09b8\u09be\u0987\u099f
+So-called - \u09a4\u09a5\u09be\u0995\u09a5\u09bf\u09a4
+Sole - \u098f\u0995\u09ae\u09be\u09a4\u09cd\u09b0
+Somewhat - \u0995\u09bf\u099b\u09c1\u099f\u09be
+Source - \u0989\u09ce\u09b8
+Specific - \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f
+Specify - \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f \u0995\u09b0\u09be
+Sphere - \u0995\u09cd\u09b7\u09c7\u09a4\u09cd\u09b0 / \u0997\u09cb\u09b2\u0995
+Stable - \u09b8\u09cd\u09a5\u09bf\u09a4\u09bf\u09b6\u09c0\u09b2
+Statistic - \u09aa\u09b0\u09bf\u09b8\u0982\u0996\u09cd\u09af\u09be\u09a8
+Status - \u0985\u09ac\u09b8\u09cd\u09a5\u09be / \u09ae\u09b0\u09cd\u09af\u09be\u09a6\u09be
+Straightforward - \u09b8\u09b9\u099c-\u09b8\u09b0\u09b2
+Strategy - \u0995\u09cc\u09b6\u09b2
+Stress - \u099a\u09be\u09aa / \u099c\u09cb\u09b0
+Structure - \u0995\u09be\u09a0\u09be\u09ae\u09cb
+Style - \u09a7\u09b0\u09a8
+Submit - \u099c\u09ae\u09be \u09a6\u09c7\u0993\u09df\u09be
+Subordinate - \u0985\u09a7\u09c0\u09a8\u09b8\u09cd\u09a5
+Subsequent - \u09aa\u09b0\u09ac\u09b0\u09cd\u09a4\u09c0
+Subsidy - \u09ad\u09b0\u09cd\u09a4\u09c1\u0995\u09bf
+Task - \u0995\u09be\u099c / \u09a6\u09be\u09df\u09bf\u09a4\u09cd\u09ac
+Trace - \u099a\u09bf\u09b9\u09cd\u09a8 / \u0996\u09c1\u0981\u099c\u09c7 \u09ac\u09c7\u09b0 \u0995\u09b0\u09be
+Tradition - \u0990\u09a4\u09bf\u09b9\u09cd\u09af
+Transfer - \u09b8\u09cd\u09a5\u09be\u09a8\u09be\u09a8\u09cd\u09a4\u09b0 \u0995\u09b0\u09be
+Transform - \u09b0\u09c2\u09aa\u09be\u09a8\u09cd\u09a4\u09b0 \u0995\u09b0\u09be
+Transit - \u09af\u09be\u09a4\u09be\u09df\u09be\u09a4
+Transmit - \u09aa\u09be\u09a0\u09be\u09a8\u09cb
+Vehicle - \u09af\u09be\u09a8\u09ac\u09be\u09b9\u09a8
+Substitute - \u09ac\u09bf\u0995\u09b2\u09cd\u09aa
+Successor - \u0989\u09a4\u09cd\u09a4\u09b0\u09b8\u09c2\u09b0\u09bf
+Sufficient - \u09af\u09a5\u09c7\u09b7\u09cd\u099f
+Sum - \u09af\u09cb\u0997\u09ab\u09b2
+Summary - \u09b8\u09be\u09b0\u09b8\u0982\u0995\u09cd\u09b7\u09c7\u09aa
+Supplement - \u0985\u09a4\u09bf\u09b0\u09bf\u0995\u09cd\u09a4 \u0985\u0982\u09b6
+Survey - \u099c\u09b0\u09bf\u09aa
+Survive - \u09ac\u09c7\u0981\u099a\u09c7 \u09a5\u09be\u0995\u09be
+Suspend - \u09b8\u09cd\u09a5\u0997\u09bf\u09a4 \u0995\u09b0\u09be
+Sustain - \u099f\u09bf\u0995\u09bf\u09df\u09c7 \u09b0\u09be\u0996\u09be
+Symbol - \u09aa\u09cd\u09b0\u09a4\u09c0\u0995
+Tape - \u099f\u09c7\u09aa/\u09ab\u09bf\u09a4\u09be
+Target - \u09b2\u0995\u09cd\u09b7\u09cd\u09af
+Transport - \u09aa\u09b0\u09bf\u09ac\u09b9\u09a8
+Trend - \u09aa\u09cd\u09b0\u09ac\u09a3\u09a4\u09be
+Trigger - \u09b6\u09c1\u09b0\u09c1 \u0995\u09b0\u09be
+Ultimate - \u099a\u09c2\u09dc\u09be\u09a8\u09cd\u09a4
+Undergo - \u0985\u09ad\u09bf\u099c\u09cd\u099e\u09a4\u09be\u09b0 \u09ae\u09a7\u09cd\u09af \u09a6\u09bf\u09df\u09c7 \u09af\u09be\u0993\u09df\u09be
+Underlie - \u09ad\u09bf\u09a4\u09cd\u09a4\u09bf \u09b9\u0993\u09df\u09be
+Undertake - \u09a6\u09be\u09df\u09bf\u09a4\u09cd\u09ac \u09a8\u09c7\u0993\u09df\u09be
+Uniform - \u098f\u0995\u0987 \u09b0\u0995\u09ae / \u09aa\u09cb\u09b6\u09be\u0995
+Unify - \u098f\u0995\u09a4\u09cd\u09b0\u09bf\u09a4 \u0995\u09b0\u09be
+Unique - \u0985\u09a8\u09a8\u09cd\u09af
+Team - \u09a6\u09b2
+Technical - \u09aa\u09cd\u09b0\u09af\u09c1\u0995\u09cd\u09a4\u09bf\u0997\u09a4
+Technique - \u0995\u09cc\u09b6\u09b2
+Technology - \u09aa\u09cd\u09b0\u09af\u09c1\u0995\u09cd\u09a4\u09bf
+Temporary - \u0985\u09b8\u09cd\u09a5\u09be\u09df\u09c0
+Tense - \u0995\u09be\u09b2 / \u0989\u09a4\u09cd\u09a4\u09c7\u099c\u09bf\u09a4
+Terminate - \u09b6\u09c7\u09b7 \u0995\u09b0\u09be
+Utilize - \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09be
+Valid - \u09ac\u09c8\u09a7
+Vary - \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09bf\u09a4 \u09b9\u0993\u09df\u09be
+Text - \u09b2\u09c7\u0996\u09be
+Theme - \u09ae\u09c2\u09b2 \u09ac\u09bf\u09b7\u09df
+Theory - \u09a4\u09a4\u09cd\u09a4\u09cd\u09ac
+Thereby - \u098f\u09b0 \u09ab\u09b2\u09c7
+Thesis - \u0997\u09ac\u09c7\u09b7\u09a3\u09be\u09aa\u09a4\u09cd\u09b0
+Topic - \u09ac\u09bf\u09b7\u09df
+Version - \u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3
+Via - \u09ae\u09be\u09a7\u09cd\u09af\u09ae\u09c7
+Violate - \u09b2\u0999\u09cd\u0998\u09a8 \u0995\u09b0\u09be
+Virtual - \u09ad\u09be\u09b0\u09cd\u099a\u09c1\u09df\u09be\u09b2
+Visible - \u09a6\u09c3\u09b6\u09cd\u09af\u09ae\u09be\u09a8
+Vision - \u09a6\u09c3\u09b7\u09cd\u099f\u09bf/\u09b8\u09cd\u09ac\u09aa\u09cd\u09a8
+Visual - \u09a6\u09c3\u09b6\u09cd\u09af\u0997\u09a4
+Volume - \u0986\u09df\u09a4\u09a8 / \u09aa\u09b0\u09bf\u09ae\u09be\u09a3
+Voluntary - \u09b8\u09cd\u09ac\u09c7\u099a\u09cd\u099b\u09be\u0995\u09c3\u09a4
+Welfare - \u0995\u09b2\u09cd\u09af\u09be\u09a3
+Whereas - \u0985\u09a5\u099a
+Whereby - \u09af\u09be\u09b0 \u09ae\u09be\u09a7\u09cd\u09af\u09ae\u09c7
+Widespread - \u09ac\u09cd\u09af\u09be\u09aa\u0995
+`;
+
+  var STORE_KEY = "mq-used-words-v2";
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  var words = VOCABULARY.trim().split(/\r?\n/).map(function(line){
+    var index = line.indexOf(" - ");
+    if(index === -1) return null;
+    return {
+      en: line.slice(0, index).trim(),
+      bn: line.slice(index + 3).trim()
+    };
+  }).filter(function(item){ return item && item.en && item.bn; });
+
+  var questions = [];
+  var current = 0;
+  var points = 0;
+  var answers = [];
+  var timerInterval = null;
+  var timeLimit = 20;
+  var selected = false;
+
+  /* ---------- already-asked words (kept in this browser) ---------- */
+  function loadUsed(){
+    try{
+      var list = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    }catch(e){ return []; }
+  }
+  function saveUsed(list){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(list)); }catch(e){}
+  }
+  function markUsed(en){
+    var list = loadUsed();
+    if(list.indexOf(en) === -1){
+      list.push(en);
+      saveUsed(list);
+    }
+  }
+  function updateNote(){
+    var used = loadUsed().length;
+    var left = words.length - used;
+    $("mq-note").textContent = "\u09ae\u09cb\u099f " + words.length + "\u099f\u09bf \u09b6\u09ac\u09cd\u09a6 | \u0986\u0997\u09c7 \u0986\u09b8\u09be: " + used + "\u099f\u09bf | \u09ac\u09be\u0995\u09bf: " + left + "\u099f\u09bf";
+  }
+
+  function shuffle(array){
+    var result = array.slice();
+    for(var i = result.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = result[i]; result[i] = result[j]; result[j] = t;
+    }
+    return result;
+  }
+
+  function show(id, visible){
+    $(id).classList.toggle("mq-hidden", !visible);
+  }
+
+  /* ---------- pick words for a session ---------- */
+  function pickPool(amount){
+    var used = loadUsed();
+    var usedSet = {};
+    used.forEach(function(en){ usedSet[en] = true; });
+
+    if(amount === "all"){
+      return shuffle(words);
+    }
+
+    var n = Number(amount);
+    var fresh = shuffle(words.filter(function(w){ return !usedSet[w.en]; }));
+
+    if(fresh.length >= n){
+      return fresh.slice(0, n);
+    }
+
+    // Not enough new words: start a new cycle, using all remaining new words first
+    var pick = fresh.slice();
+    saveUsed([]);
+    var rest = shuffle(words.filter(function(w){
+      return !pick.some(function(p){ return p.en === w.en; });
+    }));
+    return pick.concat(rest.slice(0, n - pick.length));
+  }
+
+  function startQuiz(){
+    if(words.length < 4){
+      alert("\u0995\u09ae\u09aa\u0995\u09cd\u09b7\u09c7 \u09ea\u099f\u09bf \u09b6\u09ac\u09cd\u09a6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964");
+      return;
+    }
+
+    var mode = $("mq-mode").value;
+    var amount = $("mq-amount").value;
+    var limit = Number($("mq-timer-setting").value);
+
+    var pool = pickPool(amount);
+
+    questions = pool.map(function(item){
+      var type = mode === "mixed"
+        ? (Math.random() < 0.5 ? "en-bn" : "bn-en")
+        : mode;
+
+      var correct = type === "en-bn" ? item.bn : item.en;
+
+      var distractors = shuffle(
+        Array.from(new Set(
+          words
+            .filter(function(w){ return w.en !== item.en; })
+            .map(function(w){ return type === "en-bn" ? w.bn : w.en; })
+            .filter(function(value){ return value !== correct; })
+        ))
+      ).slice(0, 3);
+
+      return {
+        item: item,
+        type: type,
+        correct: correct,
+        options: shuffle([correct].concat(distractors))
+      };
+    });
+
+    current = 0;
+    points = 0;
+    answers = [];
+    timeLimit = limit;
+
+    show("mq-setup", false);
+    show("mq-listcard", false);
+    show("mq-result", false);
+    show("mq-quiz", true);
+
+    showQuestion();
+  }
+
+  function showQuestion(){
+    clearInterval(timerInterval);
+    selected = false;
+
+    var q = questions[current];
+
+    markUsed(q.item.en);
+
+    $("mq-qcount").textContent = (current + 1) + "/" + questions.length;
+    $("mq-score").textContent = points;
+    $("mq-bar").style.width = (current / questions.length * 100) + "%";
+
+    $("mq-qlabel").textContent = "\u09b8\u09a0\u09bf\u0995 \u0989\u09a4\u09cd\u09a4\u09b0 \u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a8";
+
+    var qEl = $("mq-question");
+    qEl.innerHTML = "";
+    var hl = document.createElement("span");
+    hl.className = "mq-hl";
+    hl.textContent = q.type === "en-bn" ? q.item.en : q.item.bn;
+    qEl.appendChild(hl);
+    qEl.appendChild(document.createTextNode(
+      q.type === "en-bn" ? " \u09b6\u09ac\u09cd\u09a6\u09c7\u09b0 \u09ac\u09be\u0982\u09b2\u09be \u0985\u09b0\u09cd\u09a5 \u0995\u09c0?" : " \u098f\u09b0 \u0987\u0982\u09b0\u09c7\u099c\u09bf \u09b6\u09ac\u09cd\u09a6 \u0995\u09cb\u09a8\u099f\u09bf?"
+    ));
+
+    var box = $("mq-options");
+    box.innerHTML = "";
+
+    q.options.forEach(function(option){
+      var btn = document.createElement("button");
+      btn.className = "mq-option";
+      btn.type = "button";
+      btn.textContent = option;
+      box.appendChild(btn);
+    });
+
+    var nextBtn = $("mq-next");
+    nextBtn.disabled = true;
+    nextBtn.textContent = current === questions.length - 1 ? "\u09ab\u09b2\u09be\u09ab\u09b2 \u09a6\u09c7\u0996\u09c1\u09a8" : "\u09aa\u09b0\u09ac\u09b0\u09cd\u09a4\u09c0 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8";
+
+    if(timeLimit > 0){
+      var remaining = timeLimit;
+      $("mq-timer").textContent = remaining;
+      timerInterval = setInterval(function(){
+        remaining--;
+        $("mq-timer").textContent = remaining;
+        if(remaining <= 0){
+          clearInterval(timerInterval);
+          if(!selected) selectAnswer(null, null);
+        }
+      }, 1000);
+    } else {
+      $("mq-timer").textContent = "\u221e";
+    }
+  }
+
+  function selectAnswer(answer, button){
+    if(selected) return;
+    selected = true;
+    clearInterval(timerInterval);
+
+    var q = questions[current];
+    var correct = answer === q.correct;
+    if(correct) points++;
+
+    answers.push({
+      question: q.type === "en-bn" ? q.item.en : q.item.bn,
+      correctAnswer: q.correct,
+      userAnswer: answer,
+      correct: correct
+    });
+
+    var buttons = document.querySelectorAll("#mq-options .mq-option");
+    var markedCorrect = false;
+    buttons.forEach(function(btn){
+      btn.disabled = true;
+      if(!markedCorrect && btn.textContent === q.correct){
+        btn.classList.add("mq-correct");
+        markedCorrect = true;
+      }
+      if(button && btn === button && !correct){
+        btn.classList.add("mq-wrongpick");
+      }
+    });
+
+    $("mq-score").textContent = points;
+    if(!correct && navigator.vibrate){
+      try{ navigator.vibrate([120,60,120]); }catch(e){}
+    }
+    $("mq-next").disabled = false;
+  }
+
+  function nextQuestion(){
+    if(!selected) return;
+    current++;
+    if(current >= questions.length){
+      showResult();
+    } else {
+      showQuestion();
+    }
+  }
+
+  function showResult(){
+    clearInterval(timerInterval);
+    show("mq-quiz", false);
+    show("mq-result", true);
+
+    var total = questions.length;
+    var wrong = total - points;
+    var percent = Math.round((points / total) * 100);
+
+    $("mq-final").textContent = points + "/" + total;
+    $("mq-correct").textContent = points;
+    $("mq-wrongcount").textContent = wrong;
+    $("mq-pct").textContent = percent + "%";
+
+    $("mq-msg").textContent = percent >= 80
+      ? "\u099a\u09ae\u09ce\u0995\u09be\u09b0 \u09ab\u09b2\u09be\u09ab\u09b2!"
+      : percent >= 50
+        ? "\u09ad\u09be\u09b2\u09cb \u099a\u09c7\u09b7\u09cd\u099f\u09be\u0964 \u0986\u09b0\u0993 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u0995\u09b0\u09cb\u0964"
+        : "\u0986\u09b0\u0993 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964";
+
+    var review = $("mq-review");
+    review.innerHTML = "";
+
+    var mistakes = answers.filter(function(a){ return !a.correct; });
+
+    if(mistakes.length){
+      var heading = document.createElement("h3");
+      heading.textContent = "\u09ad\u09c1\u09b2 \u0989\u09a4\u09cd\u09a4\u09b0\u09c7\u09b0 \u09aa\u09b0\u09cd\u09af\u09be\u09b2\u09cb\u099a\u09a8\u09be";
+      review.appendChild(heading);
+
+      mistakes.forEach(function(a, i){
+        var box = document.createElement("div");
+        box.className = "mq-review-item";
+
+        var q = document.createElement("strong");
+        q.textContent = (i + 1) + ". " + a.question;
+
+        var user = document.createElement("p");
+        user.className = "mq-bad";
+        user.textContent = "\u09a4\u09cb\u09ae\u09be\u09b0 \u0989\u09a4\u09cd\u09a4\u09b0: " + (a.userAnswer === null ? "\u09b8\u09ae\u09af\u09bc \u09b6\u09c7\u09b7" : a.userAnswer);
+
+        var right = document.createElement("p");
+        right.className = "mq-ok";
+        right.textContent = "\u09b8\u09a0\u09bf\u0995 \u0989\u09a4\u09cd\u09a4\u09b0: " + a.correctAnswer;
+
+        box.appendChild(q);
+        box.appendChild(user);
+        box.appendChild(right);
+        review.appendChild(box);
+      });
+    } else {
+      var all = document.createElement("p");
+      all.style.marginTop = "20px";
+      all.textContent = "\u09b8\u09ac \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8\u09c7\u09b0 \u0989\u09a4\u09cd\u09a4\u09b0 \u09b8\u09a0\u09bf\u0995 \u09b9\u09af\u09bc\u09c7\u099b\u09c7!";
+      review.appendChild(all);
+    }
+
+    $("mq-bar").style.width = "100%";
+  }
+
+  function restartQuiz(){
+    clearInterval(timerInterval);
+    show("mq-result", false);
+    show("mq-quiz", false);
+    show("mq-setup", true);
+    show("mq-listcard", true);
+    updateNote();
+  }
+
+  function quitQuiz(){
+    if(confirm("\u0995\u09c1\u0987\u099c \u09ac\u09a8\u09cd\u09a7 \u0995\u09b0\u09a4\u09c7 \u099a\u09be\u0993?")){
+      clearInterval(timerInterval);
+      restartQuiz();
+    }
+  }
+
+  function resetHistory(){
+    if(confirm("\u0986\u0997\u09c7\u09b0 \u09b8\u09ac \u09b6\u09ac\u09cd\u09a6\u09c7\u09b0 \u0987\u09a4\u09bf\u09b9\u09be\u09b8 \u09ae\u09c1\u099b\u09c7 \u09a8\u09a4\u09c1\u09a8 \u0995\u09b0\u09c7 \u09b6\u09c1\u09b0\u09c1 \u0995\u09b0\u09a4\u09c7 \u099a\u09be\u0993?")){
+      saveUsed([]);
+      updateNote();
+    }
+  }
+
+  /* ---------- word list ---------- */
+  function renderList(filter){
+    var box = $("mq-list");
+    box.innerHTML = "";
+    var f = (filter || "").trim().toLowerCase();
+    words.forEach(function(w){
+      if(f && w.en.toLowerCase().indexOf(f) === -1 && w.bn.toLowerCase().indexOf(f) === -1) return;
+      var row = document.createElement("div");
+      row.className = "mq-word";
+      var b = document.createElement("b");
+      b.textContent = w.en;
+      var s = document.createElement("span");
+      s.textContent = "  -  " + w.bn;
+      row.appendChild(b);
+      row.appendChild(s);
+      box.appendChild(row);
+    });
+  }
+
+  $("mq-start").addEventListener("click", startQuiz);
+  $("mq-next").addEventListener("click", nextQuestion);
+  $("mq-restart").addEventListener("click", restartQuiz);
+  $("mq-quit").addEventListener("click", quitQuiz);
+  $("mq-reset-hist").addEventListener("click", resetHistory);
+  $("mq-search").addEventListener("input", function(e){ renderList(e.target.value); });
+  $("mq-options").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".mq-option") : null;
+    if(btn && !btn.disabled) selectAnswer(btn.textContent, btn);
+  });
+
+  updateNote();
+  renderList("");
+
+})();
+</script>
+</div>
+
+<script>if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js");}</script>
+</body>
+</html>
