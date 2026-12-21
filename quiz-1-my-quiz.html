@@ -291,6 +291,10 @@
 
     <div id="mq-review"></div>
 
+    <div class="mq-actions mq-hidden" id="mq-retrywrap">
+      <button class="mq-primary" id="mq-retry" type="button">Try Again JoyAriF</button>
+    </div>
+
     <div class="mq-actions">
       <button class="mq-primary" id="mq-restart" type="button">&#2438;&#2476;&#2494;&#2480; &#2453;&#2497;&#2439;&#2460; &#2470;&#2495;&#2472;</button>
     </div>
@@ -997,7 +1001,7 @@ Widespread - \u09ac\u09cd\u09af\u09be\u09aa\u0995
             .map(function(w){ return type === "en-bn" ? w.bn : w.en; })
             .filter(function(value){ return value !== correct; })
         ))
-      ).slice(0, 3);
+      ).slice(0, 2);
 
       return {
         item: item,
@@ -1085,6 +1089,8 @@ Widespread - \u09ac\u09cd\u09af\u09be\u09aa\u0995
     if(correct) points++;
 
     answers.push({
+      item: q.item,
+      type: q.type,
       question: q.type === "en-bn" ? q.item.en : q.item.bn,
       correctAnswer: q.correct,
       userAnswer: answer,
@@ -1145,6 +1151,7 @@ Widespread - \u09ac\u09cd\u09af\u09be\u09aa\u0995
     review.innerHTML = "";
 
     var mistakes = answers.filter(function(a){ return !a.correct; });
+    show("mq-retrywrap", mistakes.length > 0);
 
     if(mistakes.length){
       var heading = document.createElement("h3");
@@ -1179,6 +1186,44 @@ Widespread - \u09ac\u09cd\u09af\u09be\u09aa\u0995
     }
 
     $("mq-bar").style.width = "100%";
+  }
+
+  function makeQuestion(item, type){
+    var correct = type === "en-bn" ? item.bn : item.en;
+    var distractors = shuffle(
+      Array.from(new Set(
+        words
+          .filter(function(w){ return w.en !== item.en; })
+          .map(function(w){ return type === "en-bn" ? w.bn : w.en; })
+          .filter(function(value){ return value !== correct; })
+      ))
+    ).slice(0, 2);
+    return {
+      item: item,
+      type: type,
+      correct: correct,
+      options: shuffle([correct].concat(distractors))
+    };
+  }
+
+  function retryWrong(){
+    var wrongOnes = answers.filter(function(a){ return !a.correct && a.item; });
+    if(!wrongOnes.length) return;
+
+    questions = shuffle(wrongOnes.map(function(a){
+      return makeQuestion(a.item, a.type);
+    }));
+
+    current = 0;
+    points = 0;
+    answers = [];
+
+    show("mq-setup", false);
+    show("mq-listcard", false);
+    show("mq-result", false);
+    show("mq-quiz", true);
+
+    showQuestion();
   }
 
   function restartQuiz(){
@@ -1226,6 +1271,7 @@ Widespread - \u09ac\u09cd\u09af\u09be\u09aa\u0995
   $("mq-start").addEventListener("click", startQuiz);
   $("mq-next").addEventListener("click", nextQuestion);
   $("mq-restart").addEventListener("click", restartQuiz);
+  $("mq-retry").addEventListener("click", retryWrong);
   $("mq-quit").addEventListener("click", quitQuiz);
   $("mq-reset-hist").addEventListener("click", resetHistory);
   $("mq-search").addEventListener("input", function(e){ renderList(e.target.value); });

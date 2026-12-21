@@ -291,6 +291,10 @@
 
     <div id="q2-review"></div>
 
+    <div class="q2-actions q2-hidden" id="q2-retrywrap">
+      <button class="q2-primary" id="q2-retry" type="button">Try Again JoyAriF</button>
+    </div>
+
     <div class="q2-actions">
       <button class="q2-primary" id="q2-restart" type="button">&#2438;&#2476;&#2494;&#2480; &#2453;&#2497;&#2439;&#2460; &#2470;&#2495;&#2472;</button>
     </div>
@@ -1191,7 +1195,7 @@ Service Offering - \u09aa\u09cd\u09b0\u09a6\u09a4\u09cd\u09a4 \u09b8\u09c7\u09ac
             .map(function(w){ return type === "en-bn" ? w.bn : w.en; })
             .filter(function(value){ return value !== correct; })
         ))
-      ).slice(0, 3);
+      ).slice(0, 2);
 
       return {
         item: item,
@@ -1279,6 +1283,8 @@ Service Offering - \u09aa\u09cd\u09b0\u09a6\u09a4\u09cd\u09a4 \u09b8\u09c7\u09ac
     if(correct) points++;
 
     answers.push({
+      item: q.item,
+      type: q.type,
       question: q.type === "en-bn" ? q.item.en : q.item.bn,
       correctAnswer: q.correct,
       userAnswer: answer,
@@ -1339,6 +1345,7 @@ Service Offering - \u09aa\u09cd\u09b0\u09a6\u09a4\u09cd\u09a4 \u09b8\u09c7\u09ac
     review.innerHTML = "";
 
     var mistakes = answers.filter(function(a){ return !a.correct; });
+    show("q2-retrywrap", mistakes.length > 0);
 
     if(mistakes.length){
       var heading = document.createElement("h3");
@@ -1373,6 +1380,44 @@ Service Offering - \u09aa\u09cd\u09b0\u09a6\u09a4\u09cd\u09a4 \u09b8\u09c7\u09ac
     }
 
     $("q2-bar").style.width = "100%";
+  }
+
+  function makeQuestion(item, type){
+    var correct = type === "en-bn" ? item.bn : item.en;
+    var distractors = shuffle(
+      Array.from(new Set(
+        words
+          .filter(function(w){ return w.en !== item.en; })
+          .map(function(w){ return type === "en-bn" ? w.bn : w.en; })
+          .filter(function(value){ return value !== correct; })
+      ))
+    ).slice(0, 2);
+    return {
+      item: item,
+      type: type,
+      correct: correct,
+      options: shuffle([correct].concat(distractors))
+    };
+  }
+
+  function retryWrong(){
+    var wrongOnes = answers.filter(function(a){ return !a.correct && a.item; });
+    if(!wrongOnes.length) return;
+
+    questions = shuffle(wrongOnes.map(function(a){
+      return makeQuestion(a.item, a.type);
+    }));
+
+    current = 0;
+    points = 0;
+    answers = [];
+
+    show("q2-setup", false);
+    show("q2-listcard", false);
+    show("q2-result", false);
+    show("q2-quiz", true);
+
+    showQuestion();
   }
 
   function restartQuiz(){
@@ -1420,6 +1465,7 @@ Service Offering - \u09aa\u09cd\u09b0\u09a6\u09a4\u09cd\u09a4 \u09b8\u09c7\u09ac
   $("q2-start").addEventListener("click", startQuiz);
   $("q2-next").addEventListener("click", nextQuestion);
   $("q2-restart").addEventListener("click", restartQuiz);
+  $("q2-retry").addEventListener("click", retryWrong);
   $("q2-quit").addEventListener("click", quitQuiz);
   $("q2-reset-hist").addEventListener("click", resetHistory);
   $("q2-search").addEventListener("input", function(e){ renderList(e.target.value); });
