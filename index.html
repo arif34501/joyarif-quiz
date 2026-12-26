@@ -15,6 +15,29 @@
   .card b{display:block;font-size:17px;margin-bottom:4px;color:#ffffff;}
   .card span{font-size:13px;color:#94a3b8;}
   .note{text-align:center;font-size:12px;color:#94a3b8;margin-top:16px;}
+  button{font-family:inherit;cursor:pointer;color:#f1f5f9;}
+  [hidden]{display:none !important}
+  .h-main{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#2563eb,#7c3aed);font-size:17px;font-weight:700;margin-top:18px;}
+  .h-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+  .h-btn{flex:1;min-width:90px;padding:10px;border-radius:10px;border:1px solid #3b4d6b;background:#17243a;font-size:14px;}
+  .h-btn.on{background:#2563eb;border-color:#93c5fd;}
+  .h-row,.h-topic{background:#0e192b;border:1px solid #293951;border-radius:10px;padding:10px 12px;margin-top:8px;overflow-wrap:anywhere;}
+  .h-row b{display:block;font-size:15px;color:#9cc7ff;}
+  .h-row span{display:block;font-size:12.5px;color:#cbd5e1;margin-top:3px;}
+  .h-topic{display:flex;width:100%;text-align:left;align-items:center;gap:10px;}
+  .h-topic span{flex:1;min-width:0;}
+  .h-topic b,.h-topic small{display:block;}
+  .h-topic small{color:#94a3b8;font-size:12px;margin-top:3px;}
+  em{font-style:normal;font-weight:700;color:#fde047;white-space:nowrap;}
+  .h-head{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:17px;}
+  .h-line{font-size:13px;color:#cbd5e1;margin:8px 0;}
+  .h-empty{text-align:center;color:#94a3b8;font-size:13px;}
+  .h-search{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #34445e;background:#0e192b;color:#fff;font-size:15px;}
+  .wrap{min-height:100vh;min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;}
+  .wrap>*{flex-shrink:0;}
+  .s-area{text-align:left;margin-top:auto;padding-top:40px;}
+  #s-panel{margin-top:8px;}
+  .s-area button{padding:6px 14px;border-radius:8px;border:1px solid #3b4d6b;background:#111a2c;font-size:12px;margin:0 6px 0 0;}
 </style>
 </head>
 <body>
@@ -24,7 +47,225 @@
   <a class="card" href="quiz-2-freelancing.html"><b>My Quiz 2 - Freelancing</b><span>ফ্রিল্যান্সিং বিষয়ের কুইজ</span></a>
   <a class="card" href="quiz-3-vocabulary-topics.html"><b>JoyAriF Version - Topics</b><span>টপিক অনুযায়ী কুইজ (১৫ টপিক)</span></a>
   <div class="note">একবার খোলার পর ইন্টারনেট ছাড়াও এই কুইজগুলো চলবে।</div>
+  <button class="h-main" id="h-open" type="button">History</button>
+  <div id="h-panel" hidden>
+    <div class="h-tabs" id="h-groups">
+      <button class="h-btn" type="button" data-g="q1">My Quiz</button>
+      <button class="h-btn" type="button" data-g="q2">Freelancing</button>
+      <button class="h-btn" type="button" data-g="t">Topics</button>
+    </div>
+    <div id="h-body"></div>
+  </div>
+  <div class="s-area">
+    <button id="s-open" type="button">Storage</button>
+    <div id="s-panel" hidden>
+      <button id="s-down" type="button">Download</button>
+      <button id="s-up" type="button">Upload</button>
+      <input id="s-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </div>
 </div>
+<script>
+/* JoyAriF History (localStorage) */
+var JQH = (function(){
+  var KEY = "jq-history-v1", warned = false;
+  function read(k, d){ try{ var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d; } }
+  function write(k, v){
+    try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch(e){ if(!warned){ warned = true; alert("History সেভ করা যাচ্ছে না। Storage থেকে ফাইল Download করে রাখো।"); } return false; }
+  }
+  function load(){
+    var h = read(KEY, {});
+    if(!h || typeof h !== "object") h = {};
+    if(!Array.isArray(h.log)) h.log = [];
+    if(!h.rounds) h.rounds = {};
+    return h;
+  }
+  function usedList(k){ var l = read(k, []); return Array.isArray(l) ? l : []; }
+  function covered(k, total){ return Math.min(new Set(usedList(k)).size, total); }
+  /* আগের ভার্সনে যে সেট পুরো শেষ হয়ে আছে, সেটাকে ১ বার ধরা */
+  function migrate(set, k, total){
+    if(covered(k, total) < total) return;
+    var h = load();
+    if(h.rounds[set] && h.rounds[set].length) return;
+    h.rounds[set] = [0];
+    write(KEY, h);
+  }
+  /* একটি উত্তর: r = 1 সঠিক, 0 ভুল, 2 সময় শেষ */
+  function answer(set, k, total, en, type, r, sid, retry){
+    var h = load(), now = Date.now();
+    h.log.push([now, set, en, type, r, sid, retry ? 1 : 0]);
+    if(!retry){
+      var u = usedList(k);
+      if(new Set(u).size >= total) u = [];
+      if(u.indexOf(en) === -1){
+        u.push(en);
+        write(k, u);
+        if(u.length >= total) (h.rounds[set] = h.rounds[set] || []).push(now);
+      }
+    }
+    write(KEY, h);
+  }
+  function times(set){ return (load().rounds[set] || []).length; }
+  return {KEY:KEY, read:read, write:write, load:load, usedList:usedList, covered:covered, migrate:migrate, answer:answer, times:times};
+})();
+(function(){
+  var SETS = [{"id":"q1","name":"My Quiz","key":"mq-used-words-v2","total":570},{"id":"q2","name":"My Quiz 2 - Freelancing","key":"q2-used-words-freelancing","total":764},{"id":"t01","name":"Daily Life - দৈনন্দিন জীবন","key":"q3-used-t01","total":100},{"id":"t02","name":"Family - পরিবার","key":"q3-used-t02","total":100},{"id":"t03","name":"Friends - বন্ধুবান্ধব","key":"q3-used-t03","total":100},{"id":"t04","name":"Office & Job - অফিস ও চাকরি","key":"q3-used-t04","total":100},{"id":"t05","name":"Business & Commerce - ব্যবসা ও বাণিজ্য","key":"q3-used-t05","total":100},{"id":"t06","name":"Shopping - কেনাকাটা","key":"q3-used-t06","total":100},{"id":"t07","name":"Travel - ভ্রমণ","key":"q3-used-t07","total":100},{"id":"t08","name":"Education - শিক্ষা","key":"q3-used-t08","total":100},{"id":"t09","name":"Social Communication - সামাজিক যোগাযোগ","key":"q3-used-t09","total":100},{"id":"t10","name":"Real-life Conversation - বাস্তব জীবনের কথোপকথন","key":"q3-used-t10","total":100},{"id":"t11","name":"Professional Communication - পেশাগত যোগাযোগ","key":"q3-used-t11","total":100},{"id":"t12","name":"Situational Conversation - পরিস্থিতিভিত্তিক কথোপকথন","key":"q3-used-t12","total":99},{"id":"t13","name":"Interview - ভাইভা ও চাকরির সাক্ষাৎকার","key":"q3-used-t13","total":100},{"id":"t14","name":"Vegetables & Fruits - শাকসবজি ও ফলমূল","key":"q3-used-t14","total":65},{"id":"t15","name":"Farming & Market - হাটবাজার ও কৃষিকাজ","key":"q3-used-t15","total":125}];
+  var $ = function(id){ return document.getElementById(id); };
+  var view = {group:null, set:null, tab:"summary", q:"", limit:100};
+  function bn(n){ return String(n).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[d]; }); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function btn(text, cls, fn){ var b = el("button", cls, text); b.type = "button"; b.onclick = fn; return b; }
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function day(t){ var d = new Date(t); return pad(d.getDate()) + "/" + pad(d.getMonth()+1) + "/" + d.getFullYear(); }
+  function time(t){ var d = new Date(t); return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); }
+  function when(t){ return t ? day(t) + " " + time(t) : "তারিখ জানা নেই (আগের হিসাব)"; }
+  function tally(list){
+    var s = {all:list.length, ok:0, bad:0, out:0, retry:0};
+    list.forEach(function(a){ if(a[4] === 1) s.ok++; else if(a[4] === 2) s.out++; else s.bad++; if(a[6]) s.retry++; });
+    return s;
+  }
+  function line(s){
+    return "উত্তর: " + s.all + " | সঠিক: " + s.ok + " | ভুল: " + s.bad + " | সময় শেষ: " + s.out +
+      " | Try Again: " + s.retry + " | শতকরা: " + (s.all ? Math.round(s.ok / s.all * 100) : 0) + "%";
+  }
+  function progress(s){
+    var c = JQH.covered(s.key, s.total);
+    return "মোট " + s.total + "টি শব্দ | আগে আসা: " + c + "টি | বাকি: " + (s.total - c) + "টি";
+  }
+  function row(box, title, sub){
+    var r = el("div", "h-row");
+    r.appendChild(el("b", null, title));
+    if(sub) String(sub).split("\n").forEach(function(x){ r.appendChild(el("span", null, x)); });
+    box.appendChild(r);
+  }
+  function more(box, items, draw){
+    if(!items.length){ box.appendChild(el("p", "h-empty", "এখনো কোনো হিসাব নেই।")); return; }
+    items.slice(0, view.limit).forEach(draw);
+    if(items.length > view.limit) box.appendChild(btn("আরও দেখুন (" + (items.length - view.limit) + " বাকি)", "h-btn", function(){ view.limit += 200; render(); }));
+  }
+  function group(list, keyOf){
+    var map = new Map();
+    list.forEach(function(a){ var k = keyOf(a); if(!map.has(k)) map.set(k, []); map.get(k).push(a); });
+    return Array.from(map);
+  }
+  function result(r){ return r === 1 ? "✅ সঠিক" : r === 2 ? "⏰ সময় শেষ" : "❌ ভুল"; }
+
+  function detail(box, set){
+    var s = SETS.filter(function(x){ return x.id === set; })[0];
+    var h = JQH.load();
+    var log = h.log.filter(function(a){ return a[1] === set; });
+    var rounds = h.rounds[set] || [];
+    var head = el("div", "h-head");
+    head.appendChild(el("b", null, s.name));
+    head.appendChild(el("em", null, bn(rounds.length) + " বার"));
+    box.appendChild(head);
+    box.appendChild(el("p", "h-line", progress(s)));
+    box.appendChild(el("p", "h-line", line(tally(log))));
+    var tabs = el("div", "h-tabs");
+    [["summary","কতবার শেষ"],["days","দিন অনুযায়ী"],["quiz","কুইজ অনুযায়ী"],["words","শব্দ অনুযায়ী"],["all","প্রতিটি উত্তর"]].forEach(function(t){
+      tabs.appendChild(btn(t[1], "h-btn" + (view.tab === t[0] ? " on" : ""), function(){ view.tab = t[0]; view.limit = 100; view.q = ""; render(); }));
+    });
+    box.appendChild(tabs);
+    var newest = log.slice().reverse();
+    if(view.tab === "summary"){
+      more(box, rounds.map(function(t, i){ return [i + 1, t]; }).reverse(), function(r){ row(box, bn(r[0]) + " বার শেষ", when(r[1])); });
+    }else if(view.tab === "days"){
+      more(box, group(newest, function(a){ return day(a[0]); }), function(g){ row(box, g[0], line(tally(g[1]))); });
+    }else if(view.tab === "quiz"){
+      more(box, group(newest, function(a){ return a[5]; }), function(g){
+        row(box, when(g[0]) + (g[1][0][6] ? " (Try Again)" : ""), line(tally(g[1])));
+      });
+    }else if(view.tab === "words"){
+      var input = el("input", "h-search"); input.type = "search"; input.placeholder = "শব্দ খুঁজুন"; input.value = view.q;
+      box.appendChild(input);
+      var list = el("div"); box.appendChild(list);
+      var words = group(newest, function(a){ return a[2]; });
+      var draw = function(){
+        list.innerHTML = "";
+        var f = view.q.trim().toLowerCase();
+        more(list, words.filter(function(g){ return g[0].toLowerCase().indexOf(f) !== -1; }), function(g){
+          row(list, g[0], line(tally(g[1])) + "\nশেষবার: " + when(g[1][0][0]));
+        });
+      };
+      input.oninput = function(){ view.q = input.value; view.limit = 100; draw(); };
+      draw();
+    }else{
+      more(box, newest, function(a){
+        row(box, a[2] + "  " + result(a[4]), when(a[0]) + " | " + (a[3] === "en-bn" ? "English → বাংলা" : "বাংলা → English") + (a[6] ? " | Try Again" : ""));
+      });
+    }
+  }
+
+  function render(){
+    var box = $("h-body"); box.innerHTML = "";
+    Array.prototype.forEach.call(document.querySelectorAll("#h-groups button"), function(b){ b.classList.toggle("on", b.dataset.g === view.group); });
+    var h = JQH.load();
+    if(!view.group){ box.appendChild(el("p", "h-line", "সব মিলিয়ে — " + line(tally(h.log)))); return; }
+    if(view.group === "q1") detail(box, "q1");
+    else if(view.group === "q2") detail(box, "q2");
+    else if(view.set){
+      box.appendChild(btn("← সব টপিক", "h-btn", function(){ view.set = null; render(); }));
+      detail(box, view.set);
+    }else{
+      box.appendChild(el("p", "h-line", "সব টপিক — " + line(tally(h.log.filter(function(a){ return a[1].charAt(0) === "t"; })))));
+      SETS.filter(function(s){ return s.id.charAt(0) === "t"; }).forEach(function(s){
+        var b = btn("", "h-topic", function(){ view.set = s.id; view.tab = "summary"; view.limit = 100; render(); });
+        var left = el("span"); left.appendChild(el("b", null, s.name)); left.appendChild(el("small", null, progress(s)));
+        b.appendChild(left); b.appendChild(el("em", null, bn((h.rounds[s.id] || []).length) + " বার"));
+        box.appendChild(b);
+      });
+    }
+  }
+  function refresh(){
+    SETS.forEach(function(s){ JQH.migrate(s.id, s.key, s.total); });
+    if(!$("h-panel").hidden) render();
+  }
+
+  $("h-open").onclick = function(){ $("h-panel").hidden = !$("h-panel").hidden; view = {group:null, set:null, tab:"summary", q:"", limit:100}; refresh(); };
+  Array.prototype.forEach.call(document.querySelectorAll("#h-groups button"), function(b){
+    b.onclick = function(){ view = {group:b.dataset.g, set:null, tab:"summary", q:"", limit:100}; render(); };
+  });
+  $("s-open").onclick = function(){ $("s-panel").hidden = !$("s-panel").hidden; };
+
+  $("s-down").onclick = function(){
+    var used = {};
+    SETS.forEach(function(s){ used[s.key] = JQH.usedList(s.key); });
+    var data = {app:"JoyAriF", version:1, saved:Date.now(), history:JQH.load(), used:used};
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:"application/json"}));
+    var d = new Date();
+    a.download = "JoyAriF-history-" + d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+  };
+  $("s-up").onclick = function(){ $("s-file").click(); };
+  $("s-file").onchange = function(){
+    var file = this.files[0]; this.value = "";
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var data;
+      try{
+        data = JSON.parse(reader.result);
+        var h = data.history;
+        if(data.app !== "JoyAriF" || !data.used || !Array.isArray(h.log) || !h.rounds) throw 0;
+        if(!h.log.every(function(a){ return Array.isArray(a) && typeof a[1] === "string" && typeof a[2] === "string"; })) throw 0;
+        if(!Object.keys(h.rounds).every(function(k){ return Array.isArray(h.rounds[k]); })) throw 0;
+      }catch(e){ alert("এটা JoyAriF History ফাইল নয়।"); return; }
+      if(!confirm("এখনকার হিস্টরি মুছে ফাইলের হিস্টরি বসবে (" + data.history.log.length + "টি উত্তর, সেভ করা: " + when(data.saved) + ")। করবে?")) return;
+      if(!JQH.write(JQH.KEY, data.history)) return;
+      SETS.forEach(function(s){ JQH.write(s.key, Array.isArray(data.used[s.key]) ? data.used[s.key] : []); });
+      refresh();
+      alert("Upload সম্পন্ন হয়েছে।");
+    };
+    reader.readAsText(file);
+  };
+  window.addEventListener("pageshow", refresh);
+  window.addEventListener("storage", refresh);
+  refresh();
+})();
+</script>
 <script>if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js");}</script>
 </body>
 </html>

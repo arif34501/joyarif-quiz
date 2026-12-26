@@ -317,6 +317,51 @@
   <p class="q3-footer" id="q3-footer">JoyAriF Version &#8226; Vocabulary Part 1</p>
 
 <script>
+/* JoyAriF History (localStorage) */
+var JQH = (function(){
+  var KEY = "jq-history-v1", warned = false;
+  function read(k, d){ try{ var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d; } }
+  function write(k, v){
+    try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch(e){ if(!warned){ warned = true; alert("History সেভ করা যাচ্ছে না। Storage থেকে ফাইল Download করে রাখো।"); } return false; }
+  }
+  function load(){
+    var h = read(KEY, {});
+    if(!h || typeof h !== "object") h = {};
+    if(!Array.isArray(h.log)) h.log = [];
+    if(!h.rounds) h.rounds = {};
+    return h;
+  }
+  function usedList(k){ var l = read(k, []); return Array.isArray(l) ? l : []; }
+  function covered(k, total){ return Math.min(new Set(usedList(k)).size, total); }
+  /* আগের ভার্সনে যে সেট পুরো শেষ হয়ে আছে, সেটাকে ১ বার ধরা */
+  function migrate(set, k, total){
+    if(covered(k, total) < total) return;
+    var h = load();
+    if(h.rounds[set] && h.rounds[set].length) return;
+    h.rounds[set] = [0];
+    write(KEY, h);
+  }
+  /* একটি উত্তর: r = 1 সঠিক, 0 ভুল, 2 সময় শেষ */
+  function answer(set, k, total, en, type, r, sid, retry){
+    var h = load(), now = Date.now();
+    h.log.push([now, set, en, type, r, sid, retry ? 1 : 0]);
+    if(!retry){
+      var u = usedList(k);
+      if(new Set(u).size >= total) u = [];
+      if(u.indexOf(en) === -1){
+        u.push(en);
+        write(k, u);
+        if(u.length >= total) (h.rounds[set] = h.rounds[set] || []).push(now);
+      }
+    }
+    write(KEY, h);
+  }
+  function times(set){ return (load().rounds[set] || []).length; }
+  return {KEY:KEY, read:read, write:write, load:load, usedList:usedList, covered:covered, migrate:migrate, answer:answer, times:times};
+})();
+</script>
+<script>
 (function(){
 
   /* =================================
@@ -364,6 +409,8 @@
   var timerInterval = null;
   var timeLimit = 20;
   var selected = false;
+  var sessionId = 0;
+  var isRetry = false;
 
   /* ---------- already-asked words (kept in this browser) ---------- */
   function loadUsed(){
@@ -375,15 +422,8 @@
   function saveUsed(list){
     try{ localStorage.setItem(STORE_KEY, JSON.stringify(list)); }catch(e){}
   }
-  function markUsed(en){
-    var list = loadUsed();
-    if(list.indexOf(en) === -1){
-      list.push(en);
-      saveUsed(list);
-    }
-  }
   function updateNote(){
-    var used = loadUsed().length;
+    var used = JQH.covered(STORE_KEY, words.length);
     var left = words.length - used;
     $("q3-note").textContent = "\u09ae\u09cb\u099f " + words.length + "\u099f\u09bf \u09b6\u09ac\u09cd\u09a6 | \u0986\u0997\u09c7 \u0986\u09b8\u09be: " + used + "\u099f\u09bf | \u09ac\u09be\u0995\u09bf: " + left + "\u099f\u09bf";
   }
@@ -407,24 +447,18 @@
     var usedSet = {};
     used.forEach(function(en){ usedSet[en] = true; });
 
-    if(amount === "all"){
-      return shuffle(words);
-    }
+    if(used.length && JQH.covered(STORE_KEY, words.length) >= words.length) usedSet = {};
 
-    var n = Number(amount);
+    var n = amount === "all" ? words.length : Number(amount);
     var fresh = shuffle(words.filter(function(w){ return !usedSet[w.en]; }));
 
     if(fresh.length >= n){
       return fresh.slice(0, n);
     }
 
-    // Not enough new words: start a new cycle, using all remaining new words first
-    var pick = fresh.slice();
-    saveUsed([]);
-    var rest = shuffle(words.filter(function(w){
-      return !pick.some(function(p){ return p.en === w.en; });
-    }));
-    return pick.concat(rest.slice(0, n - pick.length));
+    // Not enough new words: all remaining new words first, then others
+    var rest = shuffle(words.filter(function(w){ return usedSet[w.en]; }));
+    return fresh.concat(rest.slice(0, n - fresh.length));
   }
 
   function startQuiz(){
@@ -468,6 +502,8 @@
     points = 0;
     answers = [];
     timeLimit = limit;
+    sessionId = Date.now();
+    isRetry = false;
 
     show("q3-setup", false);
     show("q3-listcard", false);
@@ -482,8 +518,6 @@
     selected = false;
 
     var q = questions[current];
-
-    markUsed(q.item.en);
 
     $("q3-qcount").textContent = (current + 1) + "/" + questions.length;
     $("q3-score").textContent = points;
@@ -540,6 +574,8 @@
     var q = questions[current];
     var correct = answer === q.correct;
     if(correct) points++;
+
+    JQH.answer(TOPICS[topicIndex].id, STORE_KEY, words.length, q.item.en, q.type, answer === null ? 2 : (correct ? 1 : 0), sessionId, isRetry);
 
     answers.push({
       item: q.item,
@@ -670,6 +706,8 @@
     current = 0;
     points = 0;
     answers = [];
+    sessionId = Date.now();
+    isRetry = true;
 
     show("q3-setup", false);
     show("q3-listcard", false);
@@ -748,6 +786,7 @@
   setTopic(0);
   updateNote();
   renderList("");
+  window.addEventListener("pageshow", updateNote);
 
 })();
 </script>
